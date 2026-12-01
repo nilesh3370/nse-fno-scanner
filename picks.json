@@ -1,30 +1,30 @@
 {
-  "updated_at": "30 Nov 2026, 05:52 PM IST",
-  "universe_scanned": 59,
+  "updated_at": "02 Dec 2026, 01:26 AM IST",
+  "universe_scanned": 58,
   "expiry_meta": {
     "current_month": {
       "code": "current",
       "label": "Dec 2026 Expiry",
       "date": "29 Dec 2026 (Tue)",
-      "dte": 29
+      "dte": 27
     },
     "next_month": {
       "code": "next",
       "label": "Jan 2027 Expiry",
       "date": "25 Jan 2027 (Mon)",
-      "dte": 56
+      "dte": 54
     },
     "recommended": "current",
-    "rule_reason": "Next monthly expiry (25 Jan 2027) is 56 days away (> 45 days) — recommending Current Month Expiry (29 Dec 2026, 29 DTE)."
+    "rule_reason": "Next monthly expiry (25 Jan 2027) is 54 days away (> 45 days) — recommending Current Month Expiry (29 Dec 2026, 27 DTE)."
   },
-  "market_note": "Scanned 59 NSE F&O stocks (Breadth: 85% > 50 DMA) + 3 MCX Mini Commodities (GOLDM, SILVERM, CRUDEOILM). Next monthly expiry (25 Jan 2027) is 56 days away (> 45 days) — recommending Current Month Expiry (29 Dec 2026, 29 DTE).",
+  "market_note": "Scanned 58 NSE F&O stocks (Breadth: 86% > 50 DMA) + 3 MCX Mini Commodities (GOLDM, SILVERM, CRUDEOILM). Next monthly expiry (25 Jan 2027) is 54 days away (> 45 days) — recommending Current Month Expiry (29 Dec 2026, 27 DTE).",
   "bullish": [
     {
       "symbol": "MARICO",
       "name": "Marico Ltd.",
       "sector": "FMCG",
       "bias": "bullish",
-      "rating": 90,
+      "rating": 92,
       "tier": "Strong Bullish",
       "tier_code": "strong_bullish",
       "strategy": "Bull Put Spread / OTM Put Sell",
@@ -40,8 +40,8 @@
       "scores": {
         "tech": 97,
         "sr": 95,
-        "news": 75,
-        "composite": 90
+        "news": 83,
+        "composite": 92
       },
       "sr": {
         "s2": 836.08,
@@ -73,28 +73,28 @@
       "reasons": {
         "technical": "CMP ₹915.7 (-0.72% 1D, +14.1% 20D) above 50 DMA (₹836.1) & 200 DMA (₹814.3), RSI 61.6.",
         "sr_analysis": "Immediate support S1 at ₹899.0 (-1.8%) and major floor S2 at ₹836.1; resistance R1 at ₹939.1.",
-        "news": "Aligned market coverage: \"Marico Share Price - Upstox\"",
+        "news": "Strong confirming catalyst: \"Marico IEPF Transfer: FY2019-20 Unclaimed Dividend Notice - Kalkine India\"",
         "risk": "ATR 2.0% (0.93x vol). Cap downside with 840 PE hedge; exit if daily close breaches ₹851.4."
       },
-      "conclusion": "STRONG BULLISH (90/100) — Sell Dec 880 PE / Buy 840 PE anchored safely below S1 (₹899.0), backed by breakout near 52w high above support and aligned news flow.",
+      "conclusion": "STRONG BULLISH (92/100) — Sell Dec 880 PE / Buy 840 PE anchored safely below S1 (₹899.0), backed by breakout near 52w high above support and aligned news flow.",
       "headlines": [
         {
-          "title": "Marico Share Price - Upstox",
-          "source": "Upstox",
+          "title": "Marico IEPF Transfer: FY2019-20 Unclaimed Dividend Notice - Kalkine India",
+          "source": "Kalkine India",
+          "sentiment": "Positive",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPSHNOSm5sbDRoQ091QU4yYlFzblBaNGlTcXB2cVEwMU1TY0ZZUEpsVV9KVmItOWwzRHlySlZDYkhpUUV4YzBKaVBlMzhGQkd1R29IcjFFV1ZpNnM4ejA1cjZsREt2MWdHQjFUem1RQWZEd2I3d2Z2MUdIRE5CcUk4M0FwNWhaLTZyVEpidHhSR1d2a3diSFdwVXRnOWFPekhCb29fdUp2UDR3S0p6QUl2ZW5jU0tKRFZhYWRpVUNFclN5MmV1bFRj?oc=5"
+        },
+        {
+          "title": "MARICO Forecast — Price Target — Prediction for 2027 - TradingView",
+          "source": "TradingView",
           "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9lNWtHUUR0ZWM0TlNFVTVBaW1aSnZIeDBYUXY2OWY0TkRBQVRYaGpiaTFPR3dBZXd0ZW54NlhUX1R2VEVfODlUSVp3TU9HUWlxd1dkZHN1VVdFQXYwOVE3b001UQ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE92dThBVVJNLWJRdkU5Ri1jTk15ZlNoczNGcGhST056U0s2cEphTmVraXNJYlFvRTAwanRMMHNtTFBrN3FTUEl0S0RYWWFnUnpmQ2syZlV6TXhULUU5MjlmZzZBS2VVb3IzcGNZZ1pNazJTWGhHNlJwVg?oc=5"
         },
         {
           "title": "Marico shares spurt 6% on robust Q2 earnings, positive revision in guidance - Business Standard",
           "source": "Business Standard",
           "sentiment": "Positive",
           "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQYmlzVlpvejVtUW9KOU1UdXdaWkU4NGk5b24xdzkzWmI4YXNiMVZSX1dvU2YtZzhsVUhyM0NTcWNXazlXNE1JbGlCdThZeUxBc291Ukd3aEhmZFZUeHlMUUpZdFpxd2dxbmNUWnhRT2paejhubVVCRVpwV09CRkhfNkdqaGFtejVkeDhDTHlZTkc3N0lfNk1QbGtQdndRSU9sNzJnaXdmc2NqR1VOcW9MaFY2WGM0a2pnYUhzNm01RW9mUEVyaXlwVmt4LWUtVUpBdENGaDVva9IB3AFBVV95cUxNVGVRYTM0WTZ3N1B6VjkwVWhwUDhQRFBOS0hab050c19vekVfdlVJbHcxN3RqNUhSRk1fX2NfZm5ibjQ4SV8xdmx3RVZiVExxbXhlUWJ3MFdKdmpHMXFZOW1ZNFZid0JPS3o1aTNoaXJac3RxM3pybGlZNDk2Qkp5bGVGcVAtUVNyRmtTZVFIZFRIUzdMcU9fVGRpMUFnNWM2Y19VNFNiNlo5czVDSUZPX1V3OXhBNndNT1JIZGV1U0FUR1FOLWEtWDFiN0lkZmJLSzBIWGNveUNnd0xa?oc=5"
-        },
-        {
-          "title": "Analyst Estimates: Here's What Brokers Think Of Marico Limited (NSE:MARICO) After Its Second-Quarter Report - Simply Wall St",
-          "source": "Simply Wall St",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQdDJhOFlYVnZ3SFQ5RkFhelhLWUlNNHIwRi13NkpvdU13QmN6eFpiZllXV0tlRWprS2EwUm4zaFRUVFhkRzRtXzBkOFB1TWN3QVRUUXBsMDhscWdfN293bFVrMG1ZX2NreW9mcnhUZFozMmJKemg0VlVnOVl0YXVLOURmX3FjNFJfdEZ1MW1FSkJZNFA3NHk1NFFfMFctTVprakNtQWh2cTZMZGFzVkFjM2VmSHE4OXJlM2kwN0ltU1UxQnBIUENvU3czb0pXM2Q0dGNTTHEyM2NRdTlL0gHiAUFVX3lxTFB2R294RjVMbUpFNUs3LUluUzJReGZQZWJ5NVZOVnZ0NHVoam4tTWtGMU0zVXY4YmNOb0RWc3UtNkkwdnRlbkgxTEVvOWhFalhBUmxtbUNlWlEwWGFPeGR5V3NIN2VzeVZWWkZXZXR5d1drSTVVeXM2R2owZHBvWks4MXdYUXBsVS1nLVFDeE92aDhUaGJqVllfYnJ3NlJHZXRIajItNS1DZFByUk04d1FxRkdCbUFHU0huWi0wbks4MzVSVzdwVmNNZ2sxQXVmNHIzTmlkZmlHSDlsRXJQanpwMGc?oc=5"
         }
       ],
       "chart_data": [
@@ -416,402 +416,6 @@
       ]
     },
     {
-      "symbol": "HAL",
-      "name": "Hindustan Aeronautics",
-      "sector": "Defence / PSU",
-      "bias": "bullish",
-      "rating": 89,
-      "tier": "Strong Bullish",
-      "tier_code": "strong_bullish",
-      "strategy": "Bull Put Spread / OTM Put Sell",
-      "cmp": 5274.2,
-      "chg_1d": 3.95,
-      "chg_20d": 8.3,
-      "rsi": 69.0,
-      "dma20": 4905.22,
-      "dma50": 4835.01,
-      "dma200": 4489.14,
-      "dist_52w_high": -0.6,
-      "vol_ratio": 2.0,
-      "scores": {
-        "tech": 98,
-        "sr": 87,
-        "news": 78,
-        "composite": 89
-      },
-      "sr": {
-        "s2": 4549.3,
-        "s1": 4905.22,
-        "pivot": 5074.77,
-        "r1": 5505.43,
-        "r2": 5736.67,
-        "s1_dist_pct": -7.0,
-        "r1_dist_pct": 4.38,
-        "structure": "Breakout Near 52W High Above Support"
-      },
-      "expiries": {
-        "current": {
-          "zone": "₹4,800 – ₹4,900",
-          "invalidation": 4752.0,
-          "short_strike": 4900,
-          "hedge_strike": 4700,
-          "est_credit": 56.0
-        },
-        "next": {
-          "zone": "₹4,800 – ₹4,900",
-          "invalidation": 4752.0,
-          "short_strike": 4900,
-          "hedge_strike": 4700,
-          "est_credit": 56.0
-        }
-      },
-      "lot_size": 150,
-      "reasons": {
-        "technical": "CMP ₹5,274 (+3.95% 1D, +8.3% 20D) above 50 DMA (₹4,835) & 200 DMA (₹4,489), RSI 69.0.",
-        "sr_analysis": "Immediate support S1 at ₹4,905 (-7.0%) and major floor S2 at ₹4,549; resistance R1 at ₹5,505.",
-        "news": "Strong confirming catalyst: \"HAL Share Price - Upstox\"",
-        "risk": "ATR 2.6% (2.00x vol). Cap downside with 4700 PE hedge; exit if daily close breaches ₹4,752."
-      },
-      "conclusion": "STRONG BULLISH (89/100) — Sell Dec 4900 PE / Buy 4700 PE anchored safely below S1 (₹4,905), backed by breakout near 52w high above support and aligned news flow.",
-      "headlines": [
-        {
-          "title": "HAL Share Price - Upstox",
-          "source": "Upstox",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE4tUFdRZEtFZklMX2N5Q05VdGhNdHpnUWZCcUN6TUlYZVN1V0M3WUZMa2dhY01yS1Y5NDJYMnFKdERnamZ6b1dwQm9LSVVtSmFBekZaTzhhYi1MR3lvRFREMzJmdFlaR3FWOWxqMTRoWW5Fdw?oc=5"
-        },
-        {
-          "title": "HAL Forecast — Price Target — Prediction for 2027 - TradingView",
-          "source": "TradingView",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9haF9Wa0ZUdjdrMkxOVDJhSXhMdndtdjRROHJHWlZ1WHVZeFNQRkszTDlpOHhtUjZULUpPQ2dtaW9PVUpRU1VHb2p2YS1WTFp2LWI3dUZZVFV4NWlINkRtbmZ1ZVU5LS1jV25iQ05xOVRzYXF6?oc=5"
-        },
-        {
-          "title": "HAL Q1 FY27 Results: ₹1,590 Cr Profit Is Only Half the Story—Stock Hits 52-Week High - NiftyTrader",
-          "source": "NiftyTrader",
-          "sentiment": "Positive",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE11SjBTcEdOSU9LczRxUWRnNi1NQXptUVJIRm1yZkhpTndKeVFYR0IzUTRVVlptY0hPa1hFTkNoSWdlRUhHVzh4X2FuSXBlYjQzN241SHNCY1VyRjRyS3RNQmw0OGxnM1paMmF3cWJ3UGVXOGhnM0d1VnhlQ0ZSdw?oc=5"
-        }
-      ],
-      "chart_data": [
-        {
-          "d": "08 Oct",
-          "o": 4756.7,
-          "h": 4759.8,
-          "l": 4620.5,
-          "c": 4647.4,
-          "dma20": 4765.83,
-          "dma50": 4822.58
-        },
-        {
-          "d": "09 Oct",
-          "o": 4650.0,
-          "h": 4696.0,
-          "l": 4590.0,
-          "c": 4655.6,
-          "dma20": 4748.58,
-          "dma50": 4824.04
-        },
-        {
-          "d": "12 Oct",
-          "o": 4662.0,
-          "h": 4777.0,
-          "l": 4662.0,
-          "c": 4760.0,
-          "dma20": 4739.08,
-          "dma50": 4827.8
-        },
-        {
-          "d": "13 Oct",
-          "o": 4760.0,
-          "h": 4875.0,
-          "l": 4720.0,
-          "c": 4869.0,
-          "dma20": 4737.28,
-          "dma50": 4832.43
-        },
-        {
-          "d": "14 Oct",
-          "o": 4872.0,
-          "h": 4948.7,
-          "l": 4872.0,
-          "c": 4933.0,
-          "dma20": 4749.18,
-          "dma50": 4837.48
-        },
-        {
-          "d": "15 Oct",
-          "o": 4910.0,
-          "h": 4951.0,
-          "l": 4862.0,
-          "c": 4910.0,
-          "dma20": 4759.9,
-          "dma50": 4843.17
-        },
-        {
-          "d": "16 Oct",
-          "o": 4920.0,
-          "h": 4989.0,
-          "l": 4906.6,
-          "c": 4989.0,
-          "dma20": 4769.95,
-          "dma50": 4850.24
-        },
-        {
-          "d": "19 Oct",
-          "o": 4980.0,
-          "h": 5012.0,
-          "l": 4923.0,
-          "c": 4959.0,
-          "dma20": 4777.89,
-          "dma50": 4851.22
-        },
-        {
-          "d": "21 Oct",
-          "o": 4948.8,
-          "h": 4969.2,
-          "l": 4825.0,
-          "c": 4854.4,
-          "dma20": 4779.31,
-          "dma50": 4850.3
-        },
-        {
-          "d": "22 Oct",
-          "o": 4790.0,
-          "h": 4901.9,
-          "l": 4765.2,
-          "c": 4875.0,
-          "dma20": 4783.06,
-          "dma50": 4849.44
-        },
-        {
-          "d": "23 Oct",
-          "o": 4874.4,
-          "h": 4894.7,
-          "l": 4716.3,
-          "c": 4725.0,
-          "dma20": 4777.51,
-          "dma50": 4845.96
-        },
-        {
-          "d": "26 Oct",
-          "o": 4716.0,
-          "h": 4814.9,
-          "l": 4642.0,
-          "c": 4775.0,
-          "dma20": 4777.55,
-          "dma50": 4841.76
-        },
-        {
-          "d": "27 Oct",
-          "o": 4799.8,
-          "h": 4926.1,
-          "l": 4793.0,
-          "c": 4855.0,
-          "dma20": 4780.3,
-          "dma50": 4840.16
-        },
-        {
-          "d": "28 Oct",
-          "o": 4800.0,
-          "h": 4854.0,
-          "l": 4748.0,
-          "c": 4850.0,
-          "dma20": 4785.9,
-          "dma50": 4836.57
-        },
-        {
-          "d": "29 Oct",
-          "o": 4838.0,
-          "h": 4869.9,
-          "l": 4777.1,
-          "c": 4869.9,
-          "dma20": 4801.93,
-          "dma50": 4832.78
-        },
-        {
-          "d": "30 Oct",
-          "o": 4868.8,
-          "h": 4868.8,
-          "l": 4795.0,
-          "c": 4853.7,
-          "dma20": 4811.21,
-          "dma50": 4827.88
-        },
-        {
-          "d": "02 Nov",
-          "o": 4850.0,
-          "h": 4896.6,
-          "l": 4812.4,
-          "c": 4855.0,
-          "dma20": 4823.91,
-          "dma50": 4824.64
-        },
-        {
-          "d": "03 Nov",
-          "o": 4868.0,
-          "h": 4974.6,
-          "l": 4835.2,
-          "c": 4958.6,
-          "dma20": 4837.84,
-          "dma50": 4823.85
-        },
-        {
-          "d": "04 Nov",
-          "o": 4936.0,
-          "h": 5091.6,
-          "l": 4918.1,
-          "c": 5079.1,
-          "dma20": 4851.0,
-          "dma50": 4825.43
-        },
-        {
-          "d": "05 Nov",
-          "o": 5100.0,
-          "h": 5119.0,
-          "l": 5030.0,
-          "c": 5043.0,
-          "dma20": 4865.84,
-          "dma50": 4828.17
-        },
-        {
-          "d": "06 Nov",
-          "o": 4970.5,
-          "h": 4998.3,
-          "l": 4828.0,
-          "c": 4980.0,
-          "dma20": 4882.47,
-          "dma50": 4829.77
-        },
-        {
-          "d": "09 Nov",
-          "o": 4985.0,
-          "h": 5018.0,
-          "l": 4841.2,
-          "c": 4999.0,
-          "dma20": 4899.64,
-          "dma50": 4832.44
-        },
-        {
-          "d": "11 Nov",
-          "o": 4999.0,
-          "h": 5055.0,
-          "l": 4921.1,
-          "c": 4949.0,
-          "dma20": 4909.09,
-          "dma50": 4833.44
-        },
-        {
-          "d": "12 Nov",
-          "o": 4962.0,
-          "h": 5017.9,
-          "l": 4736.6,
-          "c": 4843.4,
-          "dma20": 4907.81,
-          "dma50": 4833.09
-        },
-        {
-          "d": "13 Nov",
-          "o": 4843.0,
-          "h": 4884.4,
-          "l": 4765.0,
-          "c": 4809.8,
-          "dma20": 4901.64,
-          "dma50": 4833.25
-        },
-        {
-          "d": "16 Nov",
-          "o": 4814.0,
-          "h": 4830.5,
-          "l": 4756.6,
-          "c": 4789.0,
-          "dma20": 4895.59,
-          "dma50": 4832.88
-        },
-        {
-          "d": "17 Nov",
-          "o": 4798.0,
-          "h": 4803.0,
-          "l": 4727.0,
-          "c": 4727.0,
-          "dma20": 4882.49,
-          "dma50": 4831.82
-        },
-        {
-          "d": "18 Nov",
-          "o": 4732.9,
-          "h": 4768.6,
-          "l": 4644.1,
-          "c": 4675.0,
-          "dma20": 4868.29,
-          "dma50": 4830.01
-        },
-        {
-          "d": "19 Nov",
-          "o": 4690.0,
-          "h": 4760.0,
-          "l": 4680.0,
-          "c": 4760.0,
-          "dma20": 4863.57,
-          "dma50": 4828.09
-        },
-        {
-          "d": "20 Nov",
-          "o": 4762.1,
-          "h": 4819.0,
-          "l": 4742.4,
-          "c": 4809.0,
-          "dma20": 4860.27,
-          "dma50": 4827.16
-        },
-        {
-          "d": "23 Nov",
-          "o": 4820.0,
-          "h": 4834.3,
-          "l": 4755.0,
-          "c": 4780.0,
-          "dma20": 4863.02,
-          "dma50": 4822.14
-        },
-        {
-          "d": "25 Nov",
-          "o": 4845.0,
-          "h": 4944.0,
-          "l": 4791.7,
-          "c": 4936.0,
-          "dma20": 4871.07,
-          "dma50": 4820.85
-        },
-        {
-          "d": "26 Nov",
-          "o": 4920.0,
-          "h": 4965.0,
-          "l": 4898.0,
-          "c": 4909.6,
-          "dma20": 4873.81,
-          "dma50": 4820.04
-        },
-        {
-          "d": "27 Nov",
-          "o": 4909.6,
-          "h": 5148.0,
-          "l": 4905.0,
-          "c": 5074.0,
-          "dma20": 4885.01,
-          "dma50": 4823.42
-        },
-        {
-          "d": "30 Nov",
-          "o": 5090.0,
-          "h": 5306.0,
-          "l": 5089.1,
-          "c": 5274.2,
-          "dma20": 4905.22,
-          "dma50": 4835.01
-        }
-      ]
-    },
-    {
       "symbol": "DIVISLAB",
       "name": "Divi's Laboratories",
       "sector": "Pharma",
@@ -828,7 +432,7 @@
       "dma50": 10003.0,
       "dma200": 7759.8,
       "dist_52w_high": 0.0,
-      "vol_ratio": 0.72,
+      "vol_ratio": 0.73,
       "scores": {
         "tech": 98,
         "sr": 87,
@@ -866,7 +470,7 @@
         "technical": "CMP ₹12,158 (+5.18% 1D, +25.8% 20D) above 50 DMA (₹10,003) & 200 DMA (₹7,760), RSI 76.6.",
         "sr_analysis": "Immediate support S1 at ₹11,003 (-9.5%) and major floor S2 at ₹10,003; resistance R1 at ₹13,004.",
         "news": "Aligned market coverage: \"Three Days Left Until Divi's Laboratories Limited (NSE:DIVISLAB) Trades Ex-Dividend - Simply Wall St\"",
-        "risk": "ATR 2.7% (0.72x vol). Cap downside with 10500 PE hedge; exit if daily close breaches ₹10,395."
+        "risk": "ATR 2.7% (0.73x vol). Cap downside with 10500 PE hedge; exit if daily close breaches ₹10,395."
       },
       "conclusion": "STRONG BULLISH (88/100) — Sell Dec 11000 PE / Buy 10500 PE anchored safely below S1 (₹11,003), backed by breakout near 52w high above support and aligned news flow.",
       "headlines": [
@@ -1273,16 +877,16 @@
           "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNODU5Y2xkN1gxcTZKUkw3RUVvVzFwQlFXcHBKZmlUa2lSbmpfVnlkc0JEWHZGdWZJX3hYdy1TRllhQXRCdVJBTTctUmYzV1lQRm4wSnEzdUhjbkl5dzRyRGVpRmt5ZlljY05DenZzdnJ3X2d1M2Z6MXZsOTJzVU83cnNn?oc=5"
         },
         {
-          "title": "Bajaj Finance Ltd rises for third consecutive session - Business Standard",
-          "source": "Business Standard",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNcHJCVHNuT0tfOE5Ta3JGcVBXSTBsaGdHdmpLaktQd0RNaXZreFhMdHkzNEFucENGblFZOHUtZ3lTbGNHeWJOOTJ4LU1CTWZ0aVFsVmN4MmFPNGdGNmJ3ZUFDb3ltYVo5WTJtR3VGVDdrMGdkNm8zd3ctVm0zSWF5WE9iWlQxWGFtdzYybGg2UVN2LUJaX2JGTklmOVROdFRUWHpvOWdLaGFUWXVnQUdLZXIxOTM2WThYNEMxOGFTRzZqZWpoTFN6SmdPT25xVVpO0gHWAUFVX3lxTFB0Z3NtUUpwUjAtWTJ0aUtwUlVXOFVOOUs0Z19XUW5rRXBqbVJwN0ZMMXNtUkllazc2YTVhZ3EyM1hKTUxSaFZoQXl2U0lRSjh5RFhMTjNNMnFCWkJEckZMX2RzcVdiMEo0TXdoUWhZMjhtWUtsQlhoTVlLLURVTXVveS1RNlY5VHA5dlZmaGx0X1k5YnBmRldEZ1hLb2M1dWp6SHJLX2VJSHdEUUxSUlB4MWkxMUVSMGVWbGZWdXVkTkxnUDVscGJSYUx6Mzk4cGJRUkdMM2c?oc=5"
-        },
-        {
           "title": "If EPS Growth Is Important To You, Bajaj Finance (NSE:BAJFINANCE) Presents An Opportunity - Simply Wall St",
           "source": "Simply Wall St",
           "sentiment": "Positive",
           "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPZS1uYUs3aGJBTnp6WFRXRDdESWt2WmtkZUMyTEs2dFJqX3I4M3pxMjRZUlo3MkVFV3g2MUx0a3FTSWxhNlZZaEliZFJRQm1ZSml3Q2ZWOVZ6VWMwME13OU1SWklrQ2VpR2ZPWnFlbU1lRG5RTWY3V2VhVmpzWXctcF8xLWtOQWRxUTFfdDA3SFRZRFJKYWVfSGlxbU5DTXB1Nl9HS3NFd2xXLS1Na2lzUnczay0wYnRDRzdjQWJZV053R2ZWX0ppYnp0SllLZ2c1Z3ZBczl1TkRicDVBRFQ2MEltNTY3S1hRTzFnVtIB8gFBVV95cUxQMzlPLUhKTV95STNCYW5HZExyNHBLdXVKellUTDNRemlRWTZTRzhQc0Z5ZDg1b3FlZGxYNlcyTDI0Q3NuY2JMaTBnWnU1a0EzZnphcWwzRXUtMW5FNVhQWTBPTHZGMlZGQ3RlSU43dHZ3a2JHR1EyRTNBeXlBZlhaaWxmaVZHOFl1dElXTVZQdVNZdl9zckdfTTFkZU5zdVpoWk10dHR2MzVzZzYwT3hUeGEzM0dtTDR1N05LdXhaLWpjMm82RE9GR1hnZlVkMVlTdU4xSG5PUFAxRmNWcjktdG9zMFY0UzdrTEw0dGdzbGxkQQ?oc=5"
+        },
+        {
+          "title": "Key facts: NSE:BAJFINANCE approves Rs175bn raise; Oct 19 results - TradingView",
+          "source": "TradingView",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTmNGdjk2ME5GTE1pV1RJazZBVEtod1JNOFpWb2E3UWdkeUhnc2JjTkR2ZWV6MVE3Ny12NDBsZS1YZmtPcDhKZk9waUtoU3dLWXdscXh1a29SUWZDcERLM1poMmpHQlRoVlFkZ2Nsb1FQb3hmUXpTVjFqY1Yxak5wWUhQMEJIREs4U0xpSWdyeFBlanlnNEw5aUFBZTI3QTBnR3FVZFlOUUpaUHhiUW9KRXY0N05rUTB4azhrZGJCZVozQQ?oc=5"
         }
       ],
       "chart_data": [
@@ -2020,7 +1624,7 @@
       "scores": {
         "tech": 98,
         "sr": 87,
-        "news": 74,
+        "news": 73,
         "composite": 88
       },
       "sr": {
@@ -2053,28 +1657,28 @@
       "reasons": {
         "technical": "CMP ₹5,732 (+0.54% 1D, +12.3% 20D) above 50 DMA (₹5,290) & 200 DMA (₹5,216), RSI 64.7.",
         "sr_analysis": "Immediate support S1 at ₹5,456 (-4.8%) and major floor S2 at ₹5,290; resistance R1 at ₹5,867.",
-        "news": "Aligned market coverage: \"Hero MotoCorp (NSE:HEROMOTOCO) Could Be A Buy For Its Upcoming Dividend - Simply Wall St\"",
+        "news": "Aligned market coverage: \"Hero MotoCorp: Scooter Growth and Demand Mix - Kalkine India\"",
         "risk": "ATR 2.6% (1.29x vol). Cap downside with 5200 PE hedge; exit if daily close breaches ₹5,247."
       },
       "conclusion": "STRONG BULLISH (88/100) — Sell Dec 5400 PE / Buy 5200 PE anchored safely below S1 (₹5,456), backed by higher-low uptrend holding above dma support and aligned news flow.",
       "headlines": [
         {
-          "title": "Hero MotoCorp (NSE:HEROMOTOCO) Could Be A Buy For Its Upcoming Dividend - Simply Wall St",
-          "source": "Simply Wall St",
+          "title": "Hero MotoCorp: Scooter Growth and Demand Mix - Kalkine India",
+          "source": "Kalkine India",
           "sentiment": "Positive",
-          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOVHFyWXFacENUWlg1bk5wMmxtaXJrM3ZQU0RTY0ljZUUya2ZleDdabWI4encxbl9GU0pydGhFM3ZKSG5ZWnR1UWlGS05NY204cG9BQW9BSkJKLUV5bEhtQzQxTHFBcTB1dk9iLWc4T24xLVQ5QktfZDM0NnBoUGdkWGpKYzNMNDhWS2xFOS1jRHdQRExMUzdkYzEzS0lOQmttRkw1RFIwNXFlb0ItS1pPZG1YMlRJTkU2ZmtoaWlHajdrN2tNX3Z4OHdDWkxuR1F1b0VfYjdmWkVGXy1i0gHiAUFVX3lxTE9qZENnOWhaOGFjMlduM0xiWl9aQXZKdEpDakJ2XzdQRzRNLU9jUms5aGx2SmRlazBfYlhTcjBfTGVDNW81REVtVDZPNGdmS0E5aUhWbllaOU1VMVgtaU8tSkl4U3JoVzBCUkhuNFFTd0QwUnhjZHgyU0tBYzdLUU5BVVFHc2hHTUUyTHVWTDlKWTJ1NmZOZ1k2Y0F1MFVKUEpQcXUtbjhKQWJrUm1TdWgzeGpObWJLVGE4MzczYWhMMmFISEFJUmxPNWoyd2JhQUVWUU1EY1B5WGFkX0RZeFpPUnc?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxORmxqak1TR3ZPRjgxVEhJYTRhYjBKa3lLMWlYM2ZFSlhvSHpycUdZYTdVOE9xSlBPN1VfVlp4dUdYZ1RuWEdBSjhrbTNIZ1F3R1pGTTZIRm04VGNwYk9nS3F4WmFiMGVqbHc4ZV9pUjJpZnJwZDFQVG9oTFZ2MF9sWlhDcG1PS2pxajV1ZVZhX3k2bERhSDNYa1RVQVdkVHlHVi0xQXd2bFhqMS01UDJzNGNxd2ZxWEd3V1NVaQ?oc=5"
         },
         {
-          "title": "Hero MotoCorp's (NSE:HEROMOTOCO) Strong Earnings Are Of Good Quality - Simply Wall St",
-          "source": "Simply Wall St",
+          "title": "Hero MotoCorp Shares Gain 0.66% After Rs 3,200-Cr Andhra Investment Push - HDFC Sky",
+          "source": "HDFC Sky",
           "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPYnVjMnFlN0U0OFJibEFFdTN4R3FlSHlMQ1pYQmpPT3Rhd0xOS3RmOHVsdnpDZXdYVUo5SnFyTVFxQ2RlS0t3bEFjVnFiRzBJNktNUENUYl9LNy1zaFB6ZXQ1MWlKTjUwZjlDN0lzbmNmNWJhRExYVHJsTHBRWEs3a0ZLc0ZkSjlkMEJla3RQUGwxenBXaThvVERfd2Y5YTRSdlkzSFQyTk4tcVY2M1BvSDhfUjV5bjZVVnlLOFhmSVNpRmtnb0hXSmdXTUpFZFF1eUFUS0pUemZ0ZG9zRlHSAeMBQVVfeXFMTWc4RVBKMllORzM0Zy1fTDZxUktDejJfTkJJZ1ZUV2VZc05sWDJzaWlMb2N1SGlBMGRIaGFHQXh1cUtoS3pwS205clRPRW1KZ1JvMnp2NHpzTnFLMF9DTjJaYlBpLThudXhTSzcxb2dSMUZheDVDcnZabWl3ci1rNW9YcDVVX0R2Ynp6ZTdJQ1RhVG11Uzc1S24zay1jdnFVSENfeUdTVGQ0cy15dHdTYU9nczhlOHdwRU1IZFdlbkRGT2F0X0Q1OFhyOWxjX3RGTnpCTUlVVzItUWVuSjJhNkZKYVk?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPR3VJMVREYWRwUGt6TUtSNGxadnI1Y3V0U2NnZFRzemIzcE5RTF9adFdGUm1yQUxrTVRyQkk5V3FLMV9mYkFVMWp6eU1DaXV5ZmNIc2oxU2pRNjgzQ01JWkZIUU45eER3bmdnQlJLUDgyaW9qZGZmN1hSU3YtRVZOWEtFWlA?oc=5"
         },
         {
-          "title": "HEROMOTOCO Stock Price and Chart — NSE:HEROMOTOCO - TradingView",
-          "source": "TradingView",
+          "title": "Hero MotoCorp Ltd spurts 2.14%, rises for fifth straight session - Business Standard",
+          "source": "Business Standard",
           "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5IWG9xeUUxOUZxUUgzelNFT1AybmZGSFFBRUREY01YbTQ0TDhKbzNxSGxwQzExYWRKSnEwQWxERVg0ZWM4U3QycEZfSjl5dUNqckg0WXBNTjBqeTNQNmhYZw?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOMU5IR2VqMnB0WHN3aTlQLUh3ekZMWWhGOUFabjNla2hFaXhSWDJDdFBSY2J3RHlILUtOd0ViNndUNzNsdFctWTdQODE1X2xFOWFRRUF2WUx6WENCVlhMekM0aWFRcVREeV9aVzRMT2tVOXhvUDEwZkJZU0hESFJ4TGt5cXVBX1ctUXlGUzgza0hhQUhoakstVlUzdmxGMkcxbEQ3cmFLZDhXRG5PMUxqU3J0RUE1a0FLckoxelkwNkh2QTJHZnpULVNVUmVIYXJzUzQ0aW1EOS1pTl9F0gHiAUFVX3lxTE11TGQ0ejdDZHRIU2hhVG1pSEhrV1F6NWxXMGppbTN3eGNETmVRcnM2cGU3UUZKaXBXTWpFakxvZl81MmhuamJpcEVTTktNQ0VYTmlDVThLVG5YRFo2dU5oVkpZeHpwZ294TGk1NmltOFpLUmVoV1FOc2lrMFVQZ0JkNjdGSnVIWmNITHN2OE1vcHJGbjRQYm1EdTk5aTh6blFNQkdOM19VbmR2VjVVcTl6bFNPOVRXakhPUy1paVFwUkkyU2UxNlRqV2cwNEFGT0RBTHFqWHUtM2pfVC1BbjdUNHc?oc=5"
         }
       ],
       "chart_data": [
@@ -2449,28 +2053,28 @@
       "reasons": {
         "technical": "CMP ₹511.6 (+2.31% 1D, +11.4% 20D) above 50 DMA (₹452.4) & 200 DMA (₹407), RSI 67.8.",
         "sr_analysis": "Immediate support S1 at ₹488.8 (-4.5%) and major floor S2 at ₹452.4; resistance R1 at ₹521.9.",
-        "news": "Aligned market coverage: \"Kotak Mahindra Bank shares down over 3% - The Hindu\"",
+        "news": "Aligned market coverage: \"Kotak Mahindra Bank (NSEI:KOTAKBANK) Stock Forecast & Analyst Predictions - Simply Wall St\"",
         "risk": "ATR 2.2% (0.83x vol). Cap downside with 460 PE hedge; exit if daily close breaches ₹465.3."
       },
       "conclusion": "STRONG BULLISH (88/100) — Sell Dec 480 PE / Buy 460 PE anchored safely below S1 (₹488.8), backed by breakout near 52w high above support and aligned news flow.",
       "headlines": [
         {
-          "title": "Kotak Mahindra Bank shares down over 3% - The Hindu",
-          "source": "The Hindu",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQLW1UVHdkd0lMaXFzUHZlR1BlQmpOdS02eGtNZGh6MXdCTC1laG5KbG0yU1pXN2FPazk3VzRtZmFkVjVQQzBWNllUMVhhaFRsTDdtSnQzcG9QZ3VLNEdReWVsRVlQRTlSNDNqdTNZXzU0bmRpdkgwNzRvYzgzeXI0ZDdkRklmUTNrZG1Ia0ZkckhBWllUVWs4LWs3TmtDX2xsQVE?oc=5"
-        },
-        {
-          "title": "Here's Why Kotak Mahindra Bank (NSE:KOTAKBANK) Has Caught The Eye Of Investors - Simply Wall St",
+          "title": "Kotak Mahindra Bank (NSEI:KOTAKBANK) Stock Forecast & Analyst Predictions - Simply Wall St",
           "source": "Simply Wall St",
           "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQSUE0MnhpWDNIZzFpQkNDWmhHVVFUUUxPNGRXWDJjYWRYOEZGU0VWcWJfcGpOOFJiSEtSX0dsVm9lQXhQLTBRWk5vTW11M25rMkkyVUV6eF9sZHNEeUZMRC1IQVZhb3ZlSUlzNkFFMEtPUmcxNlluMGg0SDF4T1VQTXFhMXhtOHcydi1MMGdtTGplOFZ1QVNCODNtUFlMTG55WTI5R2pTR3licXNvNVc5X2V3OFVkUGhlT1p2TEExdGl1aG95RWdnVXgwcklhS1VZa0FWUGlTUjdOaXBabWow0gHkAUFVX3lxTE9PeWJRQy1Fa2g1SFdfa0xMa21Ma0lFTzBKNk9ja0twM25Pd25FWHIwWWpOSGczRThvMGhwOVNrdUtMeWVWZmx2RjhrWmhwbVVTY0U1RktZYmt0V1o3N3BKYzhPdTJrTnZzS3otZnBmSFM0WV9xelhXUzhqTFZZX0RVbmNXa2N3Q1hTU2NHcFZHQlZOTUFEZWc2OE8yTnl5SDZ1OGpXakdkVE5wQlFxN0xDWkFEeWVjZ3gzWDFNTUQ5SkhBc0dYWTlxaTJzUUI3RzBPN3FnWU00YjJJM3ZWS0dpRm96bQ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPLWx4NEJzQnhETUNfTTc3alJpNXIybjk0RGxGOVFEMm8xUjlLenJCT2o2UzNzdS1PQXNlNnRod2E0VFhVMUFNYjA5TWdrQzdZZUlybU5HRTNmc3Vza2t0TTNHb1N0Y1ktSmhfZTYzSk9EcnJzVENuNG5FWVBRSnVsV0hhbkpENUlUSnNBZnpR?oc=5"
         },
         {
           "title": "Kotak Mahindra Bank Stock Prediction 2026: Analyst Target - Univest",
           "source": "Univest",
           "sentiment": "Neutral",
           "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8zVFBEZEdQVU1vUm9pRnNjUXFlQi1TM0lLYlBZUWNaeUdQZUR0SDE4cHRNNnVwOUNmalBjUzNDeFd4eDRhd3lnQkxvVHh4c3Npbld0bGI5NG9qSkpleHJvLTk1SmEtSEkzNkNJaHcwcmdSelF2?oc=5"
+        },
+        {
+          "title": "Kotak Mahindra Bank Executes Rs. 193.52 Crore Block Trade on NSE - scanx.trade",
+          "source": "scanx.trade",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQcUltSWdQOFJ5S1BWOU5Vbktjb19aQm9RZmZubHJaM2VnSDU2ZzhORGRoV0J5ZGV5eW1nN2lEb0N3S2NCSG1NNDVtY1VUUVNWV0FiYlEwNlI5LTc4OXZnX2hVR21YY09nUXNEOHg0NnJ6ZWdFZ0xZaVJSRHZsQXd4TlV5OXZtNHdoY3VVemQwSGlmLV9aRlNXV0FZLUpQN241TVBLVHF5VTB1eV9hZlZvNFFKQ1hKNEphblpLNk95dw?oc=5"
         }
       ],
       "chart_data": [
@@ -2845,11 +2449,17 @@
       "reasons": {
         "technical": "CMP ₹2,146 (+3.79% 1D, +8.8% 20D) above 50 DMA (₹1,943) & 200 DMA (₹1,886), RSI 62.9.",
         "sr_analysis": "Immediate support S1 at ₹2,097 (-2.3%) and major floor S2 at ₹1,943; resistance R1 at ₹2,189.",
-        "news": "Aligned market coverage: \"Bharti Airtel Ltd. Share Price Today - Bharti Airtel Ltd. Stock Price Live NSE/BSE - CNBC TV18\"",
+        "news": "Aligned market coverage: \"Bharti Airtel Share Price - Live NSE: BHARTIARTL Stock Price & Chart - Upstox\"",
         "risk": "ATR 2.2% (0.74x vol). Cap downside with 1950 PE hedge; exit if daily close breaches ₹1,980."
       },
       "conclusion": "STRONG BULLISH (88/100) — Sell Dec 2050 PE / Buy 1950 PE anchored safely below S1 (₹2,097), backed by breakout near 52w high above support and aligned news flow.",
       "headlines": [
+        {
+          "title": "Bharti Airtel Share Price - Live NSE: BHARTIARTL Stock Price & Chart - Upstox",
+          "source": "Upstox",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5yVGN2YlBzbU5xc0FJSkctUlVUMzAzSHdiOENtSzV1TlJyZHhSVGZIVVVyUEw0MVpwMm1HVDRxOGM3akMyaGhNaUZUZ09TQ0N4b2Vjd3lLaW1DaEg4QXRJbU5BQjZJcjN3MGlBSQ?oc=5"
+        },
         {
           "title": "Bharti Airtel Ltd. Share Price Today - Bharti Airtel Ltd. Stock Price Live NSE/BSE - CNBC TV18",
           "source": "CNBC TV18",
@@ -2857,16 +2467,10 @@
           "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBxVTFXRWtRM0F5WUVsTVZtZUlYa1Z2Sjh5NVRhWENtR093dFZnSEYxbEF2RF83c3RxYXhzM2ZEaFJ1T1czTjRiUkh0NTAwaGh5cjg3V1pPd0hSVXZsRmV0N241S3llT1d6VzFhWDJaUkNkbzNmRTJGS3BjdzN1SG8?oc=5"
         },
         {
-          "title": "Bharti Airtel Stock Price Forecast. Should You Buy BHARTIARTL.NS? - StockInvest.us",
-          "source": "StockInvest.us",
+          "title": "Bharti Airtel Limited (NSE:BHARTIARTL) Just Reported First-Quarter Earnings: Have Analysts Changed Their Mind On The Stock? - Simply Wall St",
+          "source": "Simply Wall St",
           "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAyb1k0VGZWV0NldGFrODRKb3VPZVlWcjlqeGJ5ODNXdWQ2QXVqRnB5Z3lQbUFZUXpMS2p4YXExRVFDcVlrbHh0M1h4UzNNS18zNGZPNg?oc=5"
-        },
-        {
-          "title": "Bharti Airtel Ltd (BHARTIARTL-NS) Share Price Today, Live Chart and News - TechGraph",
-          "source": "TechGraph",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1ySk9lZHk5a0NCOExXUWRvdGk3MFJJZG1nN1I3MW1VRUowbFZsYTNhLXg0YXJUejg5RExoM2RSdHhiMWFMVkJfVmRJSFZuQ2tsd2kwOFRYbkdGS0l5VUJ0OHBLZjdTTDZx?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQYnU1cE5DVDlQVkpZVXdtWEpYVkpaN2tGN2loLWlZQ3VZYm9qd2FsMlVicnUzUTVpT2JLZFVzZGdyM2FfOTdUQVc3NEdtZ056bEJOSG5PNkROWFdVM3dlZXFuaGpkeWtvX1IxVGU0dGV3a2JZOGJXWUV4Wk9KVmlkRmMtUHZCN0czRUpsRkJ5YU1jM0R3dkxtSEh2TUNtTVNzdmIyQ3J4akk2cjdOd1lKNXdvelIwcnZoUnNWcWdVTzEwcVFVLXRIZlNvZ1g4Q1dxRGNQY3hFdFrSAd4BQVVfeXFMTXVWV2lwMUZPR1VEZmNIbDF2NVNqWktKY1pNbnZHb3dYN21pbUtGUWhacWpQRG9UM0ZjeGdUa1hkNVFJMUU4TFNNN0w5bks3ZkNoby00UTQzTWYyM0l6X2FVVmVmd2lxVEdXY002bVBUazZicnZ6UXJjR21aX19DNjlVSnV3WXJUWnB5dkdUOTNVbVdqRzNjREo2a1BwSk9OZC1CWGs4MHZKSHBTaDVHNnBtOU03TWtKRWVYemZGWjVHdDFwNG13aERBVFNDWmJPLWhRdUtpS1I2U1dkOWx3?oc=5"
         }
       ],
       "chart_data": [
@@ -3184,6 +2788,402 @@
           "c": 2146.3,
           "dma20": 2096.78,
           "dma50": 1942.91
+        }
+      ]
+    },
+    {
+      "symbol": "HAL",
+      "name": "Hindustan Aeronautics",
+      "sector": "Defence / PSU",
+      "bias": "bullish",
+      "rating": 88,
+      "tier": "Strong Bullish",
+      "tier_code": "strong_bullish",
+      "strategy": "Bull Put Spread / OTM Put Sell",
+      "cmp": 5274.2,
+      "chg_1d": 3.95,
+      "chg_20d": 8.3,
+      "rsi": 69.0,
+      "dma20": 4905.22,
+      "dma50": 4835.01,
+      "dma200": 4489.14,
+      "dist_52w_high": -0.6,
+      "vol_ratio": 2.0,
+      "scores": {
+        "tech": 98,
+        "sr": 87,
+        "news": 74,
+        "composite": 88
+      },
+      "sr": {
+        "s2": 4549.3,
+        "s1": 4905.22,
+        "pivot": 5074.77,
+        "r1": 5505.43,
+        "r2": 5736.67,
+        "s1_dist_pct": -7.0,
+        "r1_dist_pct": 4.38,
+        "structure": "Breakout Near 52W High Above Support"
+      },
+      "expiries": {
+        "current": {
+          "zone": "₹4,800 – ₹4,900",
+          "invalidation": 4752.0,
+          "short_strike": 4900,
+          "hedge_strike": 4700,
+          "est_credit": 56.0
+        },
+        "next": {
+          "zone": "₹4,800 – ₹4,900",
+          "invalidation": 4752.0,
+          "short_strike": 4900,
+          "hedge_strike": 4700,
+          "est_credit": 56.0
+        }
+      },
+      "lot_size": 150,
+      "reasons": {
+        "technical": "CMP ₹5,274 (+3.95% 1D, +8.3% 20D) above 50 DMA (₹4,835) & 200 DMA (₹4,489), RSI 69.0.",
+        "sr_analysis": "Immediate support S1 at ₹4,905 (-7.0%) and major floor S2 at ₹4,549; resistance R1 at ₹5,505.",
+        "news": "Aligned market coverage: \"HAL Forecast — Price Target — Prediction for 2027 - TradingView\"",
+        "risk": "ATR 2.6% (2.00x vol). Cap downside with 4700 PE hedge; exit if daily close breaches ₹4,752."
+      },
+      "conclusion": "STRONG BULLISH (88/100) — Sell Dec 4900 PE / Buy 4700 PE anchored safely below S1 (₹4,905), backed by breakout near 52w high above support and aligned news flow.",
+      "headlines": [
+        {
+          "title": "HAL Forecast — Price Target — Prediction for 2027 - TradingView",
+          "source": "TradingView",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9haF9Wa0ZUdjdrMkxOVDJhSXhMdndtdjRROHJHWlZ1WHVZeFNQRkszTDlpOHhtUjZULUpPQ2dtaW9PVUpRU1VHb2p2YS1WTFp2LWI3dUZZVFV4NWlINkRtbmZ1ZVU5LS1jV25iQ05xOVRzYXF6?oc=5"
+        },
+        {
+          "title": "HAL shares jump 4% as DAC clears helicopter procurement, CLSA bullish; check target price, upside - Moneycontrol.com",
+          "source": "Moneycontrol.com",
+          "sentiment": "Positive",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPX3ZTZFoxMmJiZmNpRDJKQ0lRczZ6aTAyN1VfMTlENWlORENyMzN2NlZPR0JTM0hfajBmS3hUWmtFLWVmZ1JlQ0Jra0FpMk5IZU5KTEZwbDVZay1hRFdkblZ6em4yOUVIUEQyQ20yWXBfQUdLbTFGelFOTzJNT3VZcEhzQ1VZOWlxNmhqSkZfQzVTcF9uMnZmVVZDTDhoYkV4UGFiQzNZMFhMY1lRdlRVWk5ZVWpuVzZYc0haaUVpaG5TS25vV2R4UGc5ak9MUmc5S0szVHJyMVB3Rmk5SXdqNExDWVhwU3k4TEt4ME1GWnJaZ9IB9wFBVV95cUxPZDhRamZ1TlpfTVNYa0xVcGxYQTZjUE11ZG02MEtnOFVuT2FNVVU0b3hDX1JNeGVwdUxBTGd5Q0twMC1vb2x0U2kwM1pTQkZLUEZMbm9zOGtMYVloTjdxblQ1ZFVoc2pvVUpkcEIzRE1LSkhpRnItWEdNVG9XRTMybC1qZmEzTGFFZG9KWTFqUzU0OGN2OFdvYTZyMlNReTIwck55b0FSa3Vsc3RpdGthcVkzUFIyM2R1YmV1bVJCU3Q0RTJpd0wzNnRmeDJXSWFSVUc5bkNLXzFGWnNDdncyOXRyY0xPSUU5M042MjZpNDI1SE42dmJn?oc=5"
+        },
+        {
+          "title": "Hindustan Aeronautics soars 6%; what's driving this PSU defence stock? - Business Standard",
+          "source": "Business Standard",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOTHU5d0IzYWVfNzl5Q2NtNEFzeDRSWDlsUnZVOVRBSGVhZWRyYk5GYjhBSFpiNHBTV2g4YS1BRjJZeDBwWjRvLUdkS0otNlVYbWoydWdqUzQ3MnZrLUNXTHU3cUpYOHFNd1NvdXZIeVhmUlE4MXdEZ0U3cnFqdWhEY1k0MUlNcG9qR21pcFYyU1VTSV9SUFlIVUNabjZMN3ZFRkpKZHFiaURoV1RzOUZwdUREcmI5aGM4RnhOcnUwWlF6ekF3dnJjVkFjaUFnMnPSAdQBQVVfeXFMTVZ4a0QtUzhWLV9QTVZhaUk3dmRkSUhpQ1VmZWtEWkw5cXpJM1k1alBxbllCOTgtZ2NEQVdJOV95TXFVdmU1cjY5MDZKOVkxdXRndTZBVFpHTkNnRUxqNFZyc2ZmUllmc3AwZUdRYll5ZGt4Q0N2RE1wOGhESXFXSU13YXNyczhzZFhfS21ZdXY0QURuZlo1allqdFdITHRCQzZtUWlaX3U0SzhyY0x5dFB5VGZYUDRVYmNycktCN1VSMFluaU0weUlva2dyMHZ4cy1rV1U?oc=5"
+        }
+      ],
+      "chart_data": [
+        {
+          "d": "08 Oct",
+          "o": 4756.7,
+          "h": 4759.8,
+          "l": 4620.5,
+          "c": 4647.4,
+          "dma20": 4765.83,
+          "dma50": 4822.58
+        },
+        {
+          "d": "09 Oct",
+          "o": 4650.0,
+          "h": 4696.0,
+          "l": 4590.0,
+          "c": 4655.6,
+          "dma20": 4748.58,
+          "dma50": 4824.04
+        },
+        {
+          "d": "12 Oct",
+          "o": 4662.0,
+          "h": 4777.0,
+          "l": 4662.0,
+          "c": 4760.0,
+          "dma20": 4739.08,
+          "dma50": 4827.8
+        },
+        {
+          "d": "13 Oct",
+          "o": 4760.0,
+          "h": 4875.0,
+          "l": 4720.0,
+          "c": 4869.0,
+          "dma20": 4737.28,
+          "dma50": 4832.43
+        },
+        {
+          "d": "14 Oct",
+          "o": 4872.0,
+          "h": 4948.7,
+          "l": 4872.0,
+          "c": 4933.0,
+          "dma20": 4749.18,
+          "dma50": 4837.48
+        },
+        {
+          "d": "15 Oct",
+          "o": 4910.0,
+          "h": 4951.0,
+          "l": 4862.0,
+          "c": 4910.0,
+          "dma20": 4759.9,
+          "dma50": 4843.17
+        },
+        {
+          "d": "16 Oct",
+          "o": 4920.0,
+          "h": 4989.0,
+          "l": 4906.6,
+          "c": 4989.0,
+          "dma20": 4769.95,
+          "dma50": 4850.24
+        },
+        {
+          "d": "19 Oct",
+          "o": 4980.0,
+          "h": 5012.0,
+          "l": 4923.0,
+          "c": 4959.0,
+          "dma20": 4777.89,
+          "dma50": 4851.22
+        },
+        {
+          "d": "21 Oct",
+          "o": 4948.8,
+          "h": 4969.2,
+          "l": 4825.0,
+          "c": 4854.4,
+          "dma20": 4779.31,
+          "dma50": 4850.3
+        },
+        {
+          "d": "22 Oct",
+          "o": 4790.0,
+          "h": 4901.9,
+          "l": 4765.2,
+          "c": 4875.0,
+          "dma20": 4783.06,
+          "dma50": 4849.44
+        },
+        {
+          "d": "23 Oct",
+          "o": 4874.4,
+          "h": 4894.7,
+          "l": 4716.3,
+          "c": 4725.0,
+          "dma20": 4777.51,
+          "dma50": 4845.96
+        },
+        {
+          "d": "26 Oct",
+          "o": 4716.0,
+          "h": 4814.9,
+          "l": 4642.0,
+          "c": 4775.0,
+          "dma20": 4777.55,
+          "dma50": 4841.76
+        },
+        {
+          "d": "27 Oct",
+          "o": 4799.8,
+          "h": 4926.1,
+          "l": 4793.0,
+          "c": 4855.0,
+          "dma20": 4780.3,
+          "dma50": 4840.16
+        },
+        {
+          "d": "28 Oct",
+          "o": 4800.0,
+          "h": 4854.0,
+          "l": 4748.0,
+          "c": 4850.0,
+          "dma20": 4785.9,
+          "dma50": 4836.57
+        },
+        {
+          "d": "29 Oct",
+          "o": 4838.0,
+          "h": 4869.9,
+          "l": 4777.1,
+          "c": 4869.9,
+          "dma20": 4801.93,
+          "dma50": 4832.78
+        },
+        {
+          "d": "30 Oct",
+          "o": 4868.8,
+          "h": 4868.8,
+          "l": 4795.0,
+          "c": 4853.7,
+          "dma20": 4811.21,
+          "dma50": 4827.88
+        },
+        {
+          "d": "02 Nov",
+          "o": 4850.0,
+          "h": 4896.6,
+          "l": 4812.4,
+          "c": 4855.0,
+          "dma20": 4823.91,
+          "dma50": 4824.64
+        },
+        {
+          "d": "03 Nov",
+          "o": 4868.0,
+          "h": 4974.6,
+          "l": 4835.2,
+          "c": 4958.6,
+          "dma20": 4837.84,
+          "dma50": 4823.85
+        },
+        {
+          "d": "04 Nov",
+          "o": 4936.0,
+          "h": 5091.6,
+          "l": 4918.1,
+          "c": 5079.1,
+          "dma20": 4851.0,
+          "dma50": 4825.43
+        },
+        {
+          "d": "05 Nov",
+          "o": 5100.0,
+          "h": 5119.0,
+          "l": 5030.0,
+          "c": 5043.0,
+          "dma20": 4865.84,
+          "dma50": 4828.17
+        },
+        {
+          "d": "06 Nov",
+          "o": 4970.5,
+          "h": 4998.3,
+          "l": 4828.0,
+          "c": 4980.0,
+          "dma20": 4882.47,
+          "dma50": 4829.77
+        },
+        {
+          "d": "09 Nov",
+          "o": 4985.0,
+          "h": 5018.0,
+          "l": 4841.2,
+          "c": 4999.0,
+          "dma20": 4899.64,
+          "dma50": 4832.44
+        },
+        {
+          "d": "11 Nov",
+          "o": 4999.0,
+          "h": 5055.0,
+          "l": 4921.1,
+          "c": 4949.0,
+          "dma20": 4909.09,
+          "dma50": 4833.44
+        },
+        {
+          "d": "12 Nov",
+          "o": 4962.0,
+          "h": 5017.9,
+          "l": 4736.6,
+          "c": 4843.4,
+          "dma20": 4907.81,
+          "dma50": 4833.09
+        },
+        {
+          "d": "13 Nov",
+          "o": 4843.0,
+          "h": 4884.4,
+          "l": 4765.0,
+          "c": 4809.8,
+          "dma20": 4901.64,
+          "dma50": 4833.25
+        },
+        {
+          "d": "16 Nov",
+          "o": 4814.0,
+          "h": 4830.5,
+          "l": 4756.6,
+          "c": 4789.0,
+          "dma20": 4895.59,
+          "dma50": 4832.88
+        },
+        {
+          "d": "17 Nov",
+          "o": 4798.0,
+          "h": 4803.0,
+          "l": 4727.0,
+          "c": 4727.0,
+          "dma20": 4882.49,
+          "dma50": 4831.82
+        },
+        {
+          "d": "18 Nov",
+          "o": 4732.9,
+          "h": 4768.6,
+          "l": 4644.1,
+          "c": 4675.0,
+          "dma20": 4868.29,
+          "dma50": 4830.01
+        },
+        {
+          "d": "19 Nov",
+          "o": 4690.0,
+          "h": 4760.0,
+          "l": 4680.0,
+          "c": 4760.0,
+          "dma20": 4863.57,
+          "dma50": 4828.09
+        },
+        {
+          "d": "20 Nov",
+          "o": 4762.1,
+          "h": 4819.0,
+          "l": 4742.4,
+          "c": 4809.0,
+          "dma20": 4860.27,
+          "dma50": 4827.16
+        },
+        {
+          "d": "23 Nov",
+          "o": 4820.0,
+          "h": 4834.3,
+          "l": 4755.0,
+          "c": 4780.0,
+          "dma20": 4863.02,
+          "dma50": 4822.14
+        },
+        {
+          "d": "25 Nov",
+          "o": 4845.0,
+          "h": 4944.0,
+          "l": 4791.7,
+          "c": 4936.0,
+          "dma20": 4871.07,
+          "dma50": 4820.85
+        },
+        {
+          "d": "26 Nov",
+          "o": 4920.0,
+          "h": 4965.0,
+          "l": 4898.0,
+          "c": 4909.6,
+          "dma20": 4873.81,
+          "dma50": 4820.04
+        },
+        {
+          "d": "27 Nov",
+          "o": 4909.6,
+          "h": 5148.0,
+          "l": 4905.0,
+          "c": 5074.0,
+          "dma20": 4885.01,
+          "dma50": 4823.42
+        },
+        {
+          "d": "30 Nov",
+          "o": 5090.0,
+          "h": 5306.0,
+          "l": 5089.1,
+          "c": 5274.2,
+          "dma20": 4905.22,
+          "dma50": 4835.01
         }
       ]
     }
@@ -3590,7 +3590,7 @@
       "name": "Polycab India Ltd.",
       "sector": "Cables & Wires",
       "bias": "bearish",
-      "rating": 85,
+      "rating": 88,
       "tier": "Strong Bearish",
       "tier_code": "strong_bearish",
       "strategy": "Bear Call Spread / OTM Call Sell",
@@ -3606,8 +3606,8 @@
       "scores": {
         "tech": 86,
         "sr": 85,
-        "news": 85,
-        "composite": 85
+        "news": 94,
+        "composite": 88
       },
       "sr": {
         "s2": 6663.0,
@@ -3639,17 +3639,11 @@
       "reasons": {
         "technical": "CMP ₹7,591 (+2.18% 1D, -2.0% 20D) pressured below 50 DMA (₹7,947) & 200 DMA (₹8,456), RSI 45.5.",
         "sr_analysis": "Overhead resistance R1 at ₹7,808 (+2.9%) and R2 at ₹7,947; downside support S1 at ₹7,238.",
-        "news": "Strong confirming catalyst: \"Polycab India (NSEI:POLYCAB) Stock Forecast & Analyst Predictions - Simply Wall St\"",
+        "news": "Strong confirming catalyst: \"F&O alert: Polycab to exit NSE's Futures & Options segment; stock dips 5% - Business Standard\"",
         "risk": "ATR 3.2% (1.05x vol). Check NSE MWPL ban list; cap upside with 8300 CE and exit above ₹8,181."
       },
-      "conclusion": "STRONG BEARISH (85/100) — Sell Dec 8000 CE / Buy 8300 CE positioned above R1 resistance (₹7,808), backed by bearish chart structure and negative news overhang.",
+      "conclusion": "STRONG BEARISH (88/100) — Sell Dec 8000 CE / Buy 8300 CE positioned above R1 resistance (₹7,808), backed by bearish chart structure and negative news overhang.",
       "headlines": [
-        {
-          "title": "Polycab India (NSEI:POLYCAB) Stock Forecast & Analyst Predictions - Simply Wall St",
-          "source": "Simply Wall St",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSVV3dUVPODNBX0tVN0tKcmkyaklGSEt1azVLUlRwNkpjejFOM2pWbkt6ZVRjemxFcG9LdUpFV0NIWEtUU0c5c3gxTlhmRV93bjhyUVNBay1BamNnVVNMd0JRUzhMb2dia0RvV2F0OGtKYUxrOWtEX1dVTGwtZWNHcV9pOEl0NjVvSDRydDZn?oc=5"
-        },
         {
           "title": "F&O alert: Polycab to exit NSE's Futures & Options segment; stock dips 5% - Business Standard",
           "source": "Business Standard",
@@ -3661,6 +3655,12 @@
           "source": "Kotak Neo",
           "sentiment": "Negative",
           "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPd2FpOVhJWnpjbHdwa2hFODFlS1pEdFVOcjFWQk9CUDRWQ0xFQWhjS2FxZ2huRFkwOXJMNTMxZ3REOVNBV1RITXVJYmFrT01wZU9KUnY3eERQLTVsZWZSNWRoRkRpN0FrMWp6TUxyaHVuS1E2ZTc3R0g3RFBMZ2hmYTJ3Z0JaMlZFbWsyLU9Bb0dCRTFSUzZaZHVEbUpZcjIxcy1Yd1RlZWxYRmpNcEE3UQ?oc=5"
+        },
+        {
+          "title": "Polycab shares fall up to 5% as NSE to exclude company from F&O segment - Moneycontrol.com",
+          "source": "Moneycontrol.com",
+          "sentiment": "Negative",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQbDJxQUs2cmdEODFUNmZVVkEwczRDTEFBQ1RlS0dsWk9vaXJmWlNnc1NnSHVraGZEMEJ6aTdST2drazZpaGgtYXQzSFVEYVZ4WHdQTkhkdE9YUHNpMWVZVEZfemFXc2FXNXBsU09TX2xJdUVvaTVKN2gwMXQ0empMMFlpczF2bTBHdnBBZFl0V192UWl0a2pRZzFUYk9MTy1aT0pGV1dxUjl5WmpjLWRUYW1Fcm1Lc2N1ODhfNFBGdWxyYkZQaHNpenVHaDNoQ0xy0gHWAUFVX3lxTE9sa1h1d0o5cVFWT05QSEhzdmhxVzk0T0k4UWhFUklDelBHSnFwQXFUZ0RnTEtwWXBaZGFGOTUtbkZVeURXdDBsMlF2UThtLTFXZ25rc0R5YXpLdHV4OUliUnl2LVNIdkpmWHZ5aHhGNU1SUnNNN2xpSGVuMElkalYxc1dSeGdSdElmUlhXSlRPRmMtVGlUY2RZempMcmdGVXdmX3RIRlJ3Wkh1OFoyZWs5aTBGYXMyYTRka093WUM2RjYtaG9LbkFtc0czaldQbVUyM2NjaVE?oc=5"
         }
       ],
       "chart_data": [
@@ -3978,402 +3978,6 @@
           "c": 7591.0,
           "dma20": 7711.15,
           "dma50": 7947.23
-        }
-      ]
-    },
-    {
-      "symbol": "TATASTEEL",
-      "name": "Tata Steel Ltd.",
-      "sector": "Metals",
-      "bias": "bearish",
-      "rating": 83,
-      "tier": "Bearish",
-      "tier_code": "bearish",
-      "strategy": "Bear Call Spread / OTM Call Sell",
-      "cmp": 165.75,
-      "chg_1d": 1.1,
-      "chg_20d": -2.19,
-      "rsi": 38.9,
-      "dma20": 176.78,
-      "dma50": 177.63,
-      "dma200": 190.99,
-      "dist_52w_high": -24.61,
-      "vol_ratio": 1.07,
-      "scores": {
-        "tech": 88,
-        "sr": 95,
-        "news": 66,
-        "composite": 83
-      },
-      "sr": {
-        "s2": 134.85,
-        "s1": 156.7,
-        "pivot": 172.15,
-        "r1": 176.78,
-        "r2": 190.99,
-        "s1_dist_pct": -5.46,
-        "r1_dist_pct": 6.66,
-        "structure": "Lower-High Downtrend Under Overhead DMA Supply"
-      },
-      "expiries": {
-        "current": {
-          "zone": "₹175 – ₹185",
-          "invalidation": 186.8,
-          "short_strike": 180,
-          "hedge_strike": 185,
-          "est_credit": 1.4
-        },
-        "next": {
-          "zone": "₹175 – ₹185",
-          "invalidation": 186.8,
-          "short_strike": 180,
-          "hedge_strike": 185,
-          "est_credit": 1.4
-        }
-      },
-      "lot_size": 5500,
-      "reasons": {
-        "technical": "CMP ₹165.8 (+1.10% 1D, -2.2% 20D) pressured below 50 DMA (₹177.6) & 200 DMA (₹191.0), RSI 38.9.",
-        "sr_analysis": "Overhead resistance R1 at ₹176.8 (+6.7%) and R2 at ₹191.0; downside support S1 at ₹156.7.",
-        "news": "Aligned market coverage: \"Tata Steel Limited (TATASTEEL.NS) stock price, news, quote and history - Yahoo Finance Singapore\"",
-        "risk": "ATR 3.2% (1.07x vol). Check NSE MWPL ban list; cap upside with 185 CE and exit above ₹186.8."
-      },
-      "conclusion": "BEARISH (83/100) — Sell Dec 180 CE / Buy 185 CE positioned above R1 resistance (₹176.8), backed by bearish chart structure and negative news overhang.",
-      "headlines": [
-        {
-          "title": "Tata Steel Limited (TATASTEEL.NS) stock price, news, quote and history - Yahoo Finance Singapore",
-          "source": "Yahoo Finance Singapore",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE81WXNmV1RqYjdHVHN1cUx1aGVzNVZiZWMzSi1kSDZDMmhZZzg3QWd2bXY4U3JyRFdFLV9zV2J4aE9NWU5rYUhkOWFPeDhOTU9MZktrdU1WNm1aMTNN?oc=5"
-        },
-        {
-          "title": "Tata Steel Ltd. Share Price Today - Tata Steel Ltd. Stock Price Live NSE/BSE - CNBC TV18",
-          "source": "CNBC TV18",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9sMWt1VDI2b2YxeWpVNUZUMDl3dG1sbEN2WHZnQmxSRWVPV0ZyVVIwdmdFUVEyUDF2ZW5KenU1VXU5YnR3SFJnRjlqQjItdmFkcGg0VlpBUU9XMEczWGFQNURwLVBvR0s3Y2Rxd3cyOWxFQ1o4TFdmMUJR?oc=5"
-        },
-        {
-          "title": "Tata Steel (NSEI:TATASTEEL) Stock Forecast & Analyst Predictions - Simply Wall St",
-          "source": "Simply Wall St",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdGwyVEI0QWZIdzlfc1RxU2pSeGNVWGt3ZXMwWmdmdWM1M0hwQ0dfb1Nyb0FBTUdjRFgwbkp4Z20tZUVHN205TTA1UHo2N1pndE16X0ZBSTdIRk1DQjlzd0tUUnZ1Y2tsQ1c0RVZ2MTY4MFlGM1c5b2gxbHVkTHFuUkY1Q1Rqc1U?oc=5"
-        }
-      ],
-      "chart_data": [
-        {
-          "d": "08 Oct",
-          "o": 176.3,
-          "h": 176.4,
-          "l": 170.54,
-          "c": 171.96,
-          "dma20": 183.71,
-          "dma50": 185.49
-        },
-        {
-          "d": "09 Oct",
-          "o": 171.0,
-          "h": 174.44,
-          "l": 170.23,
-          "c": 173.8,
-          "dma20": 182.96,
-          "dma50": 185.22
-        },
-        {
-          "d": "12 Oct",
-          "o": 174.8,
-          "h": 177.25,
-          "l": 172.0,
-          "c": 172.24,
-          "dma20": 182.24,
-          "dma50": 184.93
-        },
-        {
-          "d": "13 Oct",
-          "o": 172.35,
-          "h": 175.0,
-          "l": 171.66,
-          "c": 175.0,
-          "dma20": 181.84,
-          "dma50": 184.63
-        },
-        {
-          "d": "14 Oct",
-          "o": 175.5,
-          "h": 175.84,
-          "l": 173.5,
-          "c": 174.49,
-          "dma20": 181.38,
-          "dma50": 184.3
-        },
-        {
-          "d": "15 Oct",
-          "o": 174.55,
-          "h": 176.85,
-          "l": 172.64,
-          "c": 176.4,
-          "dma20": 181.05,
-          "dma50": 184.01
-        },
-        {
-          "d": "16 Oct",
-          "o": 176.6,
-          "h": 178.2,
-          "l": 174.86,
-          "c": 175.5,
-          "dma20": 180.46,
-          "dma50": 183.66
-        },
-        {
-          "d": "19 Oct",
-          "o": 175.5,
-          "h": 176.4,
-          "l": 173.87,
-          "c": 174.04,
-          "dma20": 179.88,
-          "dma50": 183.36
-        },
-        {
-          "d": "21 Oct",
-          "o": 175.0,
-          "h": 176.18,
-          "l": 170.6,
-          "c": 172.45,
-          "dma20": 179.34,
-          "dma50": 183.06
-        },
-        {
-          "d": "22 Oct",
-          "o": 170.5,
-          "h": 172.33,
-          "l": 168.1,
-          "c": 172.33,
-          "dma20": 178.7,
-          "dma50": 182.7
-        },
-        {
-          "d": "23 Oct",
-          "o": 170.9,
-          "h": 171.35,
-          "l": 163.41,
-          "c": 167.67,
-          "dma20": 177.55,
-          "dma50": 182.29
-        },
-        {
-          "d": "26 Oct",
-          "o": 167.67,
-          "h": 169.94,
-          "l": 165.51,
-          "c": 169.94,
-          "dma20": 176.64,
-          "dma50": 181.96
-        },
-        {
-          "d": "27 Oct",
-          "o": 169.19,
-          "h": 172.45,
-          "l": 168.2,
-          "c": 171.42,
-          "dma20": 175.82,
-          "dma50": 181.69
-        },
-        {
-          "d": "28 Oct",
-          "o": 170.65,
-          "h": 170.99,
-          "l": 168.09,
-          "c": 169.27,
-          "dma20": 174.96,
-          "dma50": 181.41
-        },
-        {
-          "d": "29 Oct",
-          "o": 168.71,
-          "h": 169.65,
-          "l": 167.91,
-          "c": 169.46,
-          "dma20": 174.04,
-          "dma50": 181.08
-        },
-        {
-          "d": "30 Oct",
-          "o": 168.5,
-          "h": 168.69,
-          "l": 167.21,
-          "c": 167.6,
-          "dma20": 173.2,
-          "dma50": 180.72
-        },
-        {
-          "d": "02 Nov",
-          "o": 170.0,
-          "h": 177.37,
-          "l": 170.0,
-          "c": 177.37,
-          "dma20": 173.17,
-          "dma50": 180.59
-        },
-        {
-          "d": "03 Nov",
-          "o": 179.0,
-          "h": 179.0,
-          "l": 175.05,
-          "c": 176.5,
-          "dma20": 173.09,
-          "dma50": 180.45
-        },
-        {
-          "d": "04 Nov",
-          "o": 175.0,
-          "h": 179.93,
-          "l": 174.24,
-          "c": 179.93,
-          "dma20": 173.15,
-          "dma50": 180.38
-        },
-        {
-          "d": "05 Nov",
-          "o": 182.29,
-          "h": 183.33,
-          "l": 179.47,
-          "c": 182.0,
-          "dma20": 173.47,
-          "dma50": 180.3
-        },
-        {
-          "d": "06 Nov",
-          "o": 180.9,
-          "h": 186.3,
-          "l": 177.74,
-          "c": 186.3,
-          "dma20": 174.19,
-          "dma50": 180.29
-        },
-        {
-          "d": "09 Nov",
-          "o": 192.5,
-          "h": 194.0,
-          "l": 184.34,
-          "c": 184.85,
-          "dma20": 174.74,
-          "dma50": 180.22
-        },
-        {
-          "d": "11 Nov",
-          "o": 186.4,
-          "h": 189.77,
-          "l": 185.52,
-          "c": 189.28,
-          "dma20": 175.59,
-          "dma50": 180.27
-        },
-        {
-          "d": "12 Nov",
-          "o": 188.75,
-          "h": 190.65,
-          "l": 187.56,
-          "c": 188.0,
-          "dma20": 176.24,
-          "dma50": 180.3
-        },
-        {
-          "d": "13 Nov",
-          "o": 187.0,
-          "h": 188.43,
-          "l": 185.8,
-          "c": 186.68,
-          "dma20": 176.85,
-          "dma50": 180.35
-        },
-        {
-          "d": "16 Nov",
-          "o": 187.0,
-          "h": 187.04,
-          "l": 181.35,
-          "c": 182.26,
-          "dma20": 177.14,
-          "dma50": 180.31
-        },
-        {
-          "d": "17 Nov",
-          "o": 181.0,
-          "h": 183.22,
-          "l": 179.65,
-          "c": 181.5,
-          "dma20": 177.44,
-          "dma50": 180.26
-        },
-        {
-          "d": "18 Nov",
-          "o": 180.75,
-          "h": 181.41,
-          "l": 178.4,
-          "c": 179.0,
-          "dma20": 177.69,
-          "dma50": 180.16
-        },
-        {
-          "d": "19 Nov",
-          "o": 178.0,
-          "h": 181.49,
-          "l": 177.17,
-          "c": 180.89,
-          "dma20": 178.11,
-          "dma50": 180.0
-        },
-        {
-          "d": "20 Nov",
-          "o": 179.0,
-          "h": 179.07,
-          "l": 173.88,
-          "c": 178.0,
-          "dma20": 178.4,
-          "dma50": 179.85
-        },
-        {
-          "d": "23 Nov",
-          "o": 173.7,
-          "h": 173.8,
-          "l": 160.5,
-          "c": 163.0,
-          "dma20": 178.16,
-          "dma50": 179.43
-        },
-        {
-          "d": "25 Nov",
-          "o": 163.17,
-          "h": 164.9,
-          "l": 156.7,
-          "c": 159.3,
-          "dma20": 177.63,
-          "dma50": 178.84
-        },
-        {
-          "d": "26 Nov",
-          "o": 160.6,
-          "h": 163.54,
-          "l": 160.19,
-          "c": 163.54,
-          "dma20": 177.24,
-          "dma50": 178.37
-        },
-        {
-          "d": "27 Nov",
-          "o": 164.7,
-          "h": 166.6,
-          "l": 163.6,
-          "c": 163.94,
-          "dma20": 176.97,
-          "dma50": 177.99
-        },
-        {
-          "d": "30 Nov",
-          "o": 165.94,
-          "h": 165.94,
-          "l": 164.21,
-          "c": 165.75,
-          "dma20": 176.78,
-          "dma50": 177.63
         }
       ]
     },
@@ -4774,6 +4378,402 @@
       ]
     },
     {
+      "symbol": "TATASTEEL",
+      "name": "Tata Steel Ltd.",
+      "sector": "Metals",
+      "bias": "bearish",
+      "rating": 81,
+      "tier": "Bearish",
+      "tier_code": "bearish",
+      "strategy": "Bear Call Spread / OTM Call Sell",
+      "cmp": 165.75,
+      "chg_1d": 1.1,
+      "chg_20d": -2.19,
+      "rsi": 38.9,
+      "dma20": 176.78,
+      "dma50": 177.63,
+      "dma200": 190.99,
+      "dist_52w_high": -24.61,
+      "vol_ratio": 1.07,
+      "scores": {
+        "tech": 88,
+        "sr": 95,
+        "news": 58,
+        "composite": 81
+      },
+      "sr": {
+        "s2": 134.85,
+        "s1": 156.7,
+        "pivot": 172.15,
+        "r1": 176.78,
+        "r2": 190.99,
+        "s1_dist_pct": -5.46,
+        "r1_dist_pct": 6.66,
+        "structure": "Lower-High Downtrend Under Overhead DMA Supply"
+      },
+      "expiries": {
+        "current": {
+          "zone": "₹175 – ₹185",
+          "invalidation": 186.8,
+          "short_strike": 180,
+          "hedge_strike": 185,
+          "est_credit": 1.4
+        },
+        "next": {
+          "zone": "₹175 – ₹185",
+          "invalidation": 186.8,
+          "short_strike": 180,
+          "hedge_strike": 185,
+          "est_credit": 1.4
+        }
+      },
+      "lot_size": 5500,
+      "reasons": {
+        "technical": "CMP ₹165.8 (+1.10% 1D, -2.2% 20D) pressured below 50 DMA (₹177.6) & 200 DMA (₹191.0), RSI 38.9.",
+        "sr_analysis": "Overhead resistance R1 at ₹176.8 (+6.7%) and R2 at ₹191.0; downside support S1 at ₹156.7.",
+        "news": "Mixed/cautious headlines—size conservatively: \"Tata Steel (NSEI:TATASTEEL) Stock Forecast & Analyst Predictions - Simply Wall St\"",
+        "risk": "ATR 3.2% (1.07x vol). Check NSE MWPL ban list; cap upside with 185 CE and exit above ₹186.8."
+      },
+      "conclusion": "BEARISH (81/100) — Sell Dec 180 CE / Buy 185 CE positioned above R1 resistance (₹176.8), backed by bearish chart structure and negative news overhang.",
+      "headlines": [
+        {
+          "title": "Tata Steel (NSEI:TATASTEEL) Stock Forecast & Analyst Predictions - Simply Wall St",
+          "source": "Simply Wall St",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQdGwyVEI0QWZIdzlfc1RxU2pSeGNVWGt3ZXMwWmdmdWM1M0hwQ0dfb1Nyb0FBTUdjRFgwbkp4Z20tZUVHN205TTA1UHo2N1pndE16X0ZBSTdIRk1DQjlzd0tUUnZ1Y2tsQ1c0RVZ2MTY4MFlGM1c5b2gxbHVkTHFuUkY1Q1Rqc1U?oc=5"
+        },
+        {
+          "title": "Tata Steel Ltd Share Price Today NSE/BSE Charts - Alice Blue",
+          "source": "Alice Blue",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1SZUpwM2g5R3NjWW9BMEZZN016ZHJqRnZlUE5oZXUwUVVOakZCTUNjRlFVamZiam1kM2xycmJKTzFvb3JwSVQ2cG5xMXI2QzI3OFpCcmJaUG1pa1VuUXkybUtteVdyOEpmZjVQcg?oc=5"
+        },
+        {
+          "title": "Tata Steel Limited (NSE:TATASTEEL) Looks Like A Good Stock, And It's Going Ex-Dividend Soon - Simply Wall St",
+          "source": "Simply Wall St",
+          "sentiment": "Positive",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQcG9CbDBqTTQyYXVIaUpQa2VYY2ZPU3NaeUYzZldzZ3hQRGFMaDAtODdMZXpUMlJPbFVQbHRzSVFuSGI2SlE4a2dkX0l5c092VGtXczQ1OVhDbnNNaUh2NEwybHNaclRYYkJZRkhnR2hrX19LVWVfNUdHNEprZmszQTJ5dzdSbFZWRkkzN2pGaFEzVnJpbXJmUWZISmswOGRGSGxiaDNzTnJEbVdkdTZWam9lNm9QWDRsSF9RVVExY09BY00wcnpwcXlIcC1IZ3JKUXFMaUs3c9IB3AFBVV95cUxNc2ZlamprOGw2TC1MZzkxdmJZYjZhekItd0tpbS1tM1h3THdFWF9wY3ZiQzZHUnRPcjNuTXdWM09kLVlyUVNFWU1DQXlJb0l1eTd3V1NTOUlGYnVsc21SNWEwNXNaTUUzU2Q3NTh4MUNoRmYtZGJLWGU4bDR2R2t0d2hlRmtfMlZRaDhuN2JERnhhTGFOTkJvWE5tdlJXdzNNclhQU2dMeEQ2QzhacElPQnRxVWZHaDhxbUdENTFqdm9rY3VGdFlqRFN0djlIQzVBRHBIS0s4cGttS2hH?oc=5"
+        }
+      ],
+      "chart_data": [
+        {
+          "d": "08 Oct",
+          "o": 176.3,
+          "h": 176.4,
+          "l": 170.54,
+          "c": 171.96,
+          "dma20": 183.71,
+          "dma50": 185.49
+        },
+        {
+          "d": "09 Oct",
+          "o": 171.0,
+          "h": 174.44,
+          "l": 170.23,
+          "c": 173.8,
+          "dma20": 182.96,
+          "dma50": 185.22
+        },
+        {
+          "d": "12 Oct",
+          "o": 174.8,
+          "h": 177.25,
+          "l": 172.0,
+          "c": 172.24,
+          "dma20": 182.24,
+          "dma50": 184.93
+        },
+        {
+          "d": "13 Oct",
+          "o": 172.35,
+          "h": 175.0,
+          "l": 171.66,
+          "c": 175.0,
+          "dma20": 181.84,
+          "dma50": 184.63
+        },
+        {
+          "d": "14 Oct",
+          "o": 175.5,
+          "h": 175.84,
+          "l": 173.5,
+          "c": 174.49,
+          "dma20": 181.38,
+          "dma50": 184.3
+        },
+        {
+          "d": "15 Oct",
+          "o": 174.55,
+          "h": 176.85,
+          "l": 172.64,
+          "c": 176.4,
+          "dma20": 181.05,
+          "dma50": 184.01
+        },
+        {
+          "d": "16 Oct",
+          "o": 176.6,
+          "h": 178.2,
+          "l": 174.86,
+          "c": 175.5,
+          "dma20": 180.46,
+          "dma50": 183.66
+        },
+        {
+          "d": "19 Oct",
+          "o": 175.5,
+          "h": 176.4,
+          "l": 173.87,
+          "c": 174.04,
+          "dma20": 179.88,
+          "dma50": 183.36
+        },
+        {
+          "d": "21 Oct",
+          "o": 175.0,
+          "h": 176.18,
+          "l": 170.6,
+          "c": 172.45,
+          "dma20": 179.34,
+          "dma50": 183.06
+        },
+        {
+          "d": "22 Oct",
+          "o": 170.5,
+          "h": 172.33,
+          "l": 168.1,
+          "c": 172.33,
+          "dma20": 178.7,
+          "dma50": 182.7
+        },
+        {
+          "d": "23 Oct",
+          "o": 170.9,
+          "h": 171.35,
+          "l": 163.41,
+          "c": 167.67,
+          "dma20": 177.55,
+          "dma50": 182.29
+        },
+        {
+          "d": "26 Oct",
+          "o": 167.67,
+          "h": 169.94,
+          "l": 165.51,
+          "c": 169.94,
+          "dma20": 176.64,
+          "dma50": 181.96
+        },
+        {
+          "d": "27 Oct",
+          "o": 169.19,
+          "h": 172.45,
+          "l": 168.2,
+          "c": 171.42,
+          "dma20": 175.82,
+          "dma50": 181.69
+        },
+        {
+          "d": "28 Oct",
+          "o": 170.65,
+          "h": 170.99,
+          "l": 168.09,
+          "c": 169.27,
+          "dma20": 174.96,
+          "dma50": 181.41
+        },
+        {
+          "d": "29 Oct",
+          "o": 168.71,
+          "h": 169.65,
+          "l": 167.91,
+          "c": 169.46,
+          "dma20": 174.04,
+          "dma50": 181.08
+        },
+        {
+          "d": "30 Oct",
+          "o": 168.5,
+          "h": 168.69,
+          "l": 167.21,
+          "c": 167.6,
+          "dma20": 173.2,
+          "dma50": 180.72
+        },
+        {
+          "d": "02 Nov",
+          "o": 170.0,
+          "h": 177.37,
+          "l": 170.0,
+          "c": 177.37,
+          "dma20": 173.17,
+          "dma50": 180.59
+        },
+        {
+          "d": "03 Nov",
+          "o": 179.0,
+          "h": 179.0,
+          "l": 175.05,
+          "c": 176.5,
+          "dma20": 173.09,
+          "dma50": 180.45
+        },
+        {
+          "d": "04 Nov",
+          "o": 175.0,
+          "h": 179.93,
+          "l": 174.24,
+          "c": 179.93,
+          "dma20": 173.15,
+          "dma50": 180.38
+        },
+        {
+          "d": "05 Nov",
+          "o": 182.29,
+          "h": 183.33,
+          "l": 179.47,
+          "c": 182.0,
+          "dma20": 173.47,
+          "dma50": 180.3
+        },
+        {
+          "d": "06 Nov",
+          "o": 180.9,
+          "h": 186.3,
+          "l": 177.74,
+          "c": 186.3,
+          "dma20": 174.19,
+          "dma50": 180.29
+        },
+        {
+          "d": "09 Nov",
+          "o": 192.5,
+          "h": 194.0,
+          "l": 184.34,
+          "c": 184.85,
+          "dma20": 174.74,
+          "dma50": 180.22
+        },
+        {
+          "d": "11 Nov",
+          "o": 186.4,
+          "h": 189.77,
+          "l": 185.52,
+          "c": 189.28,
+          "dma20": 175.59,
+          "dma50": 180.27
+        },
+        {
+          "d": "12 Nov",
+          "o": 188.75,
+          "h": 190.65,
+          "l": 187.56,
+          "c": 188.0,
+          "dma20": 176.24,
+          "dma50": 180.3
+        },
+        {
+          "d": "13 Nov",
+          "o": 187.0,
+          "h": 188.43,
+          "l": 185.8,
+          "c": 186.68,
+          "dma20": 176.85,
+          "dma50": 180.35
+        },
+        {
+          "d": "16 Nov",
+          "o": 187.0,
+          "h": 187.04,
+          "l": 181.35,
+          "c": 182.26,
+          "dma20": 177.14,
+          "dma50": 180.31
+        },
+        {
+          "d": "17 Nov",
+          "o": 181.0,
+          "h": 183.22,
+          "l": 179.65,
+          "c": 181.5,
+          "dma20": 177.44,
+          "dma50": 180.26
+        },
+        {
+          "d": "18 Nov",
+          "o": 180.75,
+          "h": 181.41,
+          "l": 178.4,
+          "c": 179.0,
+          "dma20": 177.69,
+          "dma50": 180.16
+        },
+        {
+          "d": "19 Nov",
+          "o": 178.0,
+          "h": 181.49,
+          "l": 177.17,
+          "c": 180.89,
+          "dma20": 178.11,
+          "dma50": 180.0
+        },
+        {
+          "d": "20 Nov",
+          "o": 179.0,
+          "h": 179.07,
+          "l": 173.88,
+          "c": 178.0,
+          "dma20": 178.4,
+          "dma50": 179.85
+        },
+        {
+          "d": "23 Nov",
+          "o": 173.7,
+          "h": 173.8,
+          "l": 160.5,
+          "c": 163.0,
+          "dma20": 178.16,
+          "dma50": 179.43
+        },
+        {
+          "d": "25 Nov",
+          "o": 163.17,
+          "h": 164.9,
+          "l": 156.7,
+          "c": 159.3,
+          "dma20": 177.63,
+          "dma50": 178.84
+        },
+        {
+          "d": "26 Nov",
+          "o": 160.6,
+          "h": 163.54,
+          "l": 160.19,
+          "c": 163.54,
+          "dma20": 177.24,
+          "dma50": 178.37
+        },
+        {
+          "d": "27 Nov",
+          "o": 164.7,
+          "h": 166.6,
+          "l": 163.6,
+          "c": 163.94,
+          "dma20": 176.97,
+          "dma50": 177.99
+        },
+        {
+          "d": "30 Nov",
+          "o": 165.94,
+          "h": 165.94,
+          "l": 164.21,
+          "c": 165.75,
+          "dma20": 176.78,
+          "dma50": 177.63
+        }
+      ]
+    },
+    {
       "symbol": "COALINDIA",
       "name": "Coal India Ltd.",
       "sector": "Mining / PSU",
@@ -4790,7 +4790,7 @@
       "dma50": 399.41,
       "dma200": 412.93,
       "dist_52w_high": -16.23,
-      "vol_ratio": 1.06,
+      "vol_ratio": 1.07,
       "scores": {
         "tech": 78,
         "sr": 75,
@@ -4828,7 +4828,7 @@
         "technical": "CMP ₹390.9 (+0.54% 1D, +2.0% 20D) pressured below 50 DMA (₹399.4) & 200 DMA (₹412.9), RSI 47.1.",
         "sr_analysis": "Overhead resistance R1 at ₹399.4 (+2.2%) and R2 at ₹412.9; downside support S1 at ₹371.8.",
         "news": "Strong confirming catalyst: \"Coal India (NSE:COALINDIA) Holding in Mahanadi Coalfields Falls to 90% After Listing - Kalkine India\"",
-        "risk": "ATR 2.0% (1.06x vol). Check NSE MWPL ban list; cap upside with 420 CE and exit above ₹424.2."
+        "risk": "ATR 2.0% (1.07x vol). Check NSE MWPL ban list; cap upside with 420 CE and exit above ₹424.2."
       },
       "conclusion": "BEARISH (79/100) — Sell Dec 410 CE / Buy 420 CE positioned above R1 resistance (₹399.4), backed by bearish chart structure and negative news overhang.",
       "headlines": [
@@ -4839,16 +4839,16 @@
           "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPMTRnTTNLOFVEbmJDWkJLVXNrNjg1bW95OWIwRlBiaU9kbkk4RXpMOTlKWlhsMDN3MUEwSlpHd0VwMFhod19DbXJWVlhCR2xFeTZHMVhHSDNRam9jVkhmMDdZSkJ5emJMVnpaMTFtRC1GRktmbndUNkhVRUNqbjkwX2JtcG1OaGNqZUZIVjA2blZYMGMzeTJ1ZzZBMWtNREZKanF4Sk5UMEtoU3R6T09VTG81d1h2YmxITW1BWW1nUUh0bnVjRVpIQVU4QjhiSVBCRVktSlhEajRuU2V6cEdxVlVvWE1CQ0E?oc=5"
         },
         {
-          "title": "Coal India (NSEI:COALINDIA) Stock Forecast & Analyst Predictions - Simply Wall St",
-          "source": "Simply Wall St",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQQ2NWYjlONkc5Ym1wM3N3ckNYVVRZR1ZNLWNJaFZnUjlCc1J4TjZkS09Da2RsdVRWNnpMeDFlUVE0R3ozWmE4MEZ5dHpBOFlQWTJKS255SVpZNG5XN3g0Wl9lTHQyUXYtQmMtSmdERjhLZUlVckJIVldxN0VZY2xvUVc5MA?oc=5"
-        },
-        {
           "title": "COALINDIA Forecast — Price Target — Prediction for 2027 - TradingView",
           "source": "TradingView",
           "sentiment": "Neutral",
           "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE10aXZ0VDBSUjJaMTNlbUNoMHFMM2hwUk1mNF96cnVGbWZFal9tRU5YYWRkMk9MMk54NzJ4RHloWjNXRWk5X0ZnYk9fZWpiTkNqZWQyWHNSTjFkWW9wVFBub0NwWUxpUG9uMzJGVUV2ZEZmOEFIY1dNZkR2S0g?oc=5"
+        },
+        {
+          "title": "Coal India Share Price Today Live NSE/BSE Graph & Chart - Kotak Neo",
+          "source": "Kotak Neo",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE00cHI5ZGtSbC1UZ0hBTmhyU1dSWmx6WFJMaElDRU1yUjFyZE9qeXRjb2tSQlU2WE9HLXJ3dXNDa3c0OWVxbGxFZEg1RkhDbHBDMWloX0dTQVE0YlRZNWJBeEFkWjYxdw?oc=5"
         }
       ],
       "chart_data": [
@@ -5223,16 +5223,16 @@
       "reasons": {
         "technical": "CMP ₹2,639 (-0.05% 1D, +1.2% 20D) pressured below 50 DMA (₹2,725) & 200 DMA (₹2,661), RSI 44.8.",
         "sr_analysis": "Overhead resistance R1 at ₹2,707 (+2.6%) and R2 at ₹2,889; downside support S1 at ₹2,557.",
-        "news": "Aligned market coverage: \"Adani Enterprises, Adani Ports, Adani Green: How Adani Group stocks are performing as benchmarks stay flat - Upstox\"",
+        "news": "Aligned market coverage: \"Adani Enterprises, Adani Power shares rise 2%: Here’s why Adani Group stocks are in focus on Nov 26 - Upstox\"",
         "risk": "ATR 2.9% (1.77x vol). Check NSE MWPL ban list; cap upside with 2850 CE and exit above ₹2,828."
       },
       "conclusion": "BEARISH (76/100) — Sell Dec 2750 CE / Buy 2850 CE positioned above R1 resistance (₹2,707), backed by bearish chart structure and negative news overhang.",
       "headlines": [
         {
-          "title": "Adani Enterprises, Adani Ports, Adani Green: How Adani Group stocks are performing as benchmarks stay flat - Upstox",
+          "title": "Adani Enterprises, Adani Power shares rise 2%: Here’s why Adani Group stocks are in focus on Nov 26 - Upstox",
           "source": "Upstox",
           "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOQkV3anpsUTVKR09mLVVJTm5wSnMyQUViNTE5WWNpbk1KUFVGYkxlemRDRGRjcS1CdWwtajFLbUtsNG9oazhKYzlDWk8tWVhCSEtRU2VIQmJ2NmZxOHhHRFpWRWNGUWFhRjhvNXJRMUNxbHNJa2Ixd1IzQWlrYTlOOTNlRzlDYUNkM3ZIV3V2UEF3UkdWT3Y1YV9IUVk4TUowZktYN2Z6dmg3SzJNd3pJWlI1NDBVUFFjaDBId0RET2lVc3lIMEpIQ0hmRVo3WHNBbmhndC1qLS01Uk0taktjSFM3RlNVLXRVemd1Y2ZTSHRrNFpQ?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQb3lvcUFvS0doUzF0WVdfZ0N5ck5ESnN6ckJUb3Rmc2dodTdOb3IwaEpIZE5uRUI3STJwTUtMd1VKVDJCb0pfNDBLQ1pYLWlMRm81NmZPS05zU1JBNjN4NmxOQzBnOFRrZndBN09LQTNFX0NyTTYyeWJfS0JrVnJZcDhvQWdNZmpyOU8zbTl0MTF3WXZabjJvYVF1SkhWUF9td2UxLU5lVGNlWnk5eEI1VUFmYllnc0UzVkU4MURqTHczdW9XUXZwN3NqS3NXbVJ1cWN1bUpCXzdVbGNfZG9aUGVpalVhd01Gd3Vj?oc=5"
         },
         {
           "title": "ADANIENT Forecast — Price Target — Prediction for 2027 - TradingView",
@@ -5241,10 +5241,10 @@
           "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBXS1NXWldsdi1SdzZUSHNOdzg0bkxxeTVMS3R0SzRmMk1tYVZIaThuS2lSTUw2b1BVSFhQX3VMNklIM21TVEpJVVY5ZnQ1UGpXSnNPcFlkZU9wQUhrYXd6VnM4NG1HUUZIdGdnQ3lOdE1oeTczRHF2NTI2Zw?oc=5"
         },
         {
-          "title": "Should You Think About Buying Adani Enterprises Limited (NSE:ADANIENT) Now? - Simply Wall St",
-          "source": "Simply Wall St",
+          "title": "Adani group stocks under pressure; Enterprises, Green Energy tank up to 7% - Business Standard",
+          "source": "Business Standard",
           "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOa3VrUEktelpOVG1waXk4YWJSd1N6VjJ0VmJLQmtkQ0Z1U2RrTU4tOThTYk1XWldZT01RQU02cEllV1JpbVctcnRPN2h0SVE3dzdheTNnWTQzeFF3T3FEUkxRSnFUSUcyNEI1bDhfbGlhX3FscDJZSUJKZnQzUUhNWU9EbXJ3NlJEUldaeldScjd0TGF6Z05FVDRLUUoteG11eTNNbWJsR25QM0Z2NjVDaVNCZm1IeEZkTkNPUTJ6TDhucExFTURCVmxIWDdUUk1EYUtzY3A2STEzQmktaWVpRUt0Y9IB6AFBVV95cUxQR1RzVU9QQ1JCN0wyU09KQ2JiNUxYcWhKNXVQTThfUU82dlRGeHFjbWtyRHpHTHRfSmhqcmI2dW9EUVFjYm91WE94Y2d2YkZqekdLWlNZcVpBYlN5NXNwM25XOXFNRDF3aGVBLXJaUFkxT2FPRVhyU0tDdE8wYm52NjV2bm5meEt3d0NhVHhwY25pSFVsWndrV0xEMUNFMnNHa1I1dDI2a3hFVm96a2NTbk5jWEZKRHNZN2p2dlhWWGh2ZEJtMFBZRzUyZjJ0RUdtYVo3Y013Tml5WVBfNlVWXzhnYXJnRm5E?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNQU9PWUF4Mnp0dFlXSlhFcndTYXA2Q3NoV0J4MGxRbGRPWVZhUEhDRjFSdVhCX2hyOThfWFZBaTVkSHE1aW02RnBCcW5TRFpsQ1hrQ2c4NGpOM1N0VHVrNGpqckY0b1dVcE5mUE1oWF9GUzgwRS1GV0JxX19LNjByOUxwR2V3MzI2U3pyTWVfVngxY2h1ME11TV93MzVmdjViQjZ2b203N1J5QW9PR19pTkdQcjRuRjQwblQtbG9McjgtaTBJU1oyTFk5SkF4ZUp4U2VJUNIB2gFBVV95cUxPZ0ZNekZnR3pJc0ZlYkUwYS0zWWNweTlnUlpNOS00VE5SX1RjcWpCV2d3Q1FMc2dNaWVmRTRmRFc4bXZJYmFabkVPRmtpTmt0U281WjRQX3hnajV3V2Z1LTMzVmExWmhobDZvYWlrWmZDbjlTY3R4ZTJPTUdpamh4MDZmVXlFSUJZOWpkLVB5MGJQU0h2NkhzdjMtLXJydDQyenFNUmZUeFlPbGstckpyTFUxaVFEZ1NYWmFEMG1fTFJkU3NuTkZodkpxeDRwQUJ4WFNJQXRqRXVHQQ?oc=5"
         }
       ],
       "chart_data": [
@@ -5562,402 +5562,6 @@
           "c": 2639.1,
           "dma20": 2680.65,
           "dma50": 2725.47
-        }
-      ]
-    },
-    {
-      "symbol": "BAJAJ-AUTO",
-      "name": "Bajaj Auto Ltd.",
-      "sector": "Automobile",
-      "bias": "bearish",
-      "rating": 76,
-      "tier": "Bearish",
-      "tier_code": "bearish",
-      "strategy": "Bear Call Spread / OTM Call Sell",
-      "cmp": 10550.0,
-      "chg_1d": 0.62,
-      "chg_20d": 1.61,
-      "rsi": 46.5,
-      "dma20": 10718.05,
-      "dma50": 10619.62,
-      "dma200": 10359.43,
-      "dist_52w_high": -15.4,
-      "vol_ratio": 1.32,
-      "scores": {
-        "tech": 58,
-        "sr": 85,
-        "news": 96,
-        "composite": 76
-      },
-      "sr": {
-        "s2": 9704.0,
-        "s1": 10227.0,
-        "pivot": 10650.0,
-        "r1": 10789.67,
-        "r2": 11596.0,
-        "s1_dist_pct": -3.06,
-        "r1_dist_pct": 2.27,
-        "structure": "Lower-High Downtrend Under Overhead DMA Supply"
-      },
-      "expiries": {
-        "current": {
-          "zone": "₹11,000 – ₹11,500",
-          "invalidation": 11615.0,
-          "short_strike": 11000,
-          "hedge_strike": 11500,
-          "est_credit": 140.0
-        },
-        "next": {
-          "zone": "₹11,000 – ₹12,000",
-          "invalidation": 12120.0,
-          "short_strike": 11500,
-          "hedge_strike": 12000,
-          "est_credit": 140.0
-        }
-      },
-      "lot_size": 75,
-      "reasons": {
-        "technical": "CMP ₹10,550 (+0.62% 1D, +1.6% 20D) pressured below 50 DMA (₹10,620) & 200 DMA (₹10,359), RSI 46.5.",
-        "sr_analysis": "Overhead resistance R1 at ₹10,790 (+2.3%) and R2 at ₹11,596; downside support S1 at ₹10,227.",
-        "news": "Strong confirming catalyst: \"Bajaj Auto Share Price - Upstox\"",
-        "risk": "ATR 2.5% (1.32x vol). Check NSE MWPL ban list; cap upside with 11500 CE and exit above ₹11,615."
-      },
-      "conclusion": "BEARISH (76/100) — Sell Dec 11000 CE / Buy 11500 CE positioned above R1 resistance (₹10,790), backed by bearish chart structure and negative news overhang.",
-      "headlines": [
-        {
-          "title": "Bajaj Auto Share Price - Upstox",
-          "source": "Upstox",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE50M21LMFpOR1RxVm9QckdnTkotVGJ0NDRjcm8tUGdMd3pkNkhoRUhIYXVqdWtrNXJoaEpOOTFub2UxY2dNbXBSVU1mQ0w5bmxENjRQd0N3TVRyaEtsLWZ3YmYxdG5CUFBZ?oc=5"
-        },
-        {
-          "title": "Bajaj Auto (NSEI:BAJAJ-AUTO) Stock Forecast & Analyst Predictions - Simply Wall St",
-          "source": "Simply Wall St",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQLVRzYkFpYXZmcFFIdE4xN05yN3VYakYyNVBwZlZjbVFZOEliR1FTaFRack5jRXM3M21sVUJ4NVVlaDRfSXkyaXJHd1lKS3ZZRUpzbEdINGNwYzQ0VnJYZXI2cmIzVEVhWWlEMTROWExSWTZ3aWt1ZGVQV25oTmU3STRXNGg5eXBpUy04?oc=5"
-        },
-        {
-          "title": "Bajaj Auto crashes 8%, auto stocks slide on weak September sales; Maruti, M&M among top losers, Hyundai gains - Moneycontrol.com",
-          "source": "Moneycontrol.com",
-          "sentiment": "Negative",
-          "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNQl9WSzQ2LVJ3Um4zeVRCVmp2T0gwV2o1Q2g4TjNoT1U1cFJWendYbWZEWk1idXhPNTJQS2xCRzB0dHEwZ3FaVnBjYzJ3aGJaekxlbGFUVDg4VDU3ZGFOeHZBM1JmMmJzRUxMUGg3c0F1SHdKcTQ5cGtwNXVYdDdtRjNTRE9WNGc4ZkdfNTZaMENkWmw4TEduRTdyeEJNNWhvcnhacDBFYjFtMFhYTUg3V2JXamhrZnV3MGQ1bTBTdzJoekZPcncyU0VwM1BIOTFGd08yekRzMnB0bkpBN3dOeVZKUDljTTh0ei1wWE1LMEFUUmk0UVZDaFNUT1pCUQ?oc=5"
-        }
-      ],
-      "chart_data": [
-        {
-          "d": "08 Oct",
-          "o": 9840.0,
-          "h": 9894.0,
-          "l": 9637.0,
-          "c": 9637.0,
-          "dma20": 11009.75,
-          "dma50": 11462.15
-        },
-        {
-          "d": "09 Oct",
-          "o": 9663.0,
-          "h": 9968.0,
-          "l": 9645.0,
-          "c": 9778.0,
-          "dma20": 10909.15,
-          "dma50": 11430.95
-        },
-        {
-          "d": "12 Oct",
-          "o": 9876.0,
-          "h": 10138.0,
-          "l": 9870.0,
-          "c": 10034.0,
-          "dma20": 10822.45,
-          "dma50": 11402.99
-        },
-        {
-          "d": "13 Oct",
-          "o": 10052.0,
-          "h": 10370.0,
-          "l": 9973.0,
-          "c": 10318.0,
-          "dma20": 10754.45,
-          "dma50": 11378.94
-        },
-        {
-          "d": "14 Oct",
-          "o": 10316.0,
-          "h": 10407.0,
-          "l": 10202.0,
-          "c": 10250.0,
-          "dma20": 10695.75,
-          "dma50": 11346.82
-        },
-        {
-          "d": "15 Oct",
-          "o": 10230.0,
-          "h": 10405.0,
-          "l": 10202.0,
-          "c": 10385.0,
-          "dma20": 10635.35,
-          "dma50": 11322.52
-        },
-        {
-          "d": "16 Oct",
-          "o": 10400.0,
-          "h": 10474.0,
-          "l": 10259.0,
-          "c": 10405.0,
-          "dma20": 10580.6,
-          "dma50": 11294.62
-        },
-        {
-          "d": "19 Oct",
-          "o": 10405.0,
-          "h": 10499.0,
-          "l": 10287.0,
-          "c": 10287.0,
-          "dma20": 10524.25,
-          "dma50": 11267.96
-        },
-        {
-          "d": "21 Oct",
-          "o": 10300.0,
-          "h": 10398.0,
-          "l": 10006.0,
-          "c": 10072.0,
-          "dma20": 10454.85,
-          "dma50": 11236.16
-        },
-        {
-          "d": "22 Oct",
-          "o": 10020.0,
-          "h": 10271.0,
-          "l": 9906.0,
-          "c": 10155.0,
-          "dma20": 10394.45,
-          "dma50": 11205.72
-        },
-        {
-          "d": "23 Oct",
-          "o": 10130.0,
-          "h": 10185.0,
-          "l": 9981.0,
-          "c": 10072.0,
-          "dma20": 10328.05,
-          "dma50": 11172.82
-        },
-        {
-          "d": "26 Oct",
-          "o": 10080.0,
-          "h": 10174.0,
-          "l": 9937.0,
-          "c": 10071.0,
-          "dma20": 10271.2,
-          "dma50": 11140.24
-        },
-        {
-          "d": "27 Oct",
-          "o": 10075.0,
-          "h": 10390.0,
-          "l": 10075.0,
-          "c": 10390.0,
-          "dma20": 10226.65,
-          "dma50": 11114.82
-        },
-        {
-          "d": "28 Oct",
-          "o": 10705.0,
-          "h": 10775.0,
-          "l": 10420.0,
-          "c": 10485.0,
-          "dma20": 10199.7,
-          "dma50": 11090.52
-        },
-        {
-          "d": "29 Oct",
-          "o": 10485.0,
-          "h": 10542.0,
-          "l": 10255.0,
-          "c": 10383.0,
-          "dma20": 10178.3,
-          "dma50": 11064.92
-        },
-        {
-          "d": "30 Oct",
-          "o": 10383.0,
-          "h": 10530.0,
-          "l": 10309.0,
-          "c": 10350.0,
-          "dma20": 10152.1,
-          "dma50": 11039.78
-        },
-        {
-          "d": "02 Nov",
-          "o": 10455.0,
-          "h": 10539.0,
-          "l": 10240.0,
-          "c": 10339.0,
-          "dma20": 10166.8,
-          "dma50": 11013.66
-        },
-        {
-          "d": "03 Nov",
-          "o": 10470.0,
-          "h": 10540.0,
-          "l": 10309.0,
-          "c": 10540.0,
-          "dma20": 10192.6,
-          "dma50": 10988.6
-        },
-        {
-          "d": "04 Nov",
-          "o": 10590.0,
-          "h": 10627.0,
-          "l": 10504.0,
-          "c": 10608.0,
-          "dma20": 10222.15,
-          "dma50": 10966.76
-        },
-        {
-          "d": "05 Nov",
-          "o": 10789.0,
-          "h": 10789.0,
-          "l": 10576.0,
-          "c": 10758.0,
-          "dma20": 10265.85,
-          "dma50": 10945.92
-        },
-        {
-          "d": "06 Nov",
-          "o": 10700.0,
-          "h": 10938.0,
-          "l": 10608.0,
-          "c": 10900.0,
-          "dma20": 10329.0,
-          "dma50": 10925.38
-        },
-        {
-          "d": "09 Nov",
-          "o": 10911.0,
-          "h": 10979.0,
-          "l": 10780.0,
-          "c": 10979.0,
-          "dma20": 10389.05,
-          "dma50": 10910.48
-        },
-        {
-          "d": "11 Nov",
-          "o": 10988.0,
-          "h": 11120.0,
-          "l": 10939.0,
-          "c": 11040.0,
-          "dma20": 10439.35,
-          "dma50": 10896.88
-        },
-        {
-          "d": "12 Nov",
-          "o": 11040.0,
-          "h": 11173.0,
-          "l": 10889.0,
-          "c": 10945.0,
-          "dma20": 10470.7,
-          "dma50": 10877.58
-        },
-        {
-          "d": "13 Nov",
-          "o": 10913.0,
-          "h": 10950.0,
-          "l": 10791.0,
-          "c": 10850.0,
-          "dma20": 10500.7,
-          "dma50": 10851.98
-        },
-        {
-          "d": "16 Nov",
-          "o": 10849.0,
-          "h": 10866.0,
-          "l": 10681.0,
-          "c": 10734.0,
-          "dma20": 10518.15,
-          "dma50": 10819.44
-        },
-        {
-          "d": "17 Nov",
-          "o": 10734.0,
-          "h": 10849.0,
-          "l": 10706.0,
-          "c": 10770.0,
-          "dma20": 10536.4,
-          "dma50": 10792.24
-        },
-        {
-          "d": "18 Nov",
-          "o": 10745.0,
-          "h": 10745.0,
-          "l": 10541.0,
-          "c": 10570.0,
-          "dma20": 10550.55,
-          "dma50": 10765.24
-        },
-        {
-          "d": "19 Nov",
-          "o": 10451.0,
-          "h": 10839.0,
-          "l": 10433.0,
-          "c": 10817.0,
-          "dma20": 10587.8,
-          "dma50": 10743.2
-        },
-        {
-          "d": "20 Nov",
-          "o": 10772.0,
-          "h": 10931.0,
-          "l": 10726.0,
-          "c": 10765.0,
-          "dma20": 10618.3,
-          "dma50": 10722.5
-        },
-        {
-          "d": "23 Nov",
-          "o": 10775.0,
-          "h": 10828.0,
-          "l": 10640.0,
-          "c": 10643.0,
-          "dma20": 10646.85,
-          "dma50": 10697.76
-        },
-        {
-          "d": "25 Nov",
-          "o": 10666.0,
-          "h": 10868.0,
-          "l": 10580.0,
-          "c": 10868.0,
-          "dma20": 10686.7,
-          "dma50": 10679.32
-        },
-        {
-          "d": "26 Nov",
-          "o": 10760.0,
-          "h": 10865.0,
-          "l": 10674.0,
-          "c": 10850.0,
-          "dma20": 10709.7,
-          "dma50": 10660.96
-        },
-        {
-          "d": "27 Nov",
-          "o": 10831.0,
-          "h": 10900.0,
-          "l": 10465.0,
-          "c": 10485.0,
-          "dma20": 10709.7,
-          "dma50": 10637.1
-        },
-        {
-          "d": "30 Nov",
-          "o": 10548.0,
-          "h": 10645.0,
-          "l": 10227.0,
-          "c": 10550.0,
-          "dma20": 10718.05,
-          "dma50": 10619.62
         }
       ]
     },
@@ -6356,6 +5960,402 @@
           "dma50": 249.14
         }
       ]
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "name": "Shriram Finance Ltd.",
+      "sector": "NBFC",
+      "bias": "bearish",
+      "rating": 70,
+      "tier": "Moderate Bearish",
+      "tier_code": "moderate_bearish",
+      "strategy": "Bear Call Spread / OTM Call Sell",
+      "cmp": 939.4,
+      "chg_1d": 1.72,
+      "chg_20d": 11.69,
+      "rsi": 47.9,
+      "dma20": 950.02,
+      "dma50": 941.42,
+      "dma200": 989.56,
+      "dist_52w_high": -17.93,
+      "vol_ratio": 1.89,
+      "scores": {
+        "tech": 70,
+        "sr": 75,
+        "news": 66,
+        "composite": 70
+      },
+      "sr": {
+        "s2": 803.78,
+        "s1": 832.67,
+        "pivot": 928.73,
+        "r1": 968.41,
+        "r2": 989.56,
+        "s1_dist_pct": -11.36,
+        "r1_dist_pct": 3.09,
+        "structure": "Lower-High Downtrend Under Overhead DMA Supply"
+      },
+      "expiries": {
+        "current": {
+          "zone": "₹960 – ₹1,020",
+          "invalidation": 1030.2,
+          "short_strike": 1000,
+          "hedge_strike": 1040,
+          "est_credit": 11.2
+        },
+        "next": {
+          "zone": "₹960 – ₹1,020",
+          "invalidation": 1030.2,
+          "short_strike": 1000,
+          "hedge_strike": 1040,
+          "est_credit": 11.2
+        }
+      },
+      "lot_size": 300,
+      "reasons": {
+        "technical": "CMP ₹939.4 (+1.72% 1D, +11.7% 20D) pressured below 50 DMA (₹941.4) & 200 DMA (₹989.6), RSI 47.9.",
+        "sr_analysis": "Overhead resistance R1 at ₹968.4 (+3.1%) and R2 at ₹989.6; downside support S1 at ₹832.7.",
+        "news": "Aligned market coverage: \"Shriram Finance Ltd Share Price Today NSE/BSE Charts - Alice Blue\"",
+        "risk": "ATR 3.4% (1.89x vol). Check NSE MWPL ban list; cap upside with 1040 CE and exit above ₹1,030."
+      },
+      "conclusion": "MODERATE BEARISH (70/100) — Sell Dec 1000 CE / Buy 1040 CE positioned above R1 resistance (₹968.4), backed by bearish chart structure and negative news overhang.",
+      "headlines": [
+        {
+          "title": "Shriram Finance Ltd Share Price Today NSE/BSE Charts - Alice Blue",
+          "source": "Alice Blue",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9DclNJQkRzNGFXSHN1LVhmYjNqMkJtcDNNMTROcWc4ZmJNdjlXdnRXV2tKQ3hVNW9WT2M3bzVHMUpzMTgyS1NDcEJMcG9fV3lXakc5YzIycGc5djdhUzBEWUlBTTVrQzFZMDFXU3ZQODU3Nlk?oc=5"
+        },
+        {
+          "title": "Shriram Finance Ltd. Share Price Today - Shriram Finance Ltd. Stock Price Live NSE/BSE - CNBC TV18",
+          "source": "CNBC TV18",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOS1NaVnk1VnJ2aGZlSXpTbExzNGNVbGtQa1VibUZUR0ZjdTh2YzA5UWNHQTQ1VHgtdU5qRW8taHZ6UjhiWGI2djJISWZoVnAwUHlUMmQzd2ZLWklZaHhVWGNPaTBCM2t2UFlsSjE1dlpJTUV6VFlPVW5QS0JnNmFhOXRxQUI?oc=5"
+        },
+        {
+          "title": "Shriram Finance (NSE: SHRIRAMFIN) Q1 Results Explained: Why Did the Stock Gain Over 3%? - Kalkine India",
+          "source": "Kalkine India",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdjlpOWtfWThEN3kyNnQyODBRTllXUG53NUk3VFVmaFJ1bmQ5U1hFLVBuYXBEaDNkeThMQXdvSjhjTHVMbVRETXpNZHBiYk1VZm8wYkVQNGZYU041dUdWeWVmd1Z4YUxDbjFBblFCVVdEcTY0b2sycURjTjlMbDlWODU2ZmNUZVRtdEJLdzFaYnFpNnE1a0UwMXRMN0tTTklsWUdwVnh5V2ZYWjJzVU10Nkxva2JJMTlPVEo5dklBVGFzMXM?oc=5"
+        }
+      ],
+      "chart_data": [
+        {
+          "d": "08 Oct",
+          "o": 942.58,
+          "h": 943.58,
+          "l": 910.09,
+          "c": 910.09,
+          "dma20": 979.76,
+          "dma50": 1043.54
+        },
+        {
+          "d": "09 Oct",
+          "o": 916.64,
+          "h": 937.52,
+          "l": 913.91,
+          "c": 933.11,
+          "dma20": 975.36,
+          "dma50": 1041.47
+        },
+        {
+          "d": "12 Oct",
+          "o": 938.61,
+          "h": 944.57,
+          "l": 919.61,
+          "c": 922.14,
+          "dma20": 969.98,
+          "dma50": 1039.53
+        },
+        {
+          "d": "13 Oct",
+          "o": 921.75,
+          "h": 982.87,
+          "l": 912.82,
+          "c": 980.29,
+          "dma20": 967.96,
+          "dma50": 1038.37
+        },
+        {
+          "d": "14 Oct",
+          "o": 978.85,
+          "h": 978.85,
+          "l": 935.39,
+          "c": 942.58,
+          "dma20": 966.48,
+          "dma50": 1035.59
+        },
+        {
+          "d": "15 Oct",
+          "o": 941.49,
+          "h": 949.38,
+          "l": 929.09,
+          "c": 936.43,
+          "dma20": 964.74,
+          "dma50": 1032.74
+        },
+        {
+          "d": "16 Oct",
+          "o": 940.25,
+          "h": 943.77,
+          "l": 920.06,
+          "c": 932.61,
+          "dma20": 962.01,
+          "dma50": 1029.12
+        },
+        {
+          "d": "19 Oct",
+          "o": 929.68,
+          "h": 931.37,
+          "l": 916.79,
+          "c": 919.27,
+          "dma20": 957.86,
+          "dma50": 1024.86
+        },
+        {
+          "d": "21 Oct",
+          "o": 928.69,
+          "h": 928.69,
+          "l": 892.97,
+          "c": 897.88,
+          "dma20": 952.56,
+          "dma50": 1020.69
+        },
+        {
+          "d": "22 Oct",
+          "o": 891.98,
+          "h": 898.53,
+          "l": 878.09,
+          "c": 893.87,
+          "dma20": 947.35,
+          "dma50": 1015.99
+        },
+        {
+          "d": "23 Oct",
+          "o": 892.97,
+          "h": 915.84,
+          "l": 827.09,
+          "c": 858.25,
+          "dma20": 940.11,
+          "dma50": 1010.74
+        },
+        {
+          "d": "26 Oct",
+          "o": 828.48,
+          "h": 829.47,
+          "l": 803.87,
+          "c": 818.56,
+          "dma20": 931.93,
+          "dma50": 1004.94
+        },
+        {
+          "d": "27 Oct",
+          "o": 827.29,
+          "h": 835.13,
+          "l": 812.61,
+          "c": 817.17,
+          "dma20": 923.47,
+          "dma50": 998.81
+        },
+        {
+          "d": "28 Oct",
+          "o": 816.57,
+          "h": 827.44,
+          "l": 803.78,
+          "c": 826.05,
+          "dma20": 916.34,
+          "dma50": 993.07
+        },
+        {
+          "d": "29 Oct",
+          "o": 826.35,
+          "h": 843.0,
+          "l": 820.8,
+          "c": 841.1,
+          "dma20": 910.2,
+          "dma50": 987.62
+        },
+        {
+          "d": "30 Oct",
+          "o": 840.0,
+          "h": 841.0,
+          "l": 822.0,
+          "c": 823.15,
+          "dma20": 902.6,
+          "dma50": 982.09
+        },
+        {
+          "d": "02 Nov",
+          "o": 830.3,
+          "h": 871.2,
+          "l": 829.6,
+          "c": 863.35,
+          "dma20": 898.89,
+          "dma50": 977.41
+        },
+        {
+          "d": "03 Nov",
+          "o": 883.05,
+          "h": 893.1,
+          "l": 871.4,
+          "c": 884.8,
+          "dma20": 894.94,
+          "dma50": 972.72
+        },
+        {
+          "d": "04 Nov",
+          "o": 885.8,
+          "h": 911.4,
+          "l": 876.15,
+          "c": 908.75,
+          "dma20": 892.5,
+          "dma50": 968.47
+        },
+        {
+          "d": "05 Nov",
+          "o": 940.0,
+          "h": 974.7,
+          "l": 940.0,
+          "c": 964.0,
+          "dma20": 893.67,
+          "dma50": 965.55
+        },
+        {
+          "d": "06 Nov",
+          "o": 944.0,
+          "h": 961.15,
+          "l": 930.4,
+          "c": 961.15,
+          "dma20": 896.23,
+          "dma50": 962.18
+        },
+        {
+          "d": "09 Nov",
+          "o": 969.0,
+          "h": 971.8,
+          "l": 954.35,
+          "c": 965.0,
+          "dma20": 897.82,
+          "dma50": 959.3
+        },
+        {
+          "d": "11 Nov",
+          "o": 979.0,
+          "h": 984.0,
+          "l": 962.0,
+          "c": 969.15,
+          "dma20": 900.17,
+          "dma50": 956.84
+        },
+        {
+          "d": "12 Nov",
+          "o": 972.0,
+          "h": 1006.6,
+          "l": 967.0,
+          "c": 1003.8,
+          "dma20": 901.35,
+          "dma50": 955.35
+        },
+        {
+          "d": "13 Nov",
+          "o": 999.0,
+          "h": 999.0,
+          "l": 965.0,
+          "c": 970.0,
+          "dma20": 902.72,
+          "dma50": 952.72
+        },
+        {
+          "d": "16 Nov",
+          "o": 980.0,
+          "h": 980.0,
+          "l": 965.65,
+          "c": 978.4,
+          "dma20": 904.82,
+          "dma50": 951.27
+        },
+        {
+          "d": "17 Nov",
+          "o": 980.95,
+          "h": 995.7,
+          "l": 976.0,
+          "c": 982.85,
+          "dma20": 907.33,
+          "dma50": 950.15
+        },
+        {
+          "d": "18 Nov",
+          "o": 980.0,
+          "h": 986.5,
+          "l": 965.15,
+          "c": 970.0,
+          "dma20": 909.86,
+          "dma50": 948.83
+        },
+        {
+          "d": "19 Nov",
+          "o": 965.3,
+          "h": 975.0,
+          "l": 953.0,
+          "c": 973.3,
+          "dma20": 913.63,
+          "dma50": 947.64
+        },
+        {
+          "d": "20 Nov",
+          "o": 959.0,
+          "h": 972.0,
+          "l": 949.1,
+          "c": 972.0,
+          "dma20": 917.54,
+          "dma50": 946.5
+        },
+        {
+          "d": "23 Nov",
+          "o": 1009.9,
+          "h": 1015.0,
+          "l": 985.55,
+          "c": 995.9,
+          "dma20": 924.42,
+          "dma50": 946.0
+        },
+        {
+          "d": "25 Nov",
+          "o": 1010.7,
+          "h": 1024.8,
+          "l": 984.1,
+          "c": 989.95,
+          "dma20": 932.99,
+          "dma50": 945.38
+        },
+        {
+          "d": "26 Nov",
+          "o": 986.0,
+          "h": 987.85,
+          "l": 956.65,
+          "c": 961.85,
+          "dma20": 940.23,
+          "dma50": 944.02
+        },
+        {
+          "d": "27 Nov",
+          "o": 961.85,
+          "h": 963.0,
+          "l": 918.25,
+          "c": 923.5,
+          "dma20": 945.1,
+          "dma50": 942.08
+        },
+        {
+          "d": "30 Nov",
+          "o": 930.0,
+          "h": 953.0,
+          "l": 921.9,
+          "c": 939.4,
+          "dma20": 950.02,
+          "dma50": 941.42
+        }
+      ]
     }
   ],
   "commodities": [
@@ -6369,78 +6369,78 @@
       "lot_size": 10,
       "settlement": "Physical Delivery (Devolves to Fut — Exit before expiry)",
       "bias": "bearish",
-      "rating": 93,
+      "rating": 92,
       "tier": "Strong Bearish",
       "tier_code": "strong_bearish",
       "strategy": "Bear Call Spread (News-Safe)",
-      "cmp": 125611.54,
-      "chg_1d": 0.85,
-      "chg_20d": -5.86,
-      "rsi": 39.1,
-      "dma20": 131428.23,
-      "dma50": 138058.67,
-      "dma200": 150898.48,
-      "dist_52w_high": -34.3,
-      "vol_ratio": 0.55,
+      "cmp": 124670.27,
+      "chg_1d": -0.81,
+      "chg_20d": -8.4,
+      "rsi": 37.5,
+      "dma20": 131090.81,
+      "dma50": 137797.03,
+      "dma200": 150933.83,
+      "dist_52w_high": -34.91,
+      "vol_ratio": 1.0,
       "global_ref": {
-        "benchmark": "GC=F: 3,670.40 $/oz (-5.9% 20D)",
-        "usdinr": 92.32,
-        "dxy_note": "DXY 104.3 (+0.4% 5D) · USD/INR 92.32 (-0.4% 5D)"
+        "benchmark": "GC=F: 3,636.20 $/oz (-8.4% 20D)",
+        "usdinr": 92.49,
+        "dxy_note": "DXY 104.7 (+0.4% 5D) · USD/INR 92.49 (-0.5% 5D)"
       },
       "scores": {
-        "tech": 91,
+        "tech": 93,
         "sr": 95,
-        "news": 95,
-        "composite": 93
+        "news": 88,
+        "composite": 92
       },
       "sr": {
-        "s2": 103305.08,
-        "s1": 117220.1,
-        "pivot": 128373.33,
-        "r1": 131428.23,
-        "r2": 138058.67,
-        "s1_dist_pct": -6.68,
-        "r1_dist_pct": 4.63,
+        "s2": 103104.45,
+        "s1": 117435.95,
+        "pivot": 128218.86,
+        "r1": 131090.81,
+        "r2": 137797.03,
+        "s1_dist_pct": -5.8,
+        "r1_dist_pct": 5.15,
         "structure": "Downtrend / Resistance-Capped Below Moving Averages"
       },
       "expiry_meta": {
         "current": {
           "label": "29 Dec 2026 Opt",
           "fut": "05 Jan 2027 Fut",
-          "dte": 29
+          "dte": 27
         },
         "next": {
           "label": "29 Jan 2027 Opt",
           "fut": "05 Feb 2027 Fut",
-          "dte": 60
+          "dte": 58
         },
         "recommended": "current",
-        "rule_note": "Next option (29 Jan 2027) is 60 DTE (> 45d) — Active Dec 2026 Option (29 DTE) is Primary."
+        "rule_note": "Next option (29 Jan 2027) is 58 DTE (> 45d) — Active Dec 2026 Option (27 DTE) is Primary."
       },
       "expiries": {
         "current": {
-          "zone": "₹135,000 – ₹137,000",
-          "invalidation": 138370.0,
-          "short_strike": 136000,
-          "hedge_strike": 140000,
+          "zone": "₹133,000 – ₹135,000",
+          "invalidation": 136350.0,
+          "short_strike": 134000,
+          "hedge_strike": 138000,
           "est_credit": 1040.0
         },
         "next": {
-          "zone": "₹138,000 – ₹140,000",
-          "invalidation": 141400.0,
-          "short_strike": 139000,
-          "hedge_strike": 143000,
+          "zone": "₹137,000 – ₹139,000",
+          "invalidation": 140390.0,
+          "short_strike": 138000,
+          "hedge_strike": 142000,
           "est_credit": 1040.0
         }
       },
       "reasons": {
-        "global_trend": "Global GC=F at 3,670.40 $/oz (-5.9% 20D) with DXY at 104.3 and USD/INR at ₹92.32.",
-        "technical": "MCX est. ₹125,612 (+0.85% 1D, -5.9% 20D), RSI(14) 39.1, 20 DMA ₹131,428, 50 DMA ₹138,059.",
-        "sr_analysis": "Support S1 ₹117,220 / S2 ₹103,305 · Resistance R1 ₹131,428 / R2 ₹138,059.",
+        "global_trend": "Global GC=F at 3,636.20 $/oz (-8.4% 20D) with DXY at 104.7 and USD/INR at ₹92.49.",
+        "technical": "MCX est. ₹124,670 (-0.81% 1D, -8.4% 20D), RSI(14) 37.5, 20 DMA ₹131,091, 50 DMA ₹137,797.",
+        "sr_analysis": "Support S1 ₹117,436 / S2 ₹103,104 · Resistance R1 ₹131,091 / R2 ₹137,797.",
         "news": "Global/MCX catalyst: \"Gold Price Forecast Today: Fed Hike Fallout, INR Rates - CoinDCX\"",
         "risk": "High-impact macro/geopolitical news detected — applied extra OTM safety buffer. Physical Delivery (Devolves to Fut — Exit before expiry); exit before expiry if near ITM."
       },
-      "conclusion": "STRONG BEARISH (93/100) — Safe news-buffered trade: Sell 29 Dec 2026 Opt 136000 CE / Buy 140000 CE (8.3% safety cushion beyond R1).",
+      "conclusion": "STRONG BEARISH (92/100) — Safe news-buffered trade: Sell 29 Dec 2026 Opt 134000 CE / Buy 138000 CE (7.5% safety cushion beyond R1).",
       "headlines": [
         {
           "title": "Gold Price Forecast Today: Fed Hike Fallout, INR Rates - CoinDCX",
@@ -6455,327 +6455,327 @@
           "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNSS1wSFJjclpDQzhXOXBYY2R0UTMxLTNVemdRRlAxaF9SME9weWNvQks3a0dhTER3Y1dMd25XX1AxMXlkOWZscV9HQlctUFV0bjJubzNvTDIwX1JjaG4wOFk0aDNQRDMwQVNzSXVvU0xNZDBrYlZqUlhyeHB4SzJoLXAxakc2dDg4MEFlX0RsUkhTWFhha21fUkZJdUNNZGpuUWptVFpQUHdxb19Nd3ZWdl9Sb2VvQUZBWk5jY2xVbVhQRDBqSlhXNHVFZkdydDNJTEZldkstWUtWSGN5Skl6RGlkR0NNV2Q2MzE5Z1hONnhRM0hfX28wSEJMTmFDczlsakJFRzdTc21TX3FxRERN0gGUAkFVX3lxTE1FVVNONG9GZlJqSVBzaEJWcXo2bFhBSFc4WEUyLWszZlhSeS1YSTlTYm9WUEZrbEtXVTlxcnVNOUtXd2lab2ZLdm1RTGxDWkNCX1RpMWFGeGp5ejlXRjJ3VV9yS1VJcmlvdlRjSVc1S0c3MVdDYnByNW11WFhDdlNfZVlMbHpGVU9sajJOdkZUWXRiLUotd3llMF9QNDhmNTRfYWpBTGxSYXBjT3U5endNTlFBeERELTlmcjg5TFUybWdjZjJyZE1sbmJtd1J5WUFzSFIyYk9wLWVBZU43dWpCeEJoTEo0M0U0V0U5SXFKSmxhRGJ6M3l0cXhrN2dpWjM5X3ZGZi1DVndaUUZVQV9YeXZxYw?oc=5"
         },
         {
-          "title": "Gold price drops to ₹1.46 lakh, falls ₹8,500 in 10 days: What next for the yellow metal? - Fortune India",
-          "source": "Fortune India",
+          "title": "Gold falls nearly 3% as CPI tops forecasts, lifting dollar and yields - Reuters",
+          "source": "Reuters",
           "sentiment": "Negative",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNYmlwb1dwNlh4RjQzRS11SnVpMU0xS000YzlPSjhESE5FUlVtOXJ3WVphNG9LS1EtVUUtYnBycUVtSkM4RzF6RXF6ZDMtYmxLQ2Q5UkJMZVJFWEtRcGtMVWdtSzE4cE1xY3NtV3piN05Nbi1FZEJCV2lCV1hHNlR6dndvSjJDTEc0cnNVY3FWQ0xpX0RCWVZBZ3RCTmxtYzhlLS1XcUF0NE1LWjR5dmlnVGFQUFp1TFNYZDY4UG5ER25McWd4T0llNlhOdzRZZkXSAdwBQVVfeXFMTWVlb3Rzd09rcXRvZW04T19udWFTYlJMc3hyNF9XZjJnZU9KXzJieFhLS1prV0FXMXR3cTBYNEhISFc5RWdtUndGR0tGd1dneWVYMUVnN19XMXFBQ3NSTEduWWh4Zl83UUVNVHJRTEEzTGhqZmxJRklqWTBKdXNqMEp0czZSOGJDS1p1SGlFWktSYTFaYTVmeDIyOEpiUnpzZXpEOUVGSi1JZEhveDFfbHpJYnB2MThCT3JGS3dwQnBjRTRWWl94bUhVUkx1eENDck8zVmlDLUFiTDFkYw?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNUUt5d0NsOEFXZzVGWU5qOFFwbGtuT0pyM3RMcTR3ZDRXYzFqV1NkM1VadUV0VzdNUFpZREVYLU1mdWFpSDE5V0w3Qlo5X1luTXVXRkZKNHQ1bXY1X0VCNHRienZVbnhQdE93UWFYRk41T0Fhd2tiQ2dpZzF2WEZmM0hVTFpjMVFzR2JhNlpWN0R5ZkFCY0JkRUVuYw?oc=5"
         }
       ],
       "chart_data": [
         {
-          "d": "12 Oct",
-          "o": 144447.8,
-          "h": 145183.59,
-          "l": 142986.49,
-          "c": 143414.28,
-          "dma20": 145773.42,
-          "dma50": 149849.67
-        },
-        {
           "d": "13 Oct",
-          "o": 143581.96,
-          "h": 144584.69,
-          "l": 142699.02,
-          "c": 142959.1,
-          "dma20": 145507.34,
-          "dma50": 149909.08
+          "o": 143846.36,
+          "h": 144850.93,
+          "l": 142961.79,
+          "c": 143222.35,
+          "dma20": 145775.28,
+          "dma50": 150185.13
         },
         {
           "d": "14 Oct",
-          "o": 143195.25,
-          "h": 143513.52,
-          "l": 140142.57,
-          "c": 140584.04,
-          "dma20": 145028.91,
-          "dma50": 149878.49
+          "o": 143458.93,
+          "h": 143777.78,
+          "l": 140400.63,
+          "c": 140842.91,
+          "dma20": 145295.96,
+          "dma50": 150154.47
         },
         {
           "d": "15 Oct",
-          "o": 141282.18,
-          "h": 143657.26,
-          "l": 141028.94,
-          "c": 142712.71,
-          "dma20": 144636.03,
-          "dma50": 149786.02
+          "o": 141542.34,
+          "h": 143921.79,
+          "l": 141288.63,
+          "c": 142975.5,
+          "dma20": 144902.36,
+          "dma50": 150061.83
         },
         {
           "d": "16 Oct",
-          "o": 143465.61,
-          "h": 144434.11,
-          "l": 142623.72,
-          "c": 143089.16,
-          "dma20": 144218.85,
-          "dma50": 149704.91
+          "o": 143729.79,
+          "h": 144700.07,
+          "l": 142886.35,
+          "c": 143352.64,
+          "dma20": 144484.42,
+          "dma50": 149980.58
         },
         {
           "d": "19 Oct",
-          "o": 143222.62,
-          "h": 144119.27,
-          "l": 142216.48,
-          "c": 142370.48,
-          "dma20": 143835.9,
-          "dma50": 149540.91
+          "o": 143486.35,
+          "h": 144384.65,
+          "l": 142478.35,
+          "c": 142632.64,
+          "dma20": 144100.76,
+          "dma50": 149816.28
         },
         {
           "d": "20 Oct",
-          "o": 142449.18,
-          "h": 142876.97,
-          "l": 141343.79,
-          "c": 141771.58,
-          "dma20": 143435.83,
-          "dma50": 149351.25
+          "o": 142711.49,
+          "h": 143140.06,
+          "l": 141604.06,
+          "c": 142032.64,
+          "dma20": 143699.96,
+          "dma50": 149626.27
         },
         {
           "d": "21 Oct",
-          "o": 141798.95,
-          "h": 142387.59,
-          "l": 141076.84,
-          "c": 142024.82,
-          "dma20": 143147.68,
-          "dma50": 149152.01
+          "o": 142060.06,
+          "h": 142649.78,
+          "l": 141336.62,
+          "c": 142286.35,
+          "dma20": 143411.27,
+          "dma50": 149426.65
         },
         {
           "d": "22 Oct",
-          "o": 142332.83,
-          "h": 142514.2,
-          "l": 138150.8,
-          "c": 138958.45,
-          "dma20": 142741.11,
-          "dma50": 148873.36
+          "o": 142594.92,
+          "h": 142776.63,
+          "l": 138405.19,
+          "c": 139214.33,
+          "dma20": 143003.95,
+          "dma50": 149147.5
         },
         {
           "d": "23 Oct",
-          "o": 138335.6,
-          "h": 138609.38,
-          "l": 136518.37,
-          "c": 137161.75,
-          "dma20": 142205.01,
-          "dma50": 148591.02
+          "o": 138590.33,
+          "h": 138864.62,
+          "l": 136769.76,
+          "c": 137414.32,
+          "dma20": 142466.86,
+          "dma50": 148864.64
         },
         {
           "d": "26 Oct",
-          "o": 137308.91,
-          "h": 138397.2,
-          "l": 136579.97,
-          "c": 138205.55,
-          "dma20": 141982.56,
-          "dma50": 148317.99
+          "o": 137561.75,
+          "h": 138652.05,
+          "l": 136831.46,
+          "c": 138460.04,
+          "dma20": 142244.01,
+          "dma50": 148591.11
         },
         {
           "d": "27 Oct",
-          "o": 138013.91,
-          "h": 139608.69,
-          "l": 136946.16,
-          "c": 139444.42,
-          "dma20": 141802.72,
-          "dma50": 148044.83
+          "o": 138268.05,
+          "h": 139865.76,
+          "l": 137198.33,
+          "c": 139701.2,
+          "dma20": 142063.83,
+          "dma50": 148317.44
         },
         {
           "d": "28 Oct",
-          "o": 139410.2,
-          "h": 140217.86,
-          "l": 138154.22,
-          "c": 138657.3,
-          "dma20": 141571.54,
-          "dma50": 147792.26
+          "o": 139666.91,
+          "h": 140476.06,
+          "l": 138408.61,
+          "c": 138912.62,
+          "dma20": 141832.23,
+          "dma50": 148064.41
         },
         {
           "d": "29 Oct",
-          "o": 139677.13,
-          "h": 139687.4,
-          "l": 137449.23,
-          "c": 137965.99,
-          "dma20": 141279.11,
-          "dma50": 147440.52
+          "o": 139934.34,
+          "h": 139944.62,
+          "l": 137702.33,
+          "c": 138220.04,
+          "dma20": 141539.26,
+          "dma50": 147712.02
         },
         {
           "d": "30 Oct",
-          "o": 138041.29,
-          "h": 138198.71,
-          "l": 132760.7,
-          "c": 133431.46,
-          "dma20": 140828.39,
-          "dma50": 146980.22
+          "o": 138295.48,
+          "h": 138453.19,
+          "l": 133005.17,
+          "c": 133677.16,
+          "dma20": 141087.71,
+          "dma50": 147250.87
         },
         {
           "d": "02 Nov",
-          "o": 133126.88,
-          "h": 136234.32,
-          "l": 133092.66,
-          "c": 135851.03,
-          "dma20": 140508.07,
-          "dma50": 146493.57
+          "o": 133372.02,
+          "h": 136485.18,
+          "l": 133337.74,
+          "c": 136101.18,
+          "dma20": 140766.8,
+          "dma50": 146763.33
         },
         {
           "d": "03 Nov",
-          "o": 135539.59,
-          "h": 136265.12,
-          "l": 133609.43,
-          "c": 134851.71,
-          "dma20": 140085.93,
-          "dma50": 145975.17
+          "o": 135789.18,
+          "h": 136516.04,
+          "l": 133855.46,
+          "c": 135100.03,
+          "dma20": 140343.88,
+          "dma50": 146243.97
         },
         {
           "d": "04 Nov",
-          "o": 134865.41,
-          "h": 139670.29,
-          "l": 134434.19,
-          "c": 139389.66,
-          "dma20": 139970.08,
-          "dma50": 145549.78
+          "o": 135113.75,
+          "h": 139927.48,
+          "l": 134681.74,
+          "c": 139646.34,
+          "dma20": 140227.82,
+          "dma50": 145817.79
         },
         {
           "d": "05 Nov",
-          "o": 139471.8,
-          "h": 142223.31,
-          "l": 139184.33,
-          "c": 140775.69,
-          "dma20": 139895.65,
-          "dma50": 145180.31
+          "o": 139728.62,
+          "h": 142485.2,
+          "l": 139440.62,
+          "c": 141034.91,
+          "dma20": 140153.25,
+          "dma50": 145447.64
         },
         {
           "d": "06 Nov",
-          "o": 140262.35,
-          "h": 140868.1,
-          "l": 138092.62,
-          "c": 139454.68,
-          "dma20": 139653.69,
-          "dma50": 144777.09
+          "o": 140520.63,
+          "h": 141127.49,
+          "l": 138346.91,
+          "c": 139711.48,
+          "dma20": 139910.85,
+          "dma50": 145043.69
         },
         {
           "d": "09 Nov",
-          "o": 139434.16,
-          "h": 142288.35,
-          "l": 139030.32,
-          "c": 140809.91,
-          "dma20": 139523.48,
-          "dma50": 144492.77
+          "o": 139690.91,
+          "h": 142550.36,
+          "l": 139286.34,
+          "c": 141069.2,
+          "dma20": 139780.39,
+          "dma50": 144758.84
         },
         {
           "d": "10 Nov",
-          "o": 141990.6,
-          "h": 142237.01,
-          "l": 137603.23,
-          "c": 137924.93,
-          "dma20": 139271.77,
-          "dma50": 144183.87
+          "o": 142252.06,
+          "h": 142498.93,
+          "l": 137856.62,
+          "c": 138178.9,
+          "dma20": 139528.22,
+          "dma50": 144449.38
         },
         {
           "d": "11 Nov",
-          "o": 138386.93,
-          "h": 139447.84,
-          "l": 136535.48,
-          "c": 136908.51,
-          "dma20": 139087.99,
-          "dma50": 143912.9
+          "o": 138641.76,
+          "h": 139704.62,
+          "l": 136786.9,
+          "c": 137160.61,
+          "dma20": 139344.11,
+          "dma50": 144177.9
         },
         {
           "d": "12 Nov",
-          "o": 136686.06,
-          "h": 137093.31,
-          "l": 131987.26,
-          "c": 132966.04,
-          "dma20": 138600.66,
-          "dma50": 143550.62
+          "o": 136937.75,
+          "h": 137345.75,
+          "l": 132230.3,
+          "c": 133210.88,
+          "dma20": 138855.88,
+          "dma50": 143814.95
         },
         {
           "d": "13 Nov",
-          "o": 132897.59,
-          "h": 134399.97,
-          "l": 132480.07,
-          "c": 133000.26,
-          "dma20": 138096.21,
-          "dma50": 143103.25
+          "o": 133142.31,
+          "h": 134647.46,
+          "l": 132724.02,
+          "c": 133245.17,
+          "dma20": 138350.5,
+          "dma50": 143366.76
         },
         {
           "d": "16 Nov",
-          "o": 132432.16,
-          "h": 133616.27,
-          "l": 131251.47,
-          "c": 131860.64,
-          "dma20": 137570.72,
-          "dma50": 142676.43
+          "o": 132676.02,
+          "h": 133862.31,
+          "l": 131493.16,
+          "c": 132103.45,
+          "dma20": 137824.04,
+          "dma50": 142939.15
         },
         {
           "d": "17 Nov",
-          "o": 132083.09,
-          "h": 133263.77,
-          "l": 131388.36,
-          "c": 132243.93,
-          "dma20": 137094.34,
-          "dma50": 142283.0
+          "o": 132326.3,
+          "h": 133509.17,
+          "l": 131630.3,
+          "c": 132487.45,
+          "dma20": 137346.78,
+          "dma50": 142545.0
         },
         {
           "d": "18 Nov",
-          "o": 131935.93,
-          "h": 132076.24,
-          "l": 127370.6,
-          "c": 128058.48,
-          "dma20": 136396.02,
-          "dma50": 141791.01
+          "o": 132178.87,
+          "h": 132319.45,
+          "l": 127605.14,
+          "c": 128294.28,
+          "dma20": 136647.18,
+          "dma50": 142052.11
         },
         {
           "d": "19 Nov",
-          "o": 127661.5,
-          "h": 128660.8,
-          "l": 123907.25,
-          "c": 126128.31,
-          "dma20": 135754.51,
-          "dma50": 141296.97
+          "o": 127896.57,
+          "h": 128897.72,
+          "l": 124135.41,
+          "c": 126360.56,
+          "dma20": 136004.49,
+          "dma50": 141557.16
         },
         {
           "d": "20 Nov",
-          "o": 124358.99,
-          "h": 124506.15,
-          "l": 119879.22,
-          "c": 120307.0,
-          "dma20": 134911.78,
-          "dma50": 140685.41
+          "o": 124587.99,
+          "h": 124735.42,
+          "l": 120099.96,
+          "c": 120528.53,
+          "dma20": 135160.2,
+          "dma50": 140944.47
         },
         {
           "d": "23 Nov",
-          "o": 122192.68,
-          "h": 126316.54,
-          "l": 121569.83,
-          "c": 124961.31,
-          "dma20": 134249.56,
-          "dma50": 140205.95
+          "o": 122417.69,
+          "h": 126549.14,
+          "l": 121793.69,
+          "c": 125191.41,
+          "dma20": 134496.77,
+          "dma50": 140464.12
         },
         {
           "d": "24 Nov",
-          "o": 124447.97,
-          "h": 125827.15,
-          "l": 121333.69,
-          "c": 121898.36,
-          "dma20": 133372.26,
-          "dma50": 139678.3
+          "o": 124677.12,
+          "h": 126058.85,
+          "l": 121557.11,
+          "c": 122122.83,
+          "dma20": 133617.85,
+          "dma50": 139935.5
         },
         {
           "d": "25 Nov",
-          "o": 121809.39,
-          "h": 122822.38,
-          "l": 117220.1,
-          "c": 121005.15,
-          "dma20": 132489.65,
-          "dma50": 139095.35
+          "o": 122033.69,
+          "h": 123048.55,
+          "l": 117435.95,
+          "c": 121227.97,
+          "dma20": 132733.62,
+          "dma50": 139351.48
         },
         {
           "d": "27 Nov",
-          "o": 122870.3,
-          "h": 126059.87,
-          "l": 121487.69,
-          "c": 124557.49,
-          "dma20": 131819.23,
-          "dma50": 138575.09
+          "o": 123096.55,
+          "h": 126291.99,
+          "l": 121711.4,
+          "c": 124786.85,
+          "dma20": 132061.96,
+          "dma50": 138830.26
         },
         {
           "d": "30 Nov",
-          "o": 126080.4,
-          "h": 127695.72,
-          "l": 125474.65,
-          "c": 125611.54,
-          "dma20": 131428.23,
-          "dma50": 138058.67
+          "o": 126312.57,
+          "h": 127930.86,
+          "l": 124615.42,
+          "c": 125685.13,
+          "dma20": 131662.36,
+          "dma50": 138309.74
+        },
+        {
+          "d": "01 Dec",
+          "o": 125246.27,
+          "h": 127001.71,
+          "l": 123878.27,
+          "c": 124670.27,
+          "dma20": 131090.81,
+          "dma50": 137797.03
         }
       ]
     },
@@ -6793,19 +6793,19 @@
       "tier": "Strong Bearish",
       "tier_code": "strong_bearish",
       "strategy": "Bear Call Spread (News-Safe)",
-      "cmp": 155165.45,
-      "chg_1d": 1.77,
-      "chg_20d": -10.52,
-      "rsi": 38.5,
-      "dma20": 167155.71,
-      "dma50": 191235.25,
-      "dma200": 235144.81,
-      "dist_52w_high": -63.78,
-      "vol_ratio": 6.6,
+      "cmp": 153823.41,
+      "chg_1d": 1.29,
+      "chg_20d": -14.29,
+      "rsi": 37.6,
+      "dma20": 166001.72,
+      "dma50": 189933.66,
+      "dma200": 234951.6,
+      "dist_52w_high": -64.16,
+      "vol_ratio": 3.75,
       "global_ref": {
-        "benchmark": "SI=F: 43.93 $/oz (-10.5% 20D)",
-        "usdinr": 92.32,
-        "dxy_note": "DXY 104.3 (+0.4% 5D) · USD/INR 92.32 (-0.4% 5D)"
+        "benchmark": "SI=F: 43.47 $/oz (-14.3% 20D)",
+        "usdinr": 92.49,
+        "dxy_note": "DXY 104.7 (+0.4% 5D) · USD/INR 92.49 (-0.5% 5D)"
       },
       "scores": {
         "tech": 98,
@@ -6814,53 +6814,53 @@
         "composite": 88
       },
       "sr": {
-        "s2": 115050.13,
-        "s1": 141467.93,
-        "pivot": 161525.59,
-        "r1": 167155.71,
-        "r2": 191235.25,
-        "s1_dist_pct": -8.83,
-        "r1_dist_pct": 7.73,
+        "s2": 114719.4,
+        "s1": 141728.43,
+        "pivot": 161280.44,
+        "r1": 166001.72,
+        "r2": 189933.66,
+        "s1_dist_pct": -7.86,
+        "r1_dist_pct": 7.92,
         "structure": "Downtrend / Resistance-Capped Below Moving Averages"
       },
       "expiry_meta": {
         "current": {
           "label": "28 Dec 2026 Opt",
           "fut": "26 Feb 2027 Fut",
-          "dte": 28
+          "dte": 26
         },
         "next": {
           "label": "25 Jan 2027 Opt",
           "fut": "26 Feb 2027 Fut",
-          "dte": 56
+          "dte": 54
         },
         "recommended": "current",
-        "rule_note": "Next option (25 Jan 2027) is 56 DTE (> 45d) — Active Dec 2026 Option (28 DTE) is Primary."
+        "rule_note": "Next option (25 Jan 2027) is 54 DTE (> 45d) — Active Dec 2026 Option (26 DTE) is Primary."
       },
       "expiries": {
         "current": {
-          "zone": "₹170,000 – ₹175,000",
-          "invalidation": 176750.0,
-          "short_strike": 172500,
-          "hedge_strike": 177500,
+          "zone": "₹167,500 – ₹172,500",
+          "invalidation": 174225.0,
+          "short_strike": 170000,
+          "hedge_strike": 175000,
           "est_credit": 1300.0
         },
         "next": {
-          "zone": "₹177,500 – ₹182,500",
-          "invalidation": 184325.0,
-          "short_strike": 180000,
-          "hedge_strike": 185000,
+          "zone": "₹175,000 – ₹180,000",
+          "invalidation": 181800.0,
+          "short_strike": 177500,
+          "hedge_strike": 182500,
           "est_credit": 1300.0
         }
       },
       "reasons": {
-        "global_trend": "Global SI=F at 43.93 $/oz (-10.5% 20D) with DXY at 104.3 and USD/INR at ₹92.32.",
-        "technical": "MCX est. ₹155,165 (+1.77% 1D, -10.5% 20D), RSI(14) 38.5, 20 DMA ₹167,156, 50 DMA ₹191,235.",
-        "sr_analysis": "Support S1 ₹141,468 / S2 ₹115,050 · Resistance R1 ₹167,156 / R2 ₹191,235.",
+        "global_trend": "Global SI=F at 43.47 $/oz (-14.3% 20D) with DXY at 104.7 and USD/INR at ₹92.49.",
+        "technical": "MCX est. ₹153,823 (+1.29% 1D, -14.3% 20D), RSI(14) 37.6, 20 DMA ₹166,002, 50 DMA ₹189,934.",
+        "sr_analysis": "Support S1 ₹141,728 / S2 ₹114,719 · Resistance R1 ₹166,002 / R2 ₹189,934.",
         "news": "Global/MCX catalyst: \"How High Can Silver Go in 2026 as COMEX Inventory Tightens? New Silver Price Predictions From BofA, Citi, and Reuters Target $300 - Finance Magnates\"",
         "risk": "High-impact macro/geopolitical news detected — applied extra OTM safety buffer. Physical Delivery (Devolves to Fut — Exit before expiry); exit before expiry if near ITM."
       },
-      "conclusion": "STRONG BEARISH (88/100) — Safe news-buffered trade: Sell 28 Dec 2026 Opt 172500 CE / Buy 177500 CE (11.2% safety cushion beyond R1).",
+      "conclusion": "STRONG BEARISH (88/100) — Safe news-buffered trade: Sell 28 Dec 2026 Opt 170000 CE / Buy 175000 CE (10.5% safety cushion beyond R1).",
       "headlines": [
         {
           "title": "How High Can Silver Go in 2026 as COMEX Inventory Tightens? New Silver Price Predictions From BofA, Citi, and Reuters Target $300 - Finance Magnates",
@@ -6883,319 +6883,319 @@
       ],
       "chart_data": [
         {
-          "d": "12 Oct",
-          "o": 212424.43,
-          "h": 212424.43,
-          "l": 212424.43,
-          "c": 212424.43,
-          "dma20": 220384.03,
-          "dma50": 226607.61
-        },
-        {
           "d": "13 Oct",
-          "o": 208962.96,
-          "h": 208962.96,
-          "l": 208962.96,
-          "c": 208962.96,
-          "dma20": 219664.37,
-          "dma50": 226713.14
+          "o": 209347.75,
+          "h": 209347.75,
+          "l": 209347.75,
+          "c": 209347.75,
+          "dma20": 220068.86,
+          "dma50": 227130.61
         },
         {
           "d": "14 Oct",
-          "o": 200429.39,
-          "h": 200429.39,
-          "l": 196031.92,
-          "c": 196208.53,
-          "dma20": 218121.19,
-          "dma50": 226394.83
+          "o": 200798.46,
+          "h": 200798.46,
+          "l": 196392.9,
+          "c": 196569.82,
+          "dma20": 218522.84,
+          "dma50": 226811.72
         },
         {
           "d": "15 Oct",
-          "o": 200754.36,
-          "h": 200754.36,
-          "l": 200754.36,
-          "c": 200754.36,
-          "dma20": 216596.55,
-          "dma50": 226023.11
+          "o": 201124.03,
+          "h": 201124.03,
+          "l": 201124.03,
+          "c": 201124.03,
+          "dma20": 216995.4,
+          "dma50": 226439.31
         },
         {
           "d": "16 Oct",
-          "o": 201312.42,
-          "h": 201383.06,
-          "l": 201312.42,
-          "c": 201312.42,
-          "dma20": 214908.03,
-          "dma50": 225709.18
+          "o": 201683.12,
+          "h": 201753.89,
+          "l": 201683.12,
+          "c": 201683.12,
+          "dma20": 215303.76,
+          "dma50": 226124.8
         },
         {
           "d": "19 Oct",
-          "o": 201347.75,
-          "h": 202213.11,
-          "l": 201238.25,
-          "c": 201238.25,
-          "dma20": 213344.9,
-          "dma50": 225260.04
+          "o": 201718.51,
+          "h": 202585.47,
+          "l": 201608.81,
+          "c": 201608.81,
+          "dma20": 213737.75,
+          "dma50": 225674.83
         },
         {
           "d": "20 Oct",
-          "o": 200411.74,
-          "h": 203823.76,
-          "l": 200411.74,
-          "c": 203823.76,
-          "dma20": 211892.14,
-          "dma50": 224737.28
+          "o": 200780.78,
+          "h": 204199.08,
+          "l": 200780.78,
+          "c": 204199.08,
+          "dma20": 212282.32,
+          "dma50": 225151.12
         },
         {
           "d": "21 Oct",
-          "o": 202213.11,
-          "h": 202820.64,
-          "l": 202213.11,
-          "c": 202820.64,
-          "dma20": 210662.97,
-          "dma50": 224218.28
+          "o": 202585.47,
+          "h": 203194.11,
+          "l": 202585.47,
+          "c": 203194.11,
+          "dma20": 211050.88,
+          "dma50": 224631.15
         },
         {
           "d": "22 Oct",
-          "o": 201330.08,
-          "h": 201330.08,
-          "l": 192111.28,
-          "c": 193432.29,
-          "dma20": 209127.74,
-          "dma50": 223455.98
+          "o": 201700.81,
+          "h": 201700.81,
+          "l": 192465.04,
+          "c": 193788.48,
+          "dma20": 209512.83,
+          "dma50": 223867.45
         },
         {
           "d": "23 Oct",
-          "o": 189712.98,
-          "h": 189712.98,
-          "l": 189712.98,
-          "c": 189712.98,
-          "dma20": 207267.38,
-          "dma50": 222667.47
+          "o": 190062.32,
+          "h": 190062.32,
+          "l": 190062.32,
+          "c": 190062.32,
+          "dma20": 207649.04,
+          "dma50": 223077.49
         },
         {
           "d": "26 Oct",
-          "o": 191115.24,
-          "h": 191115.24,
-          "l": 191115.24,
-          "c": 191115.24,
-          "dma20": 206011.36,
-          "dma50": 221898.88
+          "o": 191467.16,
+          "h": 191467.16,
+          "l": 191467.16,
+          "c": 191467.16,
+          "dma20": 206390.71,
+          "dma50": 222307.49
         },
         {
           "d": "27 Oct",
-          "o": 189797.76,
-          "h": 191768.67,
-          "l": 189515.18,
-          "c": 191768.67,
-          "dma20": 204885.5,
-          "dma50": 221063.33
+          "o": 190147.25,
+          "h": 192121.79,
+          "l": 189864.16,
+          "c": 192121.79,
+          "dma20": 205262.78,
+          "dma50": 221470.39
         },
         {
           "d": "28 Oct",
-          "o": 190468.85,
-          "h": 190468.85,
-          "l": 188632.16,
-          "c": 188815.83,
-          "dma20": 203712.67,
-          "dma50": 220322.72
+          "o": 190819.58,
+          "h": 190819.58,
+          "l": 188979.5,
+          "c": 189163.52,
+          "dma20": 204087.78,
+          "dma50": 220728.42
         },
         {
           "d": "29 Oct",
-          "o": 187978.72,
-          "h": 187978.72,
-          "l": 183139.73,
-          "c": 184344.19,
-          "dma20": 202205.52,
-          "dma50": 219366.01
+          "o": 188324.87,
+          "h": 188324.87,
+          "l": 183476.96,
+          "c": 184683.64,
+          "dma20": 202577.86,
+          "dma50": 219769.95
         },
         {
           "d": "30 Oct",
-          "o": 183104.41,
-          "h": 183104.41,
-          "l": 172667.03,
-          "c": 173415.84,
-          "dma20": 200284.05,
-          "dma50": 218028.82
+          "o": 183441.58,
+          "h": 183441.58,
+          "l": 172984.98,
+          "c": 173735.17,
+          "dma20": 200652.85,
+          "dma50": 218430.3
         },
         {
           "d": "02 Nov",
-          "o": 176958.54,
-          "h": 179854.87,
-          "l": 176958.54,
-          "c": 179148.46,
-          "dma20": 198491.68,
-          "dma50": 216704.57
+          "o": 177284.39,
+          "h": 180186.05,
+          "l": 177284.39,
+          "c": 179478.34,
+          "dma20": 198857.19,
+          "dma50": 217103.61
         },
         {
           "d": "03 Nov",
-          "o": 171589.75,
-          "h": 176587.67,
-          "l": 171483.78,
-          "c": 175146.58,
-          "dma20": 196446.42,
-          "dma50": 215365.62
+          "o": 171905.72,
+          "h": 176912.84,
+          "l": 171799.55,
+          "c": 175469.1,
+          "dma20": 196808.15,
+          "dma50": 215762.19
         },
         {
           "d": "04 Nov",
-          "o": 183422.3,
-          "h": 184093.4,
-          "l": 183422.3,
-          "c": 184093.4,
-          "dma20": 195072.6,
-          "dma50": 214198.89
+          "o": 183760.06,
+          "h": 184432.39,
+          "l": 183760.06,
+          "c": 184432.39,
+          "dma20": 195431.81,
+          "dma50": 214593.32
         },
         {
           "d": "05 Nov",
-          "o": 185347.3,
-          "h": 187025.05,
-          "l": 182503.95,
-          "c": 184492.54,
-          "dma20": 193866.21,
-          "dma50": 213085.78
+          "o": 185688.59,
+          "h": 187369.44,
+          "l": 182840.01,
+          "c": 184832.26,
+          "dma20": 194223.2,
+          "dma50": 213478.16
         },
         {
           "d": "06 Nov",
-          "o": 182973.73,
-          "h": 183122.08,
-          "l": 182973.73,
-          "c": 182973.73,
-          "dma20": 192300.25,
-          "dma50": 211840.64
+          "o": 183310.66,
+          "h": 183459.28,
+          "l": 183310.66,
+          "c": 183310.66,
+          "dma20": 192654.36,
+          "dma50": 212230.73
         },
         {
           "d": "09 Nov",
-          "o": 186230.32,
-          "h": 187943.4,
-          "l": 185259.0,
-          "c": 185661.66,
-          "dma20": 190962.12,
-          "dma50": 210821.21
+          "o": 186573.25,
+          "h": 188289.48,
+          "l": 185600.14,
+          "c": 186003.53,
+          "dma20": 191313.75,
+          "dma50": 211209.41
         },
         {
           "d": "10 Nov",
-          "o": 184817.49,
-          "h": 184835.15,
-          "l": 180494.19,
-          "c": 180494.19,
-          "dma20": 189538.68,
-          "dma50": 209753.1
+          "o": 185157.81,
+          "h": 185175.51,
+          "l": 180826.55,
+          "c": 180826.55,
+          "dma20": 189887.69,
+          "dma50": 210139.34
         },
         {
           "d": "11 Nov",
-          "o": 181373.68,
-          "h": 183249.23,
-          "l": 181285.38,
-          "c": 183249.23,
-          "dma20": 188890.71,
-          "dma50": 208853.33
+          "o": 181707.66,
+          "h": 183586.67,
+          "l": 181619.2,
+          "c": 183586.67,
+          "dma20": 189238.54,
+          "dma50": 209237.91
         },
         {
           "d": "12 Nov",
-          "o": 178318.41,
-          "h": 178318.41,
-          "l": 175475.06,
-          "c": 176506.44,
-          "dma20": 187678.32,
-          "dma50": 207811.29
+          "o": 178646.77,
+          "h": 178646.77,
+          "l": 175798.18,
+          "c": 176831.46,
+          "dma20": 188023.91,
+          "dma50": 208193.95
         },
         {
           "d": "13 Nov",
-          "o": 175457.4,
-          "h": 175457.4,
-          "l": 170812.68,
-          "c": 173182.72,
-          "dma20": 186271.83,
-          "dma50": 206543.83
+          "o": 175780.49,
+          "h": 175780.49,
+          "l": 171127.22,
+          "c": 173501.62,
+          "dma20": 186614.83,
+          "dma50": 206924.16
         },
         {
           "d": "16 Nov",
-          "o": 168940.67,
-          "h": 168940.67,
-          "l": 164119.34,
-          "c": 165249.61,
-          "dma20": 184472.4,
-          "dma50": 205183.12
+          "o": 169251.76,
+          "h": 169251.76,
+          "l": 164421.55,
+          "c": 165553.9,
+          "dma20": 184812.09,
+          "dma50": 205560.94
         },
         {
           "d": "17 Nov",
-          "o": 167333.56,
-          "h": 168181.27,
-          "l": 166379.89,
-          "c": 167026.26,
-          "dma20": 182632.52,
-          "dma50": 203840.28
+          "o": 167641.68,
+          "h": 168490.96,
+          "l": 166686.26,
+          "c": 167333.82,
+          "dma20": 182968.82,
+          "dma50": 204215.63
         },
         {
           "d": "18 Nov",
-          "o": 161823.47,
-          "h": 161823.47,
-          "l": 157531.95,
-          "c": 158941.27,
-          "dma20": 180438.56,
-          "dma50": 202219.54
+          "o": 162121.45,
+          "h": 162121.45,
+          "l": 157822.03,
+          "c": 159233.95,
+          "dma20": 180770.82,
+          "dma50": 202591.91
         },
         {
           "d": "19 Nov",
-          "o": 158485.63,
-          "h": 158874.16,
-          "l": 156535.91,
-          "c": 156535.91,
-          "dma20": 178593.74,
-          "dma50": 200809.1
+          "o": 158777.46,
+          "h": 159166.71,
+          "l": 156824.15,
+          "c": 156824.15,
+          "dma20": 178922.6,
+          "dma50": 201178.87
         },
         {
           "d": "20 Nov",
-          "o": 149143.2,
-          "h": 149884.95,
-          "l": 144569.13,
-          "c": 144940.0,
-          "dma20": 176355.09,
-          "dma50": 199147.67
+          "o": 149417.83,
+          "h": 150160.95,
+          "l": 144835.34,
+          "c": 145206.89,
+          "dma20": 176679.83,
+          "dma50": 199514.38
         },
         {
           "d": "23 Nov",
-          "o": 150132.2,
-          "h": 152399.81,
-          "l": 148790.0,
-          "c": 152399.81,
-          "dma20": 174419.32,
-          "dma50": 197708.97
+          "o": 150408.65,
+          "h": 152680.44,
+          "l": 149063.98,
+          "c": 152680.44,
+          "dma20": 174740.49,
+          "dma50": 198073.03
         },
         {
           "d": "24 Nov",
-          "o": 143968.66,
-          "h": 143968.66,
-          "l": 143633.12,
-          "c": 143968.66,
-          "dma20": 172029.32,
-          "dma50": 196121.22
+          "o": 144233.77,
+          "h": 144233.77,
+          "l": 143897.61,
+          "c": 144233.77,
+          "dma20": 172346.09,
+          "dma50": 196482.35
         },
         {
           "d": "25 Nov",
-          "o": 141467.93,
-          "h": 141467.93,
-          "l": 141467.93,
-          "c": 141467.93,
-          "dma20": 169661.92,
-          "dma50": 194409.13
+          "o": 141728.43,
+          "h": 141728.43,
+          "l": 141728.43,
+          "c": 141728.43,
+          "dma20": 169974.34,
+          "dma50": 194767.12
         },
         {
           "d": "27 Nov",
-          "o": 145787.71,
-          "h": 156472.33,
-          "l": 143368.21,
-          "c": 152470.45,
-          "dma20": 168068.23,
-          "dma50": 192833.6
+          "o": 146056.16,
+          "h": 156760.45,
+          "l": 143632.21,
+          "c": 152751.21,
+          "dma20": 168377.72,
+          "dma50": 193188.68
         },
         {
           "d": "30 Nov",
-          "o": 155659.94,
-          "h": 159757.19,
-          "l": 154723.94,
-          "c": 155165.45,
-          "dma20": 167155.71,
-          "dma50": 191235.25
+          "o": 153858.79,
+          "h": 157839.73,
+          "l": 150390.96,
+          "c": 151870.09,
+          "dma20": 167284.46,
+          "dma50": 191515.77
+        },
+        {
+          "d": "01 Dec",
+          "o": 152797.21,
+          "h": 158105.13,
+          "l": 151346.38,
+          "c": 153823.41,
+          "dma20": 166001.72,
+          "dma50": 189933.66
         }
       ]
     },
@@ -7209,413 +7209,413 @@
       "lot_size": 10,
       "settlement": "Cash Settled",
       "bias": "bearish",
-      "rating": 82,
-      "tier": "Bearish",
-      "tier_code": "bearish",
+      "rating": 71,
+      "tier": "Moderate Bearish",
+      "tier_code": "moderate_bearish",
       "strategy": "Bear Call Spread (News-Safe)",
-      "cmp": 7756.54,
-      "chg_1d": 0.63,
-      "chg_20d": -19.71,
-      "rsi": 40.5,
-      "dma20": 8041.85,
-      "dma50": 8551.07,
-      "dma200": 8235.24,
-      "dist_52w_high": -30.03,
-      "vol_ratio": 0.75,
+      "cmp": 8023.66,
+      "chg_1d": 4.76,
+      "chg_20d": -10.51,
+      "rsi": 46.9,
+      "dma20": 8003.95,
+      "dma50": 8547.0,
+      "dma200": 8260.74,
+      "dist_52w_high": -27.75,
+      "vol_ratio": 0.98,
       "global_ref": {
-        "benchmark": "CL=F: 83.60 $/bbl (-19.7% 20D)",
-        "usdinr": 92.32,
-        "dxy_note": "DXY 104.3 (+0.4% 5D) · USD/INR 92.32 (-0.4% 5D)"
+        "benchmark": "CL=F: 86.32 $/bbl (-10.5% 20D)",
+        "usdinr": 92.49,
+        "dxy_note": "DXY 104.7 (+0.4% 5D) · USD/INR 92.49 (-0.5% 5D)"
       },
       "scores": {
-        "tech": 90,
+        "tech": 66,
         "sr": 85,
         "news": 66,
-        "composite": 82
+        "composite": 71
       },
       "sr": {
-        "s2": 6011.63,
-        "s1": 7336.24,
-        "pivot": 8208.7,
-        "r1": 8077.49,
-        "r2": 8235.24,
-        "s1_dist_pct": -5.42,
-        "r1_dist_pct": 4.14,
+        "s2": 6350.51,
+        "s1": 7349.75,
+        "pivot": 8186.32,
+        "r1": 8547.0,
+        "r2": 10022.13,
+        "s1_dist_pct": -8.4,
+        "r1_dist_pct": 6.52,
         "structure": "Downtrend / Resistance-Capped Below Moving Averages"
       },
       "expiry_meta": {
         "current": {
           "label": "16 Dec 2026 Opt",
           "fut": "18 Dec 2026 Fut",
-          "dte": 16
+          "dte": 14
         },
         "next": {
           "label": "15 Jan 2027 Opt",
           "fut": "19 Jan 2027 Fut",
-          "dte": 46
+          "dte": 44
         },
-        "recommended": "current",
-        "rule_note": "Next option (15 Jan 2027) is 46 DTE (> 45d) — Active Dec 2026 Option (16 DTE) is Primary."
+        "recommended": "next",
+        "rule_note": "Next option (15 Jan 2027) is 44 DTE (≤ 45d) — Next Expiry is Primary."
       },
       "expiries": {
         "current": {
-          "zone": "₹8,400 – ₹8,600",
-          "invalidation": 8686.0,
-          "short_strike": 8500,
-          "hedge_strike": 8700,
+          "zone": "₹8,600 – ₹8,800",
+          "invalidation": 8888.0,
+          "short_strike": 8700,
+          "hedge_strike": 8900,
           "est_credit": 52.0
         },
         "next": {
-          "zone": "₹8,800 – ₹9,000",
-          "invalidation": 9090.0,
-          "short_strike": 8900,
-          "hedge_strike": 9200,
+          "zone": "₹9,100 – ₹9,300",
+          "invalidation": 9393.0,
+          "short_strike": 9200,
+          "hedge_strike": 9500,
           "est_credit": 78.0
         }
       },
       "reasons": {
-        "global_trend": "Global CL=F at 83.60 $/bbl (-19.7% 20D) with DXY at 104.3 and USD/INR at ₹92.32.",
-        "technical": "MCX est. ₹7,757 (+0.63% 1D, -19.7% 20D), RSI(14) 40.5, 20 DMA ₹8,042, 50 DMA ₹8,551.",
-        "sr_analysis": "Support S1 ₹7,336 / S2 ₹6,012 · Resistance R1 ₹8,077 / R2 ₹8,235.",
-        "news": "Global/MCX catalyst: \"Crude Oil Price Forecast for 2026, 2027, 2028–2030 and Beyond: WTI and Brent Outlook - LiteFinance\"",
+        "global_trend": "Global CL=F at 86.32 $/bbl (-10.5% 20D) with DXY at 104.7 and USD/INR at ₹92.49.",
+        "technical": "MCX est. ₹8,024 (+4.76% 1D, -10.5% 20D), RSI(14) 46.9, 20 DMA ₹8,004, 50 DMA ₹8,547.",
+        "sr_analysis": "Support S1 ₹7,350 / S2 ₹6,351 · Resistance R1 ₹8,547 / R2 ₹10,022.",
+        "news": "Global/MCX catalyst: \"Short-Term Energy Outlook - U.S. Energy Information Administration (EIA) (.gov)\"",
         "risk": "High-impact macro/geopolitical news detected — applied extra OTM safety buffer. Cash Settled; exit before expiry if near ITM."
       },
-      "conclusion": "BEARISH (82/100) — Safe news-buffered trade: Sell 16 Dec 2026 Opt 8500 CE / Buy 8700 CE (9.6% safety cushion beyond R1).",
+      "conclusion": "MODERATE BEARISH (71/100) — Safe news-buffered trade: Sell 15 Jan 2027 Opt 9200 CE / Buy 9500 CE (14.7% safety cushion beyond R1).",
       "headlines": [
-        {
-          "title": "Crude Oil Price Forecast for 2026, 2027, 2028–2030 and Beyond: WTI and Brent Outlook - LiteFinance",
-          "source": "LiteFinance",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxObmdYNGNXYXk4UEdoY0txN0hKa205N0dTWk1Fd2VSSGM2LWNtdlJtMXhJanZSRXZQT1l5QWxLRF9mdlJVOWV3M3lJejlxSTl2Y29yRG1xSkVNWV9YSlg5WC1admhGYW15ZUppRTlULWkxYkVaN0VFUHgzY1I4RlN0cjgyRDI0M2lw?oc=5"
-        },
-        {
-          "title": "Crude Oil Price Forecast 2026, 2027 and 2030: Can Brent Reclaim $100 as Hormuz Risks Rise? - Markets.com",
-          "source": "Markets.com",
-          "sentiment": "Neutral",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9DQVR2Nm9YbFZwQXk2UFcwbzBST0MzWFdZd28xOHprZXdSc0QyMnpkc2hELUx0V3pieVdibVlXc25LaWFEeGRERnJ0YzdGRy10RWRPdUZCT0xHWnN4Z3FsbmdEWGV6Tl9TUDl3ZVRKNXM0SGZ1T3c?oc=5"
-        },
         {
           "title": "Short-Term Energy Outlook - U.S. Energy Information Administration (EIA) (.gov)",
           "source": "U.S. Energy Information Administration (EIA) (.gov)",
           "sentiment": "Neutral",
           "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBkT1hxcExBTFdXQksxcmE5X01ORjE4RHFFeUNmeTVzS2o2R1htMDBfb0Nxbi1mSGcxYkdTT05JRW1aYXVwaFFXai1pSDhYa2NkRE5ob01nZy0ycDJwczJsaV9hU0pFZw?oc=5"
+        },
+        {
+          "title": "Crude Oil Futures Overview - CME Group",
+          "source": "CME Group",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1OVHltWktpaTJQRXlsS281OXVOT19HMDFWWUtxa3hmRkQzT0VLZHMtazhvX0VOQkJwM0ZsVGZ2R1YtZnB2YmI3VHhvbjdPdjlfQ3g5Z0xiNVkzMnhYMmRxMGpNNFFIeXM2eEZDVnVnLUhYcEVBX09PZlhxTng?oc=5"
+        },
+        {
+          "title": "NYMEX - WTI Crude Oil Price (EIA Forecast) | Crude Oil | Collection - MacroMicro",
+          "source": "MacroMicro",
+          "sentiment": "Neutral",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBzb0FzNEVwMXdxSktvU3BhMjZKOW9MY3FJbC1ZM01QZ01mY3N4RjlqZ0sydnpFUGtUS1FCaGtxejRmRGduOW5tRXhQV3NKYW1MLXFDVlRrY2dHZUtkWEZodWdB?oc=5"
         }
       ],
       "chart_data": [
         {
-          "d": "12 Oct",
-          "o": 8520.13,
-          "h": 8754.87,
-          "l": 8314.16,
-          "c": 8697.35,
-          "dma20": 8724.39,
-          "dma50": 8293.08
-        },
-        {
           "d": "13 Oct",
-          "o": 8648.17,
-          "h": 8824.46,
-          "l": 8508.07,
-          "c": 8734.46,
-          "dma20": 8670.16,
-          "dma50": 8318.69
+          "o": 8664.1,
+          "h": 8840.71,
+          "l": 8523.74,
+          "c": 8750.54,
+          "dma20": 8686.13,
+          "dma50": 8334.0
         },
         {
           "d": "14 Oct",
-          "o": 8791.06,
-          "h": 8912.6,
-          "l": 8718.69,
-          "c": 8822.6,
-          "dma20": 8636.11,
-          "dma50": 8354.54
+          "o": 8807.24,
+          "h": 8929.01,
+          "l": 8734.74,
+          "c": 8838.85,
+          "dma20": 8652.01,
+          "dma50": 8369.92
         },
         {
           "d": "15 Oct",
-          "o": 8831.88,
-          "h": 9122.29,
-          "l": 8682.5,
-          "c": 9089.81,
-          "dma20": 8617.83,
-          "dma50": 8396.75
+          "o": 8848.14,
+          "h": 9139.08,
+          "l": 8698.49,
+          "c": 9106.55,
+          "dma20": 8633.7,
+          "dma50": 8412.22
         },
         {
           "d": "16 Oct",
-          "o": 9050.85,
-          "h": 9454.45,
-          "l": 8985.9,
-          "c": 9408.98,
-          "dma20": 8622.98,
-          "dma50": 8441.51
+          "o": 9067.51,
+          "h": 9471.85,
+          "l": 9002.44,
+          "c": 9426.31,
+          "dma20": 8638.86,
+          "dma50": 8457.06
         },
         {
           "d": "19 Oct",
-          "o": 9440.53,
-          "h": 9665.99,
-          "l": 9207.65,
-          "c": 9617.74,
-          "dma20": 8659.54,
-          "dma50": 8488.79
+          "o": 9457.91,
+          "h": 9683.79,
+          "l": 9224.6,
+          "c": 9635.45,
+          "dma20": 8675.48,
+          "dma50": 8504.42
         },
         {
           "d": "20 Oct",
-          "o": 9596.4,
-          "h": 10250.51,
-          "l": 9374.65,
-          "c": 9444.24,
-          "dma20": 8692.94,
-          "dma50": 8525.27
+          "o": 9614.07,
+          "h": 10269.39,
+          "l": 9391.92,
+          "c": 9461.63,
+          "dma20": 8708.95,
+          "dma50": 8540.97
         },
         {
           "d": "21 Oct",
-          "o": 9110.23,
-          "h": 9315.27,
-          "l": 8931.16,
-          "c": 9013.73,
-          "dma20": 8716.09,
-          "dma50": 8551.16
+          "o": 9127.0,
+          "h": 9332.43,
+          "l": 8947.6,
+          "c": 9030.33,
+          "dma20": 8732.14,
+          "dma50": 8566.91
         },
         {
           "d": "22 Oct",
-          "o": 9072.18,
-          "h": 9293.93,
-          "l": 9066.62,
-          "c": 9228.99,
-          "dma20": 8738.63,
-          "dma50": 8581.22
+          "o": 9088.89,
+          "h": 9311.05,
+          "l": 9083.31,
+          "c": 9245.98,
+          "dma20": 8754.73,
+          "dma50": 8597.02
         },
         {
           "d": "23 Oct",
-          "o": 9194.66,
-          "h": 9641.86,
-          "l": 9170.53,
-          "c": 9581.56,
-          "dma20": 8789.02,
-          "dma50": 8622.08
+          "o": 9211.59,
+          "h": 9659.62,
+          "l": 9187.42,
+          "c": 9599.2,
+          "dma20": 8805.2,
+          "dma50": 8637.96
         },
         {
           "d": "26 Oct",
-          "o": 9520.32,
-          "h": 9568.57,
-          "l": 9308.78,
-          "c": 9441.46,
-          "dma20": 8831.51,
-          "dma50": 8658.01
+          "o": 9537.85,
+          "h": 9586.19,
+          "l": 9325.92,
+          "c": 9458.84,
+          "dma20": 8847.77,
+          "dma50": 8673.95
         },
         {
           "d": "27 Oct",
-          "o": 9397.85,
-          "h": 9539.8,
-          "l": 9226.2,
-          "c": 9268.88,
-          "dma20": 8880.31,
-          "dma50": 8686.58
+          "o": 9415.15,
+          "h": 9557.37,
+          "l": 9243.19,
+          "c": 9285.95,
+          "dma20": 8896.66,
+          "dma50": 8702.58
         },
         {
           "d": "28 Oct",
-          "o": 9293.93,
-          "h": 9607.53,
-          "l": 9254.96,
-          "c": 9536.09,
-          "dma20": 8937.65,
-          "dma50": 8719.69
+          "o": 9311.05,
+          "h": 9625.23,
+          "l": 9272.01,
+          "c": 9553.65,
+          "dma20": 8954.11,
+          "dma50": 8735.75
         },
         {
           "d": "29 Oct",
-          "o": 9460.01,
-          "h": 9556.5,
-          "l": 9258.68,
-          "c": 9463.72,
-          "dma20": 8980.01,
-          "dma50": 8749.69
+          "o": 9477.43,
+          "h": 9574.1,
+          "l": 9275.72,
+          "c": 9481.15,
+          "dma20": 8996.54,
+          "dma50": 8765.81
         },
         {
           "d": "30 Oct",
-          "o": 9537.95,
-          "h": 9741.14,
-          "l": 9503.62,
-          "c": 9660.42,
-          "dma20": 9040.36,
-          "dma50": 8779.92
+          "o": 9555.51,
+          "h": 9759.08,
+          "l": 9521.12,
+          "c": 9678.21,
+          "dma20": 9057.01,
+          "dma50": 8796.09
         },
         {
           "d": "02 Nov",
-          "o": 9499.91,
-          "h": 9533.31,
-          "l": 8828.17,
-          "c": 8949.71,
-          "dma20": 9072.97,
-          "dma50": 8797.37
+          "o": 9517.4,
+          "h": 9550.86,
+          "l": 8844.43,
+          "c": 8966.19,
+          "dma20": 9089.68,
+          "dma50": 8813.57
         },
         {
           "d": "03 Nov",
-          "o": 8934.87,
-          "h": 9168.68,
-          "l": 8683.43,
-          "c": 8915.38,
-          "dma20": 9103.82,
-          "dma50": 8817.93
+          "o": 8951.32,
+          "h": 9185.56,
+          "l": 8699.42,
+          "c": 8931.8,
+          "dma20": 9120.59,
+          "dma50": 8834.16
         },
         {
           "d": "04 Nov",
-          "o": 8982.19,
-          "h": 9013.73,
-          "l": 8084.06,
-          "c": 8175.91,
-          "dma20": 9103.08,
-          "dma50": 8828.61
+          "o": 8998.73,
+          "h": 9030.33,
+          "l": 8098.95,
+          "c": 8190.97,
+          "dma20": 9119.84,
+          "dma50": 8844.87
         },
         {
           "d": "05 Nov",
-          "o": 8169.42,
-          "h": 8472.82,
-          "l": 8039.53,
-          "c": 8398.59,
-          "dma20": 9098.58,
-          "dma50": 8844.0
+          "o": 8184.46,
+          "h": 8488.42,
+          "l": 8054.33,
+          "c": 8414.06,
+          "dma20": 9115.34,
+          "dma50": 8860.28
         },
         {
           "d": "06 Nov",
-          "o": 8461.68,
-          "h": 8585.08,
-          "l": 8264.06,
-          "c": 8427.35,
-          "dma20": 9093.85,
-          "dma50": 8857.54
+          "o": 8477.26,
+          "h": 8600.89,
+          "l": 8279.27,
+          "c": 8442.87,
+          "dma20": 9110.59,
+          "dma50": 8873.85
         },
         {
           "d": "09 Nov",
-          "o": 8427.35,
-          "h": 8482.09,
-          "l": 7888.29,
-          "c": 8058.08,
-          "dma20": 9061.89,
-          "dma50": 8863.95
+          "o": 8442.87,
+          "h": 8497.71,
+          "l": 7902.82,
+          "c": 8072.92,
+          "dma20": 9078.57,
+          "dma50": 8880.27
         },
         {
           "d": "10 Nov",
-          "o": 8019.11,
-          "h": 8065.5,
-          "l": 7782.52,
-          "c": 7982.93,
-          "dma20": 9024.31,
-          "dma50": 8864.47
+          "o": 8033.88,
+          "h": 8080.36,
+          "l": 7796.85,
+          "c": 7997.63,
+          "dma20": 9040.93,
+          "dma50": 8880.79
         },
         {
           "d": "11 Nov",
-          "o": 8019.11,
-          "h": 8233.44,
-          "l": 7961.59,
-          "c": 8028.39,
-          "dma20": 8984.6,
-          "dma50": 8857.62
+          "o": 8033.88,
+          "h": 8248.6,
+          "l": 7976.25,
+          "c": 8043.18,
+          "dma20": 9001.14,
+          "dma50": 8873.93
         },
         {
           "d": "12 Nov",
-          "o": 8025.61,
-          "h": 8271.48,
-          "l": 7898.5,
-          "c": 8233.44,
-          "dma20": 8941.78,
-          "dma50": 8853.41
+          "o": 8040.39,
+          "h": 8286.71,
+          "l": 7913.04,
+          "c": 8248.6,
+          "dma20": 8958.25,
+          "dma50": 8869.71
         },
         {
           "d": "13 Nov",
-          "o": 8238.08,
-          "h": 8316.94,
-          "l": 8146.22,
-          "c": 8216.74,
-          "dma20": 8882.17,
-          "dma50": 8848.32
+          "o": 8253.25,
+          "h": 8332.26,
+          "l": 8161.23,
+          "c": 8231.87,
+          "dma20": 8898.52,
+          "dma50": 8864.61
         },
         {
           "d": "16 Nov",
-          "o": 8225.09,
-          "h": 8303.03,
-          "l": 7888.29,
-          "c": 7953.24,
-          "dma20": 8798.94,
-          "dma50": 8837.63
+          "o": 8240.23,
+          "h": 8318.31,
+          "l": 7902.82,
+          "c": 7967.88,
+          "dma20": 8815.15,
+          "dma50": 8853.91
         },
         {
           "d": "17 Nov",
-          "o": 7901.28,
-          "h": 8107.26,
-          "l": 7856.75,
-          "c": 7980.15,
-          "dma20": 8725.74,
-          "dma50": 8824.61
+          "o": 7915.83,
+          "h": 8122.18,
+          "l": 7871.21,
+          "c": 7994.84,
+          "dma20": 8741.81,
+          "dma50": 8840.86
         },
         {
           "d": "18 Nov",
-          "o": 7956.02,
-          "h": 7974.58,
-          "l": 7605.31,
-          "c": 7725.0,
-          "dma20": 8661.3,
-          "dma50": 8800.87
+          "o": 7970.67,
+          "h": 7989.26,
+          "l": 7619.31,
+          "c": 7739.22,
+          "dma20": 8677.25,
+          "dma50": 8817.08
         },
         {
           "d": "19 Nov",
-          "o": 7684.17,
-          "h": 7875.3,
-          "l": 7663.76,
-          "c": 7720.36,
-          "dma20": 8585.87,
-          "dma50": 8765.11
+          "o": 7698.32,
+          "h": 7889.8,
+          "l": 7677.87,
+          "c": 7734.57,
+          "dma20": 8601.68,
+          "dma50": 8781.25
         },
         {
           "d": "20 Nov",
-          "o": 7763.96,
-          "h": 7826.13,
-          "l": 7566.34,
-          "c": 7791.8,
-          "dma20": 8496.38,
-          "dma50": 8735.29
+          "o": 7778.26,
+          "h": 7840.54,
+          "l": 7580.27,
+          "c": 7806.15,
+          "dma20": 8512.03,
+          "dma50": 8751.38
         },
         {
           "d": "23 Nov",
-          "o": 7763.04,
-          "h": 7789.02,
-          "l": 7410.47,
-          "c": 7438.3,
-          "dma20": 8396.22,
-          "dma50": 8695.92
+          "o": 7777.33,
+          "h": 7803.36,
+          "l": 7424.11,
+          "c": 7452.0,
+          "dma20": 8411.69,
+          "dma50": 8711.93
         },
         {
           "d": "24 Nov",
-          "o": 7455.93,
-          "h": 7620.15,
-          "l": 7336.24,
-          "c": 7612.73,
-          "dma20": 8313.42,
-          "dma50": 8651.79
+          "o": 7469.66,
+          "h": 7634.18,
+          "l": 7349.75,
+          "c": 7626.75,
+          "dma20": 8328.73,
+          "dma50": 8667.72
         },
         {
           "d": "25 Nov",
-          "o": 7578.4,
-          "h": 7818.71,
-          "l": 7434.59,
-          "c": 7763.96,
-          "dma20": 8224.81,
-          "dma50": 8617.0
+          "o": 7592.36,
+          "h": 7833.1,
+          "l": 7448.28,
+          "c": 7778.26,
+          "dma20": 8239.96,
+          "dma50": 8632.87
         },
         {
           "d": "27 Nov",
-          "o": 7802.0,
-          "h": 8034.89,
-          "l": 7660.98,
-          "c": 7708.3,
-          "dma20": 8137.04,
-          "dma50": 8582.06
+          "o": 7816.37,
+          "h": 8049.68,
+          "l": 7675.08,
+          "c": 7722.49,
+          "dma20": 8152.02,
+          "dma50": 8597.86
         },
         {
           "d": "30 Nov",
-          "o": 7742.62,
-          "h": 7843.76,
-          "l": 7673.97,
-          "c": 7756.54,
-          "dma20": 8041.85,
-          "dma50": 8551.07
+          "o": 7756.88,
+          "h": 7887.02,
+          "l": 7648.13,
+          "c": 7659.28,
+          "dma20": 8051.08,
+          "dma50": 8564.58
+        },
+        {
+          "d": "01 Dec",
+          "o": 7673.22,
+          "h": 8095.23,
+          "l": 7649.06,
+          "c": 8023.66,
+          "dma20": 8003.95,
+          "dma50": 8547.0
         }
       ]
     }
