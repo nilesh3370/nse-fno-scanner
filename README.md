@@ -1,15 +1,15 @@
-# NSE Equity & MCX Commodity Option Seller's Scanner (v4)
+# NSE Equity & MCX Option Seller's Scanner (v5)
 
-Unified daily + intraday option-selling dashboard covering **60 NSE F&O stocks** AND **MCX Mini Commodities (`GOLDM`, `SILVERM`, `CRUDEOILM`)**:
-- **0–100 Directional Ratings & Strength Tiers:** Strong (85+), Standard (72–84), Moderate (58–71) for both Bullish & Bearish setups
-- **Global Macro + News-Safe Strikes for MCX:** Tracks COMEX Gold (`GC=F`), COMEX Silver (`SI=F`), WTI Crude (`CL=F`), USD/INR (`INR=X`), DXY (`DX-Y.NYB`), and global/Indian commodity news RSS, automatically widening OTM strike cushions during high-impact Fed/EIA/Middle East news
-- **Exact MCX Multipliers & Dual-Expiry Rules:** `GOLDM` (₹10/pt), `SILVERM` (₹5/pt), `CRUDEOILM` (₹10/pt), with per-commodity expiry tracking and automatic Next-Month selection when ≤ 45 DTE
-- **5 Weekday Auto-Scans** (including 7:30 PM IST peak US/MCX evening session) + browser **Run Live Scan** trigger
+- **Dedicated Stock Verdict Search Bar:** Search any NSE stock or MCX commodity to immediately get its 5-tier verdict (**Extreme Bullish**, **Bullish**, **Neutral**, **Bearish**, **Extreme Bearish**) with signal meter, S/R levels, IV Rank proxy, and safe strikes.
+- **Strict Two-Column Split Layout:** Left column displays **Bullish Only (Put Selling)**; Right column displays **Bearish Only (Call Selling)** — never mixed in card or table mode.
+- **Institutional Option-Seller Criteria:** Ranks 100+ NSE F&O stocks on EMA stack + ADX(14) + Relative Strength vs Nifty 50 + HV Rank (IV Proxy) + Gap-Risk penalty + Anti-Exhaustion guardrail + PoP% + Live News Sentiment + NSE F&O Ban check.
+- **Streamlined UI:** Removed `Run Live Scan` and `Simulate` controls for a fast, distraction-free trading workflow.
+- **MCX Mini Commodities:** Tracks `GOLDM`, `SILVERM`, and `CRUDEOILM` with global benchmarks, news-buffered strikes, and dual-expiry rules (auto Next Month when ≤ 45 DTE).
 
-## Update Your Existing GitHub Repo
-Extract all files flat into your repo root (replacing v3 files), then run:
+## Update Your GitHub Repo
+Extract flat into your repo root (overwriting v4 files) and push:
 ```bash
 git add -A
-git commit -m "Upgrade to v4: add MCX GOLDM, SILVERM, CRUDEOILM with global trends, news-safe strikes & charts"
+git commit -m "Upgrade to v5: 2-column split, 5-tier stock search, option-seller scoring, removed simulate & live scan"
 git push origin main
 ```
