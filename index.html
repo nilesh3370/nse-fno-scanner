@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NSE & MCX Option Seller's Scanner v5 — Split Bullish / Bearish + Stock Verdict Search</title>
+  <title>NSE & MCX Option Seller's Scanner — Split Bullish / Bearish + Mobile Search</title>
   <style>
     :root {
       --bg: #080c14;
@@ -65,13 +65,56 @@
     .search-title { font-size: 0.96rem; font-weight: 700; }
     .search-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
     .search-form {
-      display: flex; gap: 8px; flex: 1; min-width: 280px; max-width: 560px; position: relative;
+      display: flex; gap: 8px; flex: 1; min-width: 260px; max-width: 580px; position: relative;
+    }
+    .search-input-wrap {
+      position: relative; flex: 1; display: flex; align-items: center;
     }
     .search-input {
-      flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--text);
-      padding: 9px 13px; border-radius: 9px; font-size: 0.88rem; outline: none;
+      width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 10px 36px 10px 13px; border-radius: 10px; font-size: 16px; outline: none;
+      -webkit-appearance: none; appearance: none;
     }
-    .search-input:focus { border-color: var(--accent); }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(59,130,246,0.22); }
+    .clear-input-btn {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      background: transparent; border: none; color: var(--muted); font-size: 1.15rem;
+      line-height: 1; padding: 4px 6px; cursor: pointer; display: none;
+    }
+    .clear-input-btn.visible { display: block; }
+    .clear-input-btn:hover { color: var(--text); background: transparent; border: none; }
+
+    /* Mobile-First Custom Autocomplete Dropdown */
+    .ac-dropdown {
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+      background: #0f172a; border: 1px solid #334155; border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.72); z-index: 250;
+      max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      display: none;
+    }
+    .ac-dropdown.open { display: block; }
+    .ac-header {
+      padding: 7px 12px; font-size: 0.7rem; color: var(--muted);
+      border-bottom: 1px solid #1e293b; text-transform: uppercase; letter-spacing: 0.04em;
+      background: #131d31; position: sticky; top: 0;
+    }
+    .ac-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 12px; min-height: 48px; cursor: pointer;
+      border-bottom: 1px solid rgba(36,50,75,0.65); transition: background 0.1s ease;
+    }
+    .ac-item:last-child { border-bottom: none; }
+    .ac-item:hover, .ac-item.active { background: rgba(59,130,246,0.18); }
+    .ac-left { display: flex; flex-direction: column; min-width: 0; }
+    .ac-sym { font-size: 0.92rem; font-weight: 800; color: var(--text); }
+    .ac-name {
+      font-size: 0.75rem; color: var(--muted); white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; max-width: 240px;
+    }
+    .ac-hl { color: #60a5fa; text-decoration: underline; }
+    .ac-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .ac-cmp { font-size: 0.76rem; font-weight: 700; color: #cbd5e1; }
+    .ac-empty { padding: 12px; font-size: 0.8rem; color: var(--muted); }
     .search-result {
       margin-top: 14px; padding: 14px; border-radius: 12px;
       background: var(--bg); border: 1px solid var(--border); display: none;
@@ -288,7 +331,7 @@
   <div class="container">
     <header>
       <div class="brand">
-        <h1>NSE Equity & MCX Option Seller's Scanner v5</h1>
+        <h1>NSE Equity & MCX Option Seller's Scanner</h1>
         <p id="seriesMeta">Loading universe & expiry metadata...</p>
       </div>
       <div class="status-bar">
@@ -306,9 +349,12 @@
           <div class="search-title">Instant Stock Verdict Search (Any NSE Stock or MCX Commodity)</div>
           <div class="search-sub">Check whether a stock is <strong>Extreme Bullish</strong>, <strong>Bullish</strong>, <strong>Neutral</strong>, <strong>Bearish</strong>, or <strong>Extreme Bearish</strong> for Option Selling.</div>
         </div>
-        <form class="search-form" id="stockSearchForm">
-          <input type="text" id="stockSearchInput" class="search-input" list="stockSuggestions" placeholder="Type symbol or name (e.g. RELIANCE, INFY, TCS, GOLDM)..." autocomplete="off" />
-          <datalist id="stockSuggestions"></datalist>
+        <form class="search-form" id="stockSearchForm" autocomplete="off">
+          <div class="search-input-wrap">
+            <input type="search" id="stockSearchInput" class="search-input" placeholder="Search stock (e.g. RELIANCE, TATA, INFY, GOLDM)..." autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" />
+            <button type="button" id="clearInputBtn" class="clear-input-btn" aria-label="Clear search">&times;</button>
+            <div id="acDropdown" class="ac-dropdown" role="listbox" aria-label="Stock suggestions"></div>
+          </div>
           <button type="submit" class="primary" id="stockSearchBtn">Search</button>
         </form>
       </div>
@@ -345,7 +391,7 @@
         <button id="viewToggleBtn">Compact Table View</button>
       </div>
       <div style="font-size:0.76rem;color:var(--muted);">
-        Criteria: 30% Trend/ADX/Nifty RS + 25% Vol/Gap/Anti-Whipsaw + 25% S/R & PoP% + 20% News
+        Auto-Scan: Daily 9:00 AM IST · Criteria: Trend/ADX/Nifty RS + Vol/Gap + S/R PoP% + News
       </div>
     </div>
 
@@ -402,11 +448,125 @@
       return { zone: "--", invalidation: s.cmp, short_strike: s.cmp, hedge_strike: s.cmp, pop_pct: 75, cushion_pct: 4.0 };
     }
 
-    function populateSuggestions() {
-      const dl = document.getElementById("stockSuggestions");
+    let acState = { matches: [], activeIndex: -1 };
+
+    function getAllSearchableList() {
       const allMap = state.data.all_stocks || {};
-      const keys = Object.keys(allMap).sort();
-      dl.innerHTML = keys.map(sym => `<option value="${sym}">${allMap[sym].name} (${allMap[sym].verdict})</option>`).join("");
+      return Object.values(allMap);
+    }
+
+    function populateSuggestions() {
+      // Keep dropdown fresh if currently open
+      const dd = document.getElementById("acDropdown");
+      if (dd && dd.classList.contains("open")) {
+        updateAutocomplete(document.getElementById("stockSearchInput").value);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function highlightMatch(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const idx = safe.toLowerCase().indexOf(query.toLowerCase());
+      if (idx === -1) return safe;
+      return safe.slice(0, idx) + `<span class="ac-hl">` + safe.slice(idx, idx + query.length) + `</span>` + safe.slice(idx + query.length);
+    }
+
+    function rankMatches(rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      const list = getAllSearchableList();
+      if (!q) {
+        // Show top popular / strongest picks when tapping search bar on mobile
+        const featured = ["RELIANCE", "HDFCBANK", "INFY", "TCS", "SHRIRAMFIN", "TECHM", "GOLDM", "SILVERM", "CRUDEOILM"];
+        const out = [];
+        featured.forEach(sym => {
+          const hit = (state.data.all_stocks || {})[sym];
+          if (hit) out.push(hit);
+        });
+        return out.slice(0, 8);
+      }
+      const scored = [];
+      for (const item of list) {
+        const sym = (item.symbol || "").toLowerCase();
+        const name = (item.name || "").toLowerCase();
+        const sec = (item.sector || "").toLowerCase();
+        let rank = 999;
+        if (sym === q) rank = 0;
+        else if (sym.startsWith(q)) rank = 1;
+        else if (name.startsWith(q)) rank = 2;
+        else if (sym.includes(q)) rank = 3;
+        else if (name.includes(q)) rank = 4;
+        else if (sec.includes(q)) rank = 5;
+        if (rank < 999) scored.push({ item, rank });
+      }
+      scored.sort((a, b) => (a.rank - b.rank) || (b.item.rating - a.item.rating));
+      return scored.slice(0, 8).map(x => x.item);
+    }
+
+    function closeAutocomplete() {
+      const dd = document.getElementById("acDropdown");
+      if (dd) dd.classList.remove("open");
+      acState.activeIndex = -1;
+    }
+
+    function selectAutocompleteItem(symbol) {
+      const input = document.getElementById("stockSearchInput");
+      const allMap = state.data.all_stocks || {};
+      const item = allMap[symbol];
+      if (!item) return;
+      input.value = `${item.symbol} — ${item.name}`;
+      document.getElementById("clearInputBtn").classList.add("visible");
+      closeAutocomplete();
+      input.blur(); // Dismiss mobile keyboard cleanly to show verdict card immediately
+      renderSearchVerdict(item);
+    }
+
+    function updateAutocomplete(rawVal) {
+      const dd = document.getElementById("acDropdown");
+      const clearBtn = document.getElementById("clearInputBtn");
+      clearBtn.classList.toggle("visible", rawVal.length > 0);
+
+      const q = rawVal.includes("—") ? rawVal.split("—")[0].trim() : rawVal.trim();
+      const matches = rankMatches(q);
+      acState.matches = matches;
+      acState.activeIndex = -1;
+
+      if (!matches.length) {
+        dd.innerHTML = `<div class="ac-empty">No cached F&O match for "<strong>${escapeHtml(q.toUpperCase())}</strong>" — tap <strong>Search</strong> to run a live NSE lookup.</div>`;
+        dd.classList.add("open");
+        return;
+      }
+
+      const headerTxt = q ? `Matching Stocks (${matches.length}) — Tap to view verdict` : `Quick Picks — Start typing any stock name or symbol`;
+      dd.innerHTML = `<div class="ac-header">${headerTxt}</div>` + matches.map((item, idx) => `
+        <div class="ac-item" role="option" data-sym="${item.symbol}" data-idx="${idx}">
+          <div class="ac-left">
+            <span class="ac-sym">${highlightMatch(item.symbol, q)}</span>
+            <span class="ac-name">${highlightMatch(item.name, q)} · ${escapeHtml(item.sector)}</span>
+          </div>
+          <div class="ac-right">
+            <span class="ac-cmp">${fmtINR(item.cmp)}</span>
+            <span class="v-badge v-${item.verdict_code}">${item.verdict}</span>
+          </div>
+        </div>
+      `).join("");
+
+      // Bind pointerdown (instant mobile tap before blur) + click fallback
+      dd.querySelectorAll(".ac-item").forEach(el => {
+        el.addEventListener("pointerdown", (ev) => {
+          ev.preventDefault();
+          selectAutocompleteItem(el.dataset.sym);
+        });
+        el.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          selectAutocompleteItem(el.dataset.sym);
+        });
+      });
+
+      dd.classList.add("open");
     }
 
     async function loadData(manualClick = false) {
@@ -439,7 +599,8 @@
 
     // ---------------- STOCK VERDICT SEARCH ENGINE ----------------
     function findInLocalUniverse(rawQuery) {
-      const q = rawQuery.trim().toUpperCase().replace(/\.NS$/i, "");
+      const cleaned = rawQuery.includes("—") ? rawQuery.split("—")[0] : rawQuery;
+      const q = cleaned.trim().toUpperCase().replace(/\.NS$/i, "");
       const allMap = state.data.all_stocks || {};
       if (allMap[q]) return allMap[q];
       // Exact or partial match on symbol or company name
@@ -594,9 +755,48 @@
       box.innerHTML = "";
     }
 
+    const searchInputEl = document.getElementById("stockSearchInput");
+    searchInputEl.addEventListener("input", (e) => updateAutocomplete(e.target.value));
+    searchInputEl.addEventListener("focus", (e) => updateAutocomplete(e.target.value));
+    searchInputEl.addEventListener("keydown", (e) => {
+      const dd = document.getElementById("acDropdown");
+      if (!dd.classList.contains("open") || !acState.matches.length) return;
+      const items = dd.querySelectorAll(".ac-item");
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        acState.activeIndex = (acState.activeIndex + 1) % items.length;
+        items.forEach((el, i) => el.classList.toggle("active", i === acState.activeIndex));
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        acState.activeIndex = (acState.activeIndex - 1 + items.length) % items.length;
+        items.forEach((el, i) => el.classList.toggle("active", i === acState.activeIndex));
+      } else if (e.key === "Enter" && acState.activeIndex >= 0) {
+        e.preventDefault();
+        selectAutocompleteItem(items[acState.activeIndex].dataset.sym);
+      } else if (e.key === "Escape") {
+        closeAutocomplete();
+      }
+    });
+
+    document.getElementById("clearInputBtn").addEventListener("click", () => {
+      searchInputEl.value = "";
+      document.getElementById("clearInputBtn").classList.remove("visible");
+      clearSearchBox();
+      searchInputEl.focus();
+      updateAutocomplete("");
+    });
+
+    document.addEventListener("pointerdown", (e) => {
+      const form = document.getElementById("stockSearchForm");
+      if (form && !form.contains(e.target)) closeAutocomplete();
+    });
+
     document.getElementById("stockSearchForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const raw = document.getElementById("stockSearchInput").value.trim();
+      closeAutocomplete();
+      searchInputEl.blur();
+      const rawVal = searchInputEl.value.trim();
+      const raw = rawVal.includes("—") ? rawVal.split("—")[0].trim() : rawVal;
       const box = document.getElementById("searchResultBox");
       if (!raw) return;
 
