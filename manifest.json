@@ -1,0 +1,18 @@
+{
+  "name": "PulseF&O \u2014 NSE & MCX Quantitative Option Screener",
+  "short_name": "PulseF&O",
+  "description": "Institutional NSE F&O and MCX Mini quantitative option-seller screener with TradingView charts, payoff simulator, and sector heatmap.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

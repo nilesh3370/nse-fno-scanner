@@ -1,21 +1,20 @@
 """
-NSE Equity & MCX Commodity Option Seller's Scanner v5
-Institutional-Grade Multi-Factor Option-Selling Engine:
+NSE Equity & MCX Commodity Option-Seller Quantitative Screener v7
+Institutional-Grade Multi-Factor Engine:
   1. Expanded Universe: 100+ liquid NSE F&O stocks + MCX Mini (GOLDM, SILVERM, CRUDEOILM)
-  2. Top-Notch Option-Seller Criteria (0-100 Option Seller Score):
-     - Orderly Institutional Trend (30%): EMA 20/50/200 alignment + EMA20 slope + ADX(14) + DI+/DI- + Relative Strength vs Nifty 50 (^NSEI)
-     - Volatility & Anti-Whipsaw Edge (25%): HV20/HV120 Rank (IV proxy sweet spot 35-80%), ATR% cap, Gap-Risk penalty, Parabolic/Oversold exhaustion guardrail
-     - Chart Support/Resistance Fortress & Probability of Profit (25%): Multi-level S2/S1/Pivot/R1/R2 + Black-Scholes-style 1-Sigma Expected Move & PoP %
-     - Live News & Event-Shock Alignment (20%): Google News India RSS + Yahoo Finance news sentiment + Event Risk flagging
-  3. 5-Level Directional Verdict for ANY Stock Search:
-     - Extreme Bullish | Bullish | Neutral | Bearish | Extreme Bearish
-  4. Full Universe Export (`all_stocks`) so instant Search works for every F&O stock
-  5. Strict Bullish-Only vs Bearish-Only separation + Dual Expiry (<=45 DTE Next Month rule)
+  2. Live Market Pulse: Nifty 50 (^NSEI), India VIX (^INDIAVIX), Market Breadth, Sector Strength
+  3. 90-Day ISO-Dated OHLCV Candles (YYYY-MM-DD) for TradingView Lightweight Charts v5
+  4. Event-Risk Shield: Flags earnings/results, RBI/FOMC/OPEC, or news shock catalysts
+  5. Transparent Scan History (`history.json`): Tracks daily 9 AM IST top setups & grades
+     whether prior picks held inside their 1-Sigma safety zones
+  6. Full Universe Export (`all_stocks`) for instant mobile typeahead search & Sector Heatmap
+  7. Strict Bullish-Only vs Bearish-Only separation + Dual Expiry (<=45 DTE Next Month rule)
 """
 
 import calendar
 import json
 import math
+import os
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -33,9 +32,7 @@ NSE_HOLIDAYS = {
     date(2027, 8, 15), date(2027, 10, 2), date(2027, 11, 8), date(2027, 12, 25),
 }
 
-# 100 High-Liquidity NSE F&O Universe: (SYMBOL, Company Name, Sector, Approx Lot Size)
 FNO_UNIVERSE = [
-    # Nifty 50 Core
     ("RELIANCE", "Reliance Industries", "Energy & Telecom", 500),
     ("TCS", "Tata Consultancy Services", "IT Services", 175),
     ("HDFCBANK", "HDFC Bank Ltd.", "Private Banking", 550),
@@ -68,7 +65,7 @@ FNO_UNIVERSE = [
     ("TATASTEEL", "Tata Steel Ltd.", "Metals", 5500),
     ("JSWSTEEL", "JSW Steel Ltd.", "Metals", 675),
     ("HINDALCO", "Hindalco Industries", "Metals", 1400),
-    ("GRASIM", "Grasim Industries", "Diversified / Cement", 250),
+    ("GRASIM", "Grasim Industries", "Cement", 250),
     ("TRENT", "Trent Ltd.", "Retail", 100),
     ("BEL", "Bharat Electronics", "Defence / PSU", 2850),
     ("SHRIRAMFIN", "Shriram Finance Ltd.", "NBFC", 300),
@@ -86,9 +83,8 @@ FNO_UNIVERSE = [
     ("HDFCLIFE", "HDFC Life Insurance", "Insurance", 1100),
     ("JIOFIN", "Jio Financial Services", "Financial Services", 1650),
     ("INDIGO", "InterGlobe Aviation", "Aviation", 150),
-    # High-Liquidity Nifty Next 50 & Midcap F&O
     ("HAL", "Hindustan Aeronautics", "Defence / PSU", 150),
-    ("BHEL", "Bharat Heavy Electricals", "Capital Goods / PSU", 2625),
+    ("BHEL", "Bharat Heavy Electricals", "Capital Goods", 2625),
     ("DLF", "DLF Ltd.", "Real Estate", 825),
     ("VEDL", "Vedanta Ltd.", "Metals", 1150),
     ("BANKBARODA", "Bank of Baroda", "PSU Banking", 2925),
@@ -98,10 +94,10 @@ FNO_UNIVERSE = [
     ("FEDERALBNK", "Federal Bank Ltd.", "Private Banking", 5000),
     ("IDFCFIRSTB", "IDFC First Bank", "Private Banking", 7500),
     ("CHOLAFIN", "Cholamandalam Inv.", "NBFC", 625),
-    ("MUTHOOTFIN", "Muthoot Finance Ltd.", "NBFC / Gold Loan", 275),
-    ("PFC", "Power Finance Corp.", "NBFC / PSU", 1300),
-    ("RECLTD", "REC Ltd.", "NBFC / PSU", 1000),
-    ("IRFC", "Indian Railway Finance", "NBFC / PSU", 4250),
+    ("MUTHOOTFIN", "Muthoot Finance Ltd.", "NBFC", 275),
+    ("PFC", "Power Finance Corp.", "NBFC", 1300),
+    ("RECLTD", "REC Ltd.", "NBFC", 1000),
+    ("IRFC", "Indian Railway Finance", "NBFC", 4250),
     ("PERSISTENT", "Persistent Systems", "IT Services", 200),
     ("COFORGE", "Coforge Ltd.", "IT Services", 375),
     ("LTIM", "LTIMindtree Ltd.", "IT Services", 150),
@@ -112,8 +108,8 @@ FNO_UNIVERSE = [
     ("ZYDUSLIFE", "Zydus Lifesciences", "Pharma", 900),
     ("TVSMOTOR", "TVS Motor Company", "Automobile", 350),
     ("ASHOKLEY", "Ashok Leyland Ltd.", "Automobile", 2500),
-    ("MOTHERSON", "Samvardhana Motherson", "Auto Ancillary", 3500),
-    ("BOSCHLTD", "Bosch Ltd.", "Auto Ancillary", 25),
+    ("MOTHERSON", "Samvardhana Motherson", "Automobile", 3500),
+    ("BOSCHLTD", "Bosch Ltd.", "Automobile", 25),
     ("MARICO", "Marico Ltd.", "FMCG", 1200),
     ("DABUR", "Dabur India Ltd.", "FMCG", 1250),
     ("GODREJCP", "Godrej Consumer Prod.", "FMCG", 500),
@@ -125,19 +121,19 @@ FNO_UNIVERSE = [
     ("SIEMENS", "Siemens Ltd.", "Capital Goods", 150),
     ("ABB", "ABB India Ltd.", "Capital Goods", 125),
     ("CUMMINSIND", "Cummins India Ltd.", "Capital Goods", 300),
-    ("POLYCAB", "Polycab India Ltd.", "Cables & Wires", 125),
-    ("HAVELLS", "Havells India Ltd.", "Consumer Durables", 500),
-    ("VOLTAS", "Voltas Ltd.", "Consumer Durables", 300),
+    ("POLYCAB", "Polycab India Ltd.", "Capital Goods", 125),
+    ("HAVELLS", "Havells India Ltd.", "Consumer", 500),
+    ("VOLTAS", "Voltas Ltd.", "Consumer", 300),
     ("DIXON", "Dixon Technologies", "Electronics EMS", 50),
     ("AMBUJACEM", "Ambuja Cements Ltd.", "Cement", 900),
     ("ACC", "ACC Ltd.", "Cement", 300),
     ("SHREECEM", "Shree Cement Ltd.", "Cement", 25),
-    ("APLAPOLLO", "APL Apollo Tubes", "Metals & Pipes", 350),
-    ("SAIL", "Steel Authority of India", "Metals / PSU", 4000),
+    ("APLAPOLLO", "APL Apollo Tubes", "Metals", 350),
+    ("SAIL", "Steel Authority of India", "Metals", 4000),
     ("GAIL", "GAIL (India) Ltd.", "Oil & Gas / PSU", 2575),
     ("BPCL", "Bharat Petroleum Corp.", "Oil & Gas / PSU", 1800),
-    ("TATAPOWER", "Tata Power Co. Ltd.", "Power", 1350),
-    ("PAGEIND", "Page Industries", "Apparel", 15),
+    ("TATAPOWER", "Tata Power Co. Ltd.", "Power / PSU", 1350),
+    ("PAGEIND", "Page Industries", "Retail", 15),
     ("NAUKRI", "Info Edge (India)", "Internet", 150),
     ("ZOMATO", "Eternal / Zomato Ltd.", "Internet", 2000),
     ("LODHA", "Macrotech Developers", "Real Estate", 450),
@@ -167,10 +163,13 @@ NEGATIVE_KEYWORDS = {
     "drags": -1.8, "underperform": -2.2, "de-rating": -2.4, "losers": -2.0,
 }
 
-EVENT_SHOCK_KW = [
-    "earnings", "q3 results", "q4 results", "q1 results", "q2 results",
-    "sebi probe", "fraud", "merger", "open offer", "ofs", "war", "fomc", "fed", "opec", "eia",
-]
+EVENT_SHOCK_KW = {
+    "earnings": "Earnings Watch", "q3 results": "Q3 Results", "q4 results": "Q4 Results",
+    "q1 results": "Q1 Results", "q2 results": "Q2 Results", "sebi probe": "Regulatory Alert",
+    "fraud": "Governance Alert", "merger": "Corporate Action", "open offer": "Open Offer",
+    "ofs": "OFS Supply Risk", "war": "Geopolitical Risk", "fomc": "FOMC Macro Event",
+    "fed": "US Fed Risk", "rbi": "RBI Policy", "opec": "OPEC Event", "eia": "EIA Inventory",
+}
 
 
 def norm_cdf(x: float) -> float:
@@ -178,14 +177,6 @@ def norm_cdf(x: float) -> float:
 
 
 def classify_5_tier(signed_score: int):
-    """
-    Maps a signed directional score (-100 to +100) into the exact 5-tier verdict:
-      >= +55 : Extreme Bullish
-      +22..+54 : Bullish
-      -21..+21 : Neutral
-      -54..-22 : Bearish
-      <= -55 : Extreme Bearish
-    """
     if signed_score >= 55:
         return "Extreme Bullish", "extreme_bullish", "bullish"
     if signed_score >= 22:
@@ -200,7 +191,7 @@ def classify_5_tier(signed_score: int):
 def get_nse_monthly_expiry(year: int, month: int) -> date:
     last_day = calendar.monthrange(year, month)[1]
     d = date(year, month, last_day)
-    while d.weekday() != 1:  # Tuesday
+    while d.weekday() != 1:
         d -= timedelta(days=1)
     while d.weekday() >= 5 or d in NSE_HOLIDAYS:
         d -= timedelta(days=1)
@@ -227,13 +218,13 @@ def compute_expiry_schedule(today: date) -> dict:
         recommended = "next"
         rule_reason = (
             f"Next monthly expiry ({next_exp.strftime('%d %b %Y')}) is {next_dte} days away (≤ 45 days) — "
-            f"recommending Next Month Expiry for optimal theta decay and low gamma risk."
+            f"selecting Next Month series for smoother theta decay and lower gamma sensitivity."
         )
     else:
         recommended = "current"
         rule_reason = (
             f"Next monthly expiry ({next_exp.strftime('%d %b %Y')}) is {next_dte} days away (> 45 days) — "
-            f"recommending Current Month Expiry ({curr_exp.strftime('%d %b %Y')}, {curr_dte} DTE)."
+            f"selecting Current Month series ({curr_exp.strftime('%d %b %Y')}, {curr_dte} DTE)."
         )
 
     return {
@@ -297,7 +288,6 @@ def compute_atr(df: pd.DataFrame, period: int = 14) -> float:
 
 
 def compute_adx_di(df: pd.DataFrame, period: int = 14):
-    """Computes Wilder ADX(14), +DI, and -DI for orderly trend strength."""
     high, low, close = df["High"], df["Low"], df["Close"]
     up_move = high.diff()
     down_move = -low.diff()
@@ -323,7 +313,6 @@ def compute_adx_di(df: pd.DataFrame, period: int = 14):
 
 
 def fetch_nse_ban_list() -> set:
-    """Attempts to fetch daily NSE F&O ban list (MWPL > 95%); fails gracefully to empty set."""
     url = "https://nsearchives.nseindia.com/content/fo/fo_secban.csv"
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -349,12 +338,6 @@ def analyze_option_seller_stock(
     nifty_ret_60d: float,
     banned_set: set,
 ):
-    """
-    Top-notch option-seller evaluation engine:
-    Computes directional bias (-100 to +100), Option-Seller Suitability Score (0-100),
-    HV Rank (IV proxy), ADX/DI, Relative Strength vs Nifty, Gap Risk, S/R Fortress,
-    and 35-day candlestick series.
-    """
     df = df.dropna(subset=["Open", "High", "Low", "Close", "Volume"]).copy()
     if len(df) < 65:
         return None
@@ -369,11 +352,9 @@ def analyze_option_seller_stock(
     chg_20d = ((cmp - float(close.iloc[idx_20])) / float(close.iloc[idx_20])) * 100.0
     chg_60d = ((cmp - float(close.iloc[idx_60])) / float(close.iloc[idx_60])) * 100.0
 
-    # Relative Strength vs Nifty 50
     rs_20d = chg_20d - nifty_ret_20d
     rs_60d = chg_60d - nifty_ret_60d
 
-    # Exponential Moving Averages (more responsive for option selling)
     ema20_s = close.ewm(span=20, adjust=False).mean()
     ema50_s = close.ewm(span=50, adjust=False).mean()
     ema200_s = close.ewm(span=200, adjust=False).mean()
@@ -387,31 +368,23 @@ def analyze_option_seller_stock(
     atr_pct = (atr / cmp) * 100.0
     adx, plus_di, minus_di = compute_adx_di(df, 14)
 
-    # Historical Volatility (20D annualized) & 1-Year HV Rank (IV Proxy)
     log_ret = np.log(close / close.shift(1)).dropna()
     hv20_series = log_ret.rolling(20).std() * math.sqrt(252) * 100.0
     hv20 = float(hv20_series.iloc[-1]) if pd.notna(hv20_series.iloc[-1]) else 25.0
     hv_valid = hv20_series.dropna().tail(252)
-    if len(hv_valid) >= 20:
-        hv_rank = float((hv_valid < hv20).mean() * 100.0)
-    else:
-        hv_rank = 50.0
+    hv_rank = float((hv_valid < hv20).mean() * 100.0) if len(hv_valid) >= 20 else 50.0
 
-    # Gap Risk (Max overnight gap in last 20 sessions)
     gaps = ((df["Open"] - df["Close"].shift(1)).abs() / df["Close"].shift(1)).tail(20).dropna() * 100.0
     max_gap_20d = float(gaps.max()) if len(gaps) else 1.0
     gap_risk = "High" if max_gap_20d >= 4.0 else ("Moderate" if max_gap_20d >= 2.2 else "Low")
 
     high_52w = float(df["High"].tail(252).max())
-    low_52w = float(df["Low"].tail(252).min())
     dist_52w_high = ((cmp - high_52w) / high_52w) * 100.0
-    dist_52w_low = ((cmp - low_52w) / low_52w) * 100.0
 
     avg_vol_20 = float(df["Volume"].tail(20).mean())
     recent_vol = float(df["Volume"].tail(3).mean())
     vol_ratio = (recent_vol / avg_vol_20) if avg_vol_20 > 0 else 1.0
 
-    # --- Chart Support & Resistance Fortress ---
     h20, l20 = float(df["High"].tail(20).max()), float(df["Low"].tail(20).min())
     h60, l60 = float(df["High"].tail(60).max()), float(df["Low"].tail(60).min())
     pivot = (h20 + l20 + cmp) / 3.0
@@ -431,14 +404,11 @@ def analyze_option_seller_stock(
     s1_dist_pct = ((s1 - cmp) / cmp) * 100.0
     r1_dist_pct = ((r1 - cmp) / cmp) * 100.0
 
-    # --- Signed Directional Signal (-100 to +100) for 5-Tier Verdict ---
-    # Smoothly scales EMA distances so range-bound/sideways stocks classify cleanly as Neutral
     def ema_pts(price: float, ma: float, max_pts: float, full_pct: float) -> float:
         pct = ((price - ma) / max(1e-6, ma)) * 100.0
         return max(-max_pts, min(max_pts, (pct / full_pct) * max_pts))
 
     dir_sig = 0.0
-    # 1. EMA Trend Stack (+/- 46 pts max, smooth near equilibrium)
     dir_sig += ema_pts(cmp, ema20, 12.0, 2.0)
     dir_sig += ema_pts(cmp, ema50, 14.0, 3.5)
     dir_sig += ema_pts(cmp, ema200, 12.0, 6.0)
@@ -448,16 +418,11 @@ def analyze_option_seller_stock(
         dir_sig -= 10.0
     dir_sig += max(-8.0, min(8.0, ema20_slope * 3.0))
 
-    # 2. ADX + DI Directional Dominance (+/- 16 pts, damped when ADX < 18)
     di_spread = plus_di - minus_di
     adx_weight = max(0.25, min(1.0, (adx - 10.0) / 22.0))
     dir_sig += max(-16.0, min(16.0, (di_spread / 18.0) * 16.0 * adx_weight))
-
-    # 3. Relative Strength vs Nifty 50 (+/- 18 pts)
     dir_sig += max(-12.0, min(12.0, rs_20d * 1.4))
     dir_sig += max(-6.0, min(6.0, rs_60d * 0.4))
-
-    # 4. RSI & 52W Position (+/- 14 pts)
     dir_sig += max(-10.0, min(10.0, (rsi - 50.0) * 0.45))
     if dist_52w_high >= -5.0:
         dir_sig += 6
@@ -466,36 +431,22 @@ def analyze_option_seller_stock(
 
     signed_tech_score = int(max(-98, min(98, round(dir_sig))))
 
-    # --- Option-Seller Quality / Edge Sub-Score (0-100) ---
-    # Rewards: Orderly ADX (20-45), Rich but not erratic HV Rank (35-82%), Low Gap Risk, Non-Exhausted RSI, Not Banned
     seller_edge = 55.0
-    if 20 <= adx <= 45:
-        seller_edge += 16  # Sweet spot: strong persistent trend without blow-off chaos
-    elif adx > 45:
-        seller_edge += 8
-    else:
-        seller_edge -= 8  # Choppy trendless action
+    if 20 <= adx <= 45: seller_edge += 16
+    elif adx > 45: seller_edge += 8
+    else: seller_edge -= 8
 
-    if 35 <= hv_rank <= 82:
-        seller_edge += 14  # Ideal premium richness for option sellers
-    elif 20 <= hv_rank < 35:
-        seller_edge += 6
-    elif hv_rank > 88:
-        seller_edge -= 6   # Extreme crisis volatility
+    if 35 <= hv_rank <= 82: seller_edge += 14
+    elif 20 <= hv_rank < 35: seller_edge += 6
+    elif hv_rank > 88: seller_edge -= 6
 
-    if atr_pct <= 2.4:
-        seller_edge += 10  # Smooth daily range
-    elif atr_pct <= 3.3:
-        seller_edge += 4
-    else:
-        seller_edge -= 14  # Erratic high-ATR whipsaw stock
+    if atr_pct <= 2.4: seller_edge += 10
+    elif atr_pct <= 3.3: seller_edge += 4
+    else: seller_edge -= 14
 
-    if gap_risk == "Low":
-        seller_edge += 8
-    elif gap_risk == "High":
-        seller_edge -= 12
+    if gap_risk == "Low": seller_edge += 8
+    elif gap_risk == "High": seller_edge -= 12
 
-    # Anti-Exhaustion Guardrail for Option Sellers!
     dist_ema20_pct = ((cmp - ema20) / ema20) * 100.0
     exhaustion_flag = False
     if signed_tech_score > 0 and (rsi > 78 or dist_ema20_pct > 11.0):
@@ -511,7 +462,6 @@ def analyze_option_seller_stock(
 
     seller_edge = max(15, min(98, int(round(seller_edge))))
 
-    # Chart S/R Fortress Score (0-100)
     if signed_tech_score >= 0:
         sr_score = 52.0
         if cmp > pivot: sr_score += 12
@@ -526,13 +476,18 @@ def analyze_option_seller_stock(
         if dist_52w_high <= -15.0: sr_score += 10
     sr_score = max(20, min(98, int(round(sr_score))))
 
-    # 35-day candles for charts
-    tail35 = df.tail(35)
+    # 90-day ISO-dated OHLCV candles for TradingView Lightweight Charts v5
+    tail90 = df.tail(90)
     chart_data = []
-    for idx, row in tail35.iterrows():
-        d_str = idx.strftime("%d %b") if hasattr(idx, "strftime") else str(idx)[:10]
+    seen_dates = set()
+    for idx, row in tail90.iterrows():
+        iso_d = idx.strftime("%Y-%m-%d") if hasattr(idx, "strftime") else str(idx)[:10]
+        if iso_d in seen_dates:
+            continue
+        seen_dates.add(iso_d)
         chart_data.append({
-            "d": d_str,
+            "time": iso_d,
+            "d": idx.strftime("%d %b") if hasattr(idx, "strftime") else iso_d,
             "o": round(float(row["Open"]), 2),
             "h": round(float(row["High"]), 2),
             "l": round(float(row["Low"]), 2),
@@ -571,7 +526,7 @@ def fetch_stock_news(symbol: str, company_name: str, bias: str) -> dict:
     rss_url = f"https://news.google.com/rss/search?q={query}&hl=en-IN&gl=IN&ceid=IN:en"
 
     try:
-        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0 (compatible; NSEFnOScanner/5.0)"})
+        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0 (compatible; NSEFnOScanner/7.0)"})
         with urllib.request.urlopen(req, timeout=7) as resp:
             xml_bytes = resp.read()
         root = ET.fromstring(xml_bytes)
@@ -603,7 +558,7 @@ def fetch_stock_news(symbol: str, company_name: str, bias: str) -> dict:
             pass
 
     polarity = 0.0
-    event_shock = False
+    event_flags = []
     annotated = []
     for h in headlines[:3]:
         low = h["title"].lower()
@@ -612,8 +567,9 @@ def fetch_stock_news(symbol: str, company_name: str, bias: str) -> dict:
             if kw in low: sc += w
         for kw, w in NEGATIVE_KEYWORDS.items():
             if kw in low: sc += w
-        if any(ek in low for ek in EVENT_SHOCK_KW):
-            event_shock = True
+        for ek, label in EVENT_SHOCK_KW.items():
+            if ek in low and label not in event_flags:
+                event_flags.append(label)
         polarity += sc
         tag = "Positive" if sc > 0.5 else ("Negative" if sc < -0.5 else "Neutral")
         annotated.append({"title": h["title"], "source": h["source"], "sentiment": tag, "url": h["url"]})
@@ -627,17 +583,14 @@ def fetch_stock_news(symbol: str, company_name: str, bias: str) -> dict:
     return {
         "news_score": news_score,
         "news_polarity": round(polarity, 2),
-        "event_shock": event_shock,
+        "event_shock": len(event_flags) > 0,
+        "event_shield": event_flags[:2],
         "news_summary": summary,
         "headlines": annotated,
     }
 
 
 def build_safe_expiry_strikes(m: dict, bias: str, dte: int, event_shock: bool = False) -> dict:
-    """
-    Computes option-seller safe strikes anchored beyond S1/R1 AND outside 1-Sigma Expected Move,
-    along with Black-Scholes-style Probability of Profit (PoP %).
-    """
     cmp = m["cmp"]
     step = strike_step(cmp)
     sr = m["sr"]
@@ -689,7 +642,6 @@ def build_safe_expiry_strikes(m: dict, bias: str, dte: int, event_shock: bool = 
             "cushion_pct": cushion,
         }
     else:
-        # Neutral -> Iron Condor / Short Strangle bounds
         put_k = round_to_step(min(sr["s1"], cmp - exp_move_1sd * 0.9), step, "down")
         call_k = round_to_step(max(sr["r1"], cmp + exp_move_1sd * 0.9), step, "up")
         return {
@@ -703,12 +655,10 @@ def build_safe_expiry_strikes(m: dict, bias: str, dte: int, event_shock: bool = 
 
 
 def build_stock_entry(m: dict, news_info: dict, expiry_meta: dict, include_chart: bool = True) -> dict:
-    # Combine technical direction with news polarity for final 5-tier verdict
     news_adj = max(-14, min(14, int(round(news_info["news_polarity"] * 2.2))))
     signed_score = int(max(-98, min(98, m["signed_tech_score"] + news_adj)))
     verdict_label, verdict_code, bias = classify_5_tier(signed_score)
 
-    # Option-Seller Composite Quality Rating (0-100)
     trend_mag = min(98, int(round(40 + abs(signed_score) * 0.60)))
     seller_rating = int(round(
         0.30 * trend_mag +
@@ -727,30 +677,38 @@ def build_stock_entry(m: dict, news_info: dict, expiry_meta: dict, include_chart
     sr = dict(m["sr"])
     if bias == "bullish":
         sr["structure"] = "Institutional Uptrend Above EMA 20/50/200 & Nifty RS Leader"
-        strategy = "Bull Put Spread / Safe OTM Put Sell"
-        opt_action = f"Sell {rec_mon} {rec_lvl['short_strike']} PE / Buy {rec_lvl['hedge_strike']} PE (~{rec_lvl['pop_pct']}% PoP)"
+        strategy = "1-Sigma Put Support Study (Bull Put Spread)"
+        opt_action = f"{rec_mon} {rec_lvl['short_strike']} PE Support / {rec_lvl['hedge_strike']} PE Hedge (~{rec_lvl['pop_pct']}% Model PoP)"
         conclusion = (
-            f"{verdict_label.upper()} (Seller Score {seller_rating}/100) — {opt_action}. "
-            f"Anchored {rec_lvl['cushion_pct']}% below CMP underneath S1 ({fmt_inr(sr['s1'])}), "
+            f"{verdict_label.upper()} (Quant Score {seller_rating}/100) — {opt_action}. "
+            f"1-Sigma floor sits {rec_lvl['cushion_pct']}% below CMP under S1 ({fmt_inr(sr['s1'])}), "
             f"with ADX {m['adx']}, Nifty RS {m['rs_20d']:+.1f}%, and {m['gap_risk']} gap risk."
         )
     elif bias == "bearish":
         sr["structure"] = "Sustained Downtrend Below EMA Supply Wall & Nifty RS Laggard"
-        strategy = "Bear Call Spread / Safe OTM Call Sell"
-        opt_action = f"Sell {rec_mon} {rec_lvl['short_strike']} CE / Buy {rec_lvl['hedge_strike']} CE (~{rec_lvl['pop_pct']}% PoP)"
+        strategy = "1-Sigma Call Resistance Study (Bear Call Spread)"
+        opt_action = f"{rec_mon} {rec_lvl['short_strike']} CE Cap / {rec_lvl['hedge_strike']} CE Hedge (~{rec_lvl['pop_pct']}% Model PoP)"
         conclusion = (
-            f"{verdict_label.upper()} (Seller Score {seller_rating}/100) — {opt_action}. "
-            f"Capped {rec_lvl['cushion_pct']}% above CMP over R1 ({fmt_inr(sr['r1'])}), "
+            f"{verdict_label.upper()} (Quant Score {seller_rating}/100) — {opt_action}. "
+            f"1-Sigma ceiling sits {rec_lvl['cushion_pct']}% above CMP over R1 ({fmt_inr(sr['r1'])}), "
             f"with ADX {m['adx']}, Nifty RS {m['rs_20d']:+.1f}%, and {m['gap_risk']} gap risk."
         )
     else:
         sr["structure"] = "Range-Bound / Consolidating Between S1 & R1"
-        strategy = "Non-Directional Iron Condor / Wait for Breakout"
-        opt_action = f"Range {rec_lvl['short_strike']} PE – {rec_lvl['hedge_strike']} CE (Neutral)"
+        strategy = "Range-Bound Neutral Study (Iron Condor)"
+        opt_action = f"Neutral Range: {rec_lvl['short_strike']} PE – {rec_lvl['hedge_strike']} CE"
         conclusion = (
-            f"NEUTRAL (Signal {signed_score:+d}) — No strong directional edge. "
-            f"Avoid naked directional selling; use defined-risk Iron Condor between {fmt_inr(sr['s1'])} and {fmt_inr(sr['r1'])} or pick an Extreme Bullish/Bearish stock."
+            f"NEUTRAL (Signal {signed_score:+d}) — Sideways tape between S1 ({fmt_inr(sr['s1'])}) and R1 ({fmt_inr(sr['r1'])}). "
+            f"No directional trend edge detected."
         )
+
+    shield = list(news_info.get("event_shield", []))
+    if m["in_ban"]:
+        shield.insert(0, "NSE F&O Ban")
+    if m["exhaustion_flag"]:
+        shield.append("RSI Exhaustion")
+    if m["gap_risk"] == "High":
+        shield.append("High Gap Risk")
 
     entry = {
         "symbol": m["symbol"], "name": m["name"], "sector": m["sector"],
@@ -763,6 +721,7 @@ def build_stock_entry(m: dict, news_info: dict, expiry_meta: dict, include_chart
         "atr_pct": m["atr_pct"], "hv20": m["hv20"], "hv_rank": int(m["hv_rank"]),
         "gap_risk": m["gap_risk"], "in_ban": m["in_ban"],
         "exhaustion_flag": m["exhaustion_flag"],
+        "event_shield": shield,
         "dist_52w_high": m["dist_52w_high"], "vol_ratio": m["vol_ratio"],
         "scores": {
             "trend": trend_mag, "seller_edge": m["seller_edge"],
@@ -779,13 +738,11 @@ def build_stock_entry(m: dict, news_info: dict, expiry_meta: dict, include_chart
             ),
             "seller_edge": (
                 f"HV(20D) {m['hv20']}% (IV Rank Proxy {int(m['hv_rank'])}%) · Daily ATR {m['atr_pct']}% · "
-                f"20D Max Gap {m['max_gap_20d']}% ({m['gap_risk']} Gap Risk)"
-                f"{' · CAUTION: Exhausted RSI' if m['exhaustion_flag'] else ''}"
-                f"{' · F&O BAN ALERT' if m['in_ban'] else ''}."
+                f"20D Max Gap {m['max_gap_20d']}% ({m['gap_risk']} Gap Risk)."
             ),
             "sr_analysis": f"S2 {fmt_inr(sr['s2'])} · S1 {fmt_inr(sr['s1'])} ({sr['s1_dist_pct']:+.1f}%) · Pivot {fmt_inr(sr['pivot'])} · R1 {fmt_inr(sr['r1'])} ({sr['r1_dist_pct']:+.1f}%) · R2 {fmt_inr(sr['r2'])}.",
             "news": news_info["news_summary"],
-            "risk": f"Stop/adjust if daily close breaches {fmt_inr(rec_lvl['invalidation'])}. Always hedge with {rec_lvl['hedge_strike']} strike.",
+            "risk": f"Technical invalidation level: daily close beyond {fmt_inr(rec_lvl['invalidation'])}. Reference hedge strike: {rec_lvl['hedge_strike']}.",
         },
         "conclusion": conclusion,
         "headlines": news_info["headlines"],
@@ -904,7 +861,7 @@ def fetch_commodity_news(cfg: dict) -> dict:
     q = urllib.parse.quote(cfg["news_query"])
     rss_url = f"https://news.google.com/rss/search?q={q}&hl=en-IN&gl=IN&ceid=IN:en"
     try:
-        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0 (compatible; MCXScanner/5.0)"})
+        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0 (compatible; MCXScanner/7.0)"})
         with urllib.request.urlopen(req, timeout=7) as resp:
             root = ET.fromstring(resp.read())
         for item in root.findall(".//item")[:4]:
@@ -920,16 +877,17 @@ def fetch_commodity_news(cfg: dict) -> dict:
         pass
 
     pol = 0.0
-    event_risk = False
+    event_flags = []
     ann = []
     for h in headlines[:3]:
         low = h["title"].lower()
         sc = sum(w for kw, w in COMMODITY_BULL_KW.items() if kw in low) + sum(w for kw, w in COMMODITY_BEAR_KW.items() if kw in low)
-        if any(rk in low for rk in EVENT_SHOCK_KW):
-            event_risk = True
+        for rk, lbl in EVENT_SHOCK_KW.items():
+            if rk in low and lbl not in event_flags:
+                event_flags.append(lbl)
         pol += sc
         ann.append({"title": h["title"], "source": h["source"], "sentiment": "Positive" if sc > 0.5 else ("Negative" if sc < -0.5 else "Neutral"), "url": h["url"]})
-    return {"polarity": pol, "event_risk": event_risk, "headlines": ann}
+    return {"polarity": pol, "event_risk": len(event_flags) > 0, "event_shield": event_flags[:2], "headlines": ann}
 
 
 def scan_commodities(today: date) -> list:
@@ -1007,9 +965,9 @@ def scan_commodities(today: date) -> list:
             "settlement": cfg["settlement"], "bias": bias,
             "verdict": verdict_label, "verdict_code": verdict_code,
             "signed_score": signed, "rating": rating,
-            "strategy": "Bull Put Spread" if bias == "bullish" else ("Bear Call Spread" if bias == "bearish" else "Iron Condor / Range"),
+            "strategy": "1-Sigma Put Support Study" if bias == "bullish" else ("1-Sigma Call Resistance Study" if bias == "bearish" else "Range-Bound Neutral Study"),
             "opt_action": (
-                f"Sell {exp_meta[rec_k]['label']} {rec_lvl['short_strike']} {opt_t} / Buy {rec_lvl['hedge_strike']} {opt_t} (~{rec_lvl['pop_pct']}% PoP)"
+                f"{exp_meta[rec_k]['label']} {rec_lvl['short_strike']} {opt_t} Level / {rec_lvl['hedge_strike']} {opt_t} Hedge (~{rec_lvl['pop_pct']}% Model PoP)"
                 if bias != "neutral" else f"Neutral Range: {rec_lvl['short_strike']} PE – {rec_lvl['hedge_strike']} CE"
             ),
             "cmp": m["cmp"], "chg_1d": m["chg_1d"], "chg_20d": m["chg_20d"],
@@ -1017,6 +975,7 @@ def scan_commodities(today: date) -> list:
             "dma20": m["dma20"], "dma50": m["dma50"], "dma200": m["dma200"],
             "atr_pct": m["atr_pct"], "hv20": m["hv20"], "hv_rank": int(m["hv_rank"]),
             "gap_risk": m["gap_risk"], "in_ban": False, "exhaustion_flag": m["exhaustion_flag"],
+            "event_shield": n_raw["event_shield"],
             "dist_52w_high": m["dist_52w_high"], "vol_ratio": m["vol_ratio"],
             "global_ref": {
                 "benchmark": f"{cfg['yf_ticker']}: {g_last:,.2f} {cfg['global_unit']} ({g_20d:+.1f}% 20D)",
@@ -1031,12 +990,12 @@ def scan_commodities(today: date) -> list:
                 "seller_edge": f"HV(20D) {m['hv20']}% (IV Rank {int(m['hv_rank'])}%) · ATR {m['atr_pct']}% · {cfg['settlement']}.",
                 "sr_analysis": f"S2 {fmt_inr(sr['s2'])} · S1 {fmt_inr(sr['s1'])} · Pivot {fmt_inr(sr['pivot'])} · R1 {fmt_inr(sr['r1'])} · R2 {fmt_inr(sr['r2'])}.",
                 "news": f"Global/MCX catalyst: \"{top_hl}\"",
-                "risk": f"{'High-impact macro news — extra safety buffer applied. ' if n_raw['event_risk'] else ''}{cfg['settlement']}.",
+                "risk": f"{'Macro event buffer applied. ' if n_raw['event_risk'] else ''}{cfg['settlement']}.",
             },
             "conclusion": (
-                f"{verdict_label.upper()} (Seller Score {rating}/100) — "
-                + (f"Sell {exp_meta[rec_k]['label']} {rec_lvl['short_strike']} {opt_t} / Buy {rec_lvl['hedge_strike']} {opt_t} ({rec_lvl['cushion_pct']}% cushion, ~{rec_lvl['pop_pct']}% PoP)."
-                   if bias != "neutral" else f"Neutral consolidation; sell wide Strangle/Condor outside {fmt_inr(rec_lvl['short_strike'])}–{fmt_inr(rec_lvl['hedge_strike'])}.")
+                f"{verdict_label.upper()} (Quant Score {rating}/100) — "
+                + (f"{exp_meta[rec_k]['label']} {rec_lvl['short_strike']} {opt_t} 1-Sigma level / {rec_lvl['hedge_strike']} {opt_t} hedge ({rec_lvl['cushion_pct']}% buffer, ~{rec_lvl['pop_pct']}% Model PoP)."
+                   if bias != "neutral" else f"Neutral range between {fmt_inr(rec_lvl['short_strike'])} and {fmt_inr(rec_lvl['hedge_strike'])}.")
             ),
             "headlines": n_raw["headlines"],
             "chart_data": m["chart_data"],
@@ -1045,24 +1004,110 @@ def scan_commodities(today: date) -> list:
     return results
 
 
+def update_scan_history(today_iso: str, updated_at: str, top_bull: list, top_bear: list, all_stocks: dict, rec_key: str):
+    """Appends today's scan to history.json and grades prior scans against latest CMP."""
+    hist_path = "history.json"
+    history = {"updated_at": updated_at, "summary": {}, "sessions": []}
+    if os.path.exists(hist_path):
+        try:
+            with open(hist_path, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+                if isinstance(loaded, dict) and isinstance(loaded.get("sessions"), list):
+                    history = loaded
+        except Exception:
+            pass
+
+    # Grade all existing sessions against latest CMP
+    total_graded, held_safe = 0, 0
+    for sess in history["sessions"]:
+        if sess.get("date") == today_iso:
+            continue
+        for p in sess.get("picks", []):
+            sym = p["symbol"]
+            live = all_stocks.get(sym)
+            if not live:
+                continue
+            cur_cmp = live["cmp"]
+            p["latest_cmp"] = cur_cmp
+            p["move_pct"] = round(((cur_cmp - p["scan_cmp"]) / max(1e-6, p["scan_cmp"])) * 100.0, 2)
+            if p["bias"] == "bullish":
+                safe = cur_cmp > p["short_strike"]
+            else:
+                safe = cur_cmp < p["short_strike"]
+            p["status"] = "Held Safe" if safe else "Breached"
+            total_graded += 1
+            if safe:
+                held_safe += 1
+
+    # Add or replace today's session entry
+    today_picks = []
+    for item in (top_bull[:3] + top_bear[:3]):
+        lvl = item["expiries"][rec_key]
+        today_picks.append({
+            "symbol": item["symbol"],
+            "bias": item["bias"],
+            "verdict": item["verdict"],
+            "rating": item["rating"],
+            "scan_cmp": item["cmp"],
+            "latest_cmp": item["cmp"],
+            "move_pct": 0.0,
+            "short_strike": lvl["short_strike"],
+            "hedge_strike": lvl["hedge_strike"],
+            "status": "Active",
+        })
+
+    sessions = [s for s in history["sessions"] if s.get("date") != today_iso]
+    sessions.insert(0, {
+        "date": today_iso,
+        "label": updated_at,
+        "picks": today_picks,
+    })
+    sessions = sessions[:15]  # Keep last 15 trading sessions compact
+
+    hit_rate = round((held_safe / total_graded) * 100.0, 1) if total_graded > 0 else 100.0
+    out = {
+        "updated_at": updated_at,
+        "summary": {
+            "sessions_tracked": len(sessions),
+            "graded_picks": total_graded,
+            "held_safe": held_safe,
+            "safety_rate_pct": hit_rate,
+        },
+        "sessions": sessions,
+    }
+    with open(hist_path, "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=2, ensure_ascii=False)
+    return out
+
+
 def run_scan() -> dict:
     ist = timezone(timedelta(hours=5, minutes=30))
     now_ist = datetime.now(ist)
     expiry_meta = compute_expiry_schedule(now_ist.date())
     banned_set = fetch_nse_ban_list()
 
-    tickers = [f"{sym}.NS" for sym, _, _, _ in FNO_UNIVERSE] + ["^NSEI"]
-    print(f"Downloading 1y OHLCV for {len(FNO_UNIVERSE)} NSE F&O stocks + Nifty 50 benchmark...")
+    tickers = [f"{sym}.NS" for sym, _, _, _ in FNO_UNIVERSE] + ["^NSEI", "^INDIAVIX"]
+    print(f"Downloading 1y OHLCV for {len(FNO_UNIVERSE)} NSE F&O stocks + Nifty 50 + India VIX...")
     raw = yf.download(tickers=tickers, period="1y", interval="1d", group_by="ticker", auto_adjust=True, threads=True, progress=False)
 
-    # Nifty 50 benchmark returns for Relative Strength
-    nifty_ret_20d, nifty_ret_60d = 0.0, 0.0
+    nifty_cmp, nifty_1d, nifty_ret_20d, nifty_ret_60d = 25280.0, 0.0, 0.0, 0.0
+    vix_cmp, vix_1d = 14.2, 0.0
     try:
         ndf = raw["^NSEI"].dropna(subset=["Close"]) if isinstance(raw.columns, pd.MultiIndex) else pd.DataFrame()
         if len(ndf) >= 61:
             nc = ndf["Close"]
+            nifty_cmp = round(float(nc.iloc[-1]), 2)
+            nifty_1d = round(float(((nc.iloc[-1] - nc.iloc[-2]) / nc.iloc[-2]) * 100.0), 2)
             nifty_ret_20d = float(((nc.iloc[-1] - nc.iloc[-21]) / nc.iloc[-21]) * 100.0)
             nifty_ret_60d = float(((nc.iloc[-1] - nc.iloc[-61]) / nc.iloc[-61]) * 100.0)
+    except Exception:
+        pass
+    try:
+        vdf = raw["^INDIAVIX"].dropna(subset=["Close"]) if isinstance(raw.columns, pd.MultiIndex) else pd.DataFrame()
+        if len(vdf) >= 2:
+            vc = vdf["Close"]
+            vix_cmp = round(float(vc.iloc[-1]), 2)
+            vix_1d = round(float(((vc.iloc[-1] - vc.iloc[-2]) / vc.iloc[-2]) * 100.0), 2)
     except Exception:
         pass
 
@@ -1080,7 +1125,6 @@ def run_scan() -> dict:
     if len(metrics) < 20:
         raise RuntimeError(f"Only {len(metrics)} valid stocks downloaded; aborting overwrite.")
 
-    # Pre-rank top 12 bullish & top 12 bearish option-selling candidates (excluding banned & exhausted where possible)
     bull_cands = [m for m in metrics if m["signed_tech_score"] >= 20 and not m["in_ban"]]
     bear_cands = [m for m in metrics if m["signed_tech_score"] <= -20 and not m["in_ban"]]
 
@@ -1094,19 +1138,22 @@ def run_scan() -> dict:
         if m["symbol"] not in news_cache:
             news_cache[m["symbol"]] = fetch_stock_news(m["symbol"], m["name"], "bearish")
 
-    # Build full searchable dictionary `all_stocks` across ALL scanned F&O stocks (without heavy 35D candle arrays to keep JSON compact)
     all_stocks = {}
     top_bull_full, top_bear_full = [], []
+    sector_buckets = {}
 
     for m in metrics:
         sym = m["symbol"]
         n_info = news_cache.get(sym, {
-            "news_score": 68, "news_polarity": 0.0, "event_shock": False,
-            "news_summary": f"Standard tape coverage; rating driven by EMA stack, ADX ({m['adx']}), Nifty RS ({m['rs_20d']:+.1f}%), and HV Rank ({int(m['hv_rank'])}%).",
+            "news_score": 68, "news_polarity": 0.0, "event_shock": False, "event_shield": [],
+            "news_summary": f"Standard tape coverage; quant score driven by EMA stack, ADX ({m['adx']}), Nifty RS ({m['rs_20d']:+.1f}%), and HV Rank ({int(m['hv_rank'])}%).",
             "headlines": [],
         })
         compact = build_stock_entry(m, n_info, expiry_meta, include_chart=False)
         all_stocks[sym] = compact
+
+        sec = m["sector"]
+        sector_buckets.setdefault(sec, []).append(compact)
 
         if sym in news_cache:
             full_item = build_stock_entry(m, n_info, expiry_meta, include_chart=True)
@@ -1115,11 +1162,21 @@ def run_scan() -> dict:
             elif full_item["bias"] == "bearish":
                 top_bear_full.append(full_item)
 
-    # Strictly sorted Top 6 Option-Seller Bullish & Top 6 Option-Seller Bearish
     top_bull_full.sort(key=lambda x: (x["rating"], x["signed_score"]), reverse=True)
     top_bear_full.sort(key=lambda x: (x["rating"], abs(x["signed_score"])), reverse=True)
     top_bull = top_bull_full[:6]
     top_bear = top_bear_full[:6]
+
+    sector_stats = []
+    for sec, items in sector_buckets.items():
+        avg_sig = round(sum(x["signed_score"] for x in items) / len(items), 1)
+        avg_1d = round(sum(x["chg_1d"] for x in items) / len(items), 2)
+        sector_stats.append({
+            "sector": sec, "count": len(items), "avg_signal": avg_sig, "avg_1d": avg_1d,
+            "bull_count": sum(1 for x in items if x["bias"] == "bullish"),
+            "bear_count": sum(1 for x in items if x["bias"] == "bearish"),
+        })
+    sector_stats.sort(key=lambda x: x["avg_signal"], reverse=True)
 
     commodities = scan_commodities(now_ist.date())
     for c in commodities:
@@ -1129,17 +1186,35 @@ def run_scan() -> dict:
 
     above_50 = sum(1 for x in metrics if x["cmp"] > x["dma50"])
     breadth_pct = round((above_50 / len(metrics)) * 100)
+    vix_regime = "Calm" if vix_cmp < 13.5 else ("Elevated" if vix_cmp >= 18.0 else "Normal")
+
+    updated_str = now_ist.strftime("%d %b %Y, %I:%M %p IST")
+    update_scan_history(now_ist.date().isoformat(), updated_str, top_bull, top_bear, all_stocks, expiry_meta["recommended"])
 
     return {
-        "updated_at": now_ist.strftime("%d %b %Y, %I:%M %p IST"),
+        "updated_at": updated_str,
         "universe_scanned": len(metrics),
         "nifty_20d_ret": round(nifty_ret_20d, 2),
         "breadth_above_50dma": breadth_pct,
         "banned_count": len(banned_set),
+        "market_pulse": {
+            "nifty_cmp": nifty_cmp,
+            "nifty_1d": nifty_1d,
+            "nifty_20d": round(nifty_ret_20d, 2),
+            "vix_cmp": vix_cmp,
+            "vix_1d": vix_1d,
+            "vix_regime": vix_regime,
+            "breadth_pct": breadth_pct,
+            "top_sector": sector_stats[0]["sector"] if sector_stats else "NBFC",
+            "top_sector_sig": sector_stats[0]["avg_signal"] if sector_stats else 0,
+            "weak_sector": sector_stats[-1]["sector"] if sector_stats else "IT Services",
+            "weak_sector_sig": sector_stats[-1]["avg_signal"] if sector_stats else 0,
+        },
+        "sector_stats": sector_stats,
         "expiry_meta": expiry_meta,
         "market_note": (
-            f"Option-Seller Scan across {len(metrics)} liquid NSE F&O stocks (Breadth: {breadth_pct}% > 50 EMA; "
-            f"Nifty 20D: {nifty_ret_20d:+.1f}%) + MCX Mini Commodities. Filtered for orderly ADX, healthy HV Rank, low gap risk, and high PoP strikes."
+            f"Quantitative Scan across {len(metrics)} liquid NSE F&O stocks (Breadth: {breadth_pct}% > 50 EMA; "
+            f"Nifty 50: {nifty_cmp:,.2f} [{nifty_1d:+.2f}%]; India VIX: {vix_cmp:.2f}) + MCX Mini Commodities."
         ),
         "bullish": top_bull,
         "bearish": top_bear,
@@ -1152,4 +1227,4 @@ if __name__ == "__main__":
     data = run_scan()
     with open("picks.json", "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
-    print(f"Updated picks.json at {data['updated_at']} | Bull: {len(data['bullish'])} | Bear: {len(data['bearish'])} | All Searchable: {len(data['all_stocks'])}")
+    print(f"Updated picks.json & history.json at {data['updated_at']} | Bull: {len(data['bullish'])} | Bear: {len(data['bearish'])} | All Searchable: {len(data['all_stocks'])}")

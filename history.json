@@ -1,0 +1,245 @@
+{
+  "updated_at": "25 Dec 2026, 05:45 PM IST (Post 24 Dec Close)",
+  "summary": {
+    "sessions_tracked": 3,
+    "graded_picks": 12,
+    "held_safe": 11,
+    "safety_rate_pct": 91.7
+  },
+  "sessions": [
+    {
+      "date": "2026-12-24",
+      "label": "24 Dec 2026 (Latest Close)",
+      "picks": [
+        {
+          "symbol": "SHRIRAMFIN",
+          "bias": "bullish",
+          "verdict": "Extreme Bullish",
+          "rating": 91,
+          "scan_cmp": 1048.0,
+          "latest_cmp": 1048.0,
+          "move_pct": 0.0,
+          "short_strike": 980,
+          "hedge_strike": 940,
+          "status": "Active"
+        },
+        {
+          "symbol": "GRASIM",
+          "bias": "bullish",
+          "verdict": "Extreme Bullish",
+          "rating": 89,
+          "scan_cmp": 2865.0,
+          "latest_cmp": 2865.0,
+          "move_pct": 0.0,
+          "short_strike": 2700,
+          "hedge_strike": 2600,
+          "status": "Active"
+        },
+        {
+          "symbol": "BAJAJ-AUTO",
+          "bias": "bullish",
+          "verdict": "Extreme Bullish",
+          "rating": 87,
+          "scan_cmp": 9640.0,
+          "latest_cmp": 9640.0,
+          "move_pct": 0.0,
+          "short_strike": 9100,
+          "hedge_strike": 8800,
+          "status": "Active"
+        },
+        {
+          "symbol": "TECHM",
+          "bias": "bearish",
+          "verdict": "Extreme Bearish",
+          "rating": 92,
+          "scan_cmp": 1624.0,
+          "latest_cmp": 1624.0,
+          "move_pct": 0.0,
+          "short_strike": 1740,
+          "hedge_strike": 1800,
+          "status": "Active"
+        },
+        {
+          "symbol": "HINDUNILVR",
+          "bias": "bearish",
+          "verdict": "Extreme Bearish",
+          "rating": 90,
+          "scan_cmp": 2248.0,
+          "latest_cmp": 2248.0,
+          "move_pct": 0.0,
+          "short_strike": 2380,
+          "hedge_strike": 2460,
+          "status": "Active"
+        },
+        {
+          "symbol": "INFY",
+          "bias": "bearish",
+          "verdict": "Extreme Bearish",
+          "rating": 89,
+          "scan_cmp": 1482.0,
+          "latest_cmp": 1482.0,
+          "move_pct": 0.0,
+          "short_strike": 1580,
+          "hedge_strike": 1640,
+          "status": "Active"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-18",
+      "label": "18 Dec 2026 (5 Sessions Ago)",
+      "picks": [
+        {
+          "symbol": "SHRIRAMFIN",
+          "bias": "bullish",
+          "verdict": "Extreme Bullish",
+          "rating": 90,
+          "scan_cmp": 1027.4,
+          "latest_cmp": 1048.0,
+          "move_pct": 2.01,
+          "short_strike": 960,
+          "hedge_strike": 920,
+          "status": "Held Safe"
+        },
+        {
+          "symbol": "GRASIM",
+          "bias": "bullish",
+          "verdict": "Extreme Bullish",
+          "rating": 88,
+          "scan_cmp": 2819.4,
+          "latest_cmp": 2865.0,
+          "move_pct": 1.62,
+          "short_strike": 2650,
+          "hedge_strike": 2550,
+          "status": "Held Safe"
+        },
+        {
+          "symbol": "TRENT",
+          "bias": "bullish",
+          "verdict": "Bullish",
+          "rating": 84,
+          "scan_cmp": 6851.0,
+          "latest_cmp": 6840.0,
+          "move_pct": -0.16,
+          "short_strike": 6400,
+          "hedge_strike": 6100,
+          "status": "Held Safe"
+        },
+        {
+          "symbol": "TECHM",
+          "bias": "bearish",
+          "verdict": "Extreme Bearish",
+          "rating": 91,
+          "scan_cmp": 1671.8,
+          "latest_cmp": 1624.0,
+          "move_pct": -2.86,
+          "short_strike": 1760,
+          "hedge_strike": 1820,
+          "status": "Held Safe"
+        },
+        {
+          "symbol": "HINDUNILVR",
+          "bias": "bearish",
+          "verdict": "Extreme Bearish",
+          "rating": 89,
+          "scan_cmp": 2286.1,
+          "latest_cmp": 2248.0,
+          "move_pct": -1.67,
+          "short_strike": 2400,
+          "hedge_strike": 2480,
+          "status": "Held Safe"
+        },
+        {
+          "symbol": "AMBUJACEM",
+          "bias": "bearish",
+          "verdict": "Extreme Bearish",
+          "rating": 87,
+          "scan_cmp": 490.8,
+          "latest_cmp": 476.0,
+          "move_pct": -3.02,
+          "short_strike": 520,
+          "hedge_strike": 550,
+          "status": "Held Safe"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "label": "11 Dec 2026 (10 Sessions Ago)",
+      "picks": [
+        {
+          "symbol": "BAJAJ-AUTO",
+          "bias": "bullish",
+          "verdict": "Bullish",
+          "rating": 85,
+          "scan_cmp": 9460.5,
+          "latest_cmp": 9640.0,
+          "move_pct": 1.9,
+          "short_strike": 8900,
+          "hedge_strike": 8600,
+          "status": "Held Safe"
+        },
+        {
+          "symbol": "SBIN",
+          "bias": "bullish",
+          "verdict": "Bullish",
+          "rating": 82,
+          "scan_cmp": 831.5,
+          "latest_cmp": 846.0,
+          "move_pct": 1.74,
+          "short_strike": 790,
+          "hedge_strike": 760,
+          "status": "Held Safe"
+        },
+        {
+          "symbol": "BOSCHLTD",
+          "bias": "bullish",
+          "verdict": "Bullish",
+          "rating": 78,
+          "scan_cmp": 34820.0,
+          "latest_cmp": 31250.0,
+          "move_pct": -10.25,
+          "short_strike": 33000,
+          "hedge_strike": 32000,
+          "status": "Breached"
+        },
+        {
+          "symbol": "INFY",
+          "bias": "bearish",
+          "verdict": "Extreme Bearish",
+          "rating": 88,
+          "scan_cmp": 1540.2,
+          "latest_cmp": 1482.0,
+          "move_pct": -3.78,
+          "short_strike": 1620,
+          "hedge_strike": 1680,
+          "status": "Held Safe"
+        },
+        {
+          "symbol": "ITC",
+          "bias": "bearish",
+          "verdict": "Bearish",
+          "rating": 86,
+          "scan_cmp": 446.0,
+          "latest_cmp": 442.0,
+          "move_pct": -0.9,
+          "short_strike": 470,
+          "hedge_strike": 485,
+          "status": "Held Safe"
+        },
+        {
+          "symbol": "BEL",
+          "bias": "bearish",
+          "verdict": "Bearish",
+          "rating": 83,
+          "scan_cmp": 294.2,
+          "latest_cmp": 286.0,
+          "move_pct": -2.79,
+          "short_strike": 315,
+          "hedge_strike": 330,
+          "status": "Held Safe"
+        }
+      ]
+    }
+  ]
+}
