@@ -7,1454 +7,206 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>PulseF&amp;O v8 — NSE Option Seller Signals</title>
-
-  <!-- Typography: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-
   <style>
-    /* ==========================================================================
-       DESIGN TOKENS — OLED PURE BLACK OBSIDIAN THEME
-       ========================================================================== */
     :root {
-      --bg-pure: #000000;
-      --bg-surface: #0a0a0d;
-      --bg-sticky: #09090b;
-      --bg-dropdown: #0c0c10;
-      --bg-elevated: #121217;
-
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-
-      --text-primary: #ffffff;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
-
-      --emerald: #10b981;
-      --emerald-bright: #34d399;
-      --emerald-bg: rgba(16, 185, 129, 0.13);
-      --emerald-border: rgba(16, 185, 129, 0.34);
-
-      --crimson: #f43f5e;
-      --crimson-bright: #fb7185;
-      --crimson-bg: rgba(244, 63, 94, 0.13);
-      --crimson-border: rgba(244, 63, 94, 0.34);
-
-      --amber: #f59e0b;
-      --amber-bright: #fbbf24;
-      --amber-bg: rgba(245, 158, 11, 0.13);
-      --amber-border: rgba(245, 158, 11, 0.32);
-
+      --bg-pure: #000000; --bg-surface: #0a0a0d; --bg-sticky: #09090b; --bg-dropdown: #0c0c10;
+      --border-subtle: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.16);
+      --text-primary: #ffffff; --text-secondary: #a1a1aa; --text-muted: #71717a;
+      --emerald: #10b981; --emerald-bright: #34d399; --emerald-bg: rgba(16,185,129,0.13); --emerald-border: rgba(16,185,129,0.34);
+      --crimson: #f43f5e; --crimson-bright: #fb7185; --crimson-bg: rgba(244,63,94,0.13); --crimson-border: rgba(244,63,94,0.34);
+      --amber-bright: #fbbf24; --amber-bg: rgba(245,158,11,0.13); --amber-border: rgba(245,158,11,0.32);
       --cyan: #06b6d4;
-      --indigo: #6366f1;
-
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-pill: 9999px;
-
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-md: 12px; --radius-lg: 16px; --radius-pill: 9999px;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg-pure);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
-      min-height: 100dvh;
-    }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
-      font-feature-settings: "tnum" 1;
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* ==========================================================================
-       DYNAMIC AMBIENT AURORA BACKDROP (SMOOTH COLOR TRANSITIONS PER TAB)
-       ========================================================================== */
-    .aurora-layer {
-      position: fixed;
-      top: -140px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1160px, 145vw);
-      height: 360px;
-      pointer-events: none;
-      z-index: 0;
-      filter: blur(78px);
-      will-change: transform, opacity;
-      transition: opacity 0.75s ease;
-      animation: auroraDrift 15s ease-in-out infinite alternate;
-    }
-
-    .aurora-bullish {
-      background:
-        radial-gradient(ellipse 46% 58% at 32% 42%, rgba(16, 185, 129, 0.24), transparent 72%),
-        radial-gradient(ellipse 40% 50% at 72% 38%, rgba(52, 211, 153, 0.13), transparent 70%);
-      opacity: 0.85;
-    }
-
-    .aurora-bearish {
-      background:
-        radial-gradient(ellipse 46% 58% at 68% 42%, rgba(244, 63, 94, 0.24), transparent 72%),
-        radial-gradient(ellipse 40% 50% at 28% 38%, rgba(251, 113, 133, 0.13), transparent 70%);
-      opacity: 0;
-    }
-
-    .aurora-results {
-      background:
-        radial-gradient(ellipse 45% 55% at 35% 42%, rgba(6, 182, 212, 0.20), transparent 72%),
-        radial-gradient(ellipse 45% 55% at 70% 44%, rgba(99, 102, 241, 0.20), transparent 72%);
-      opacity: 0;
-    }
-
-    body[data-theme="bullish"] .aurora-bullish { opacity: 0.85; }
-    body[data-theme="bullish"] .aurora-bearish { opacity: 0; }
-    body[data-theme="bullish"] .aurora-results { opacity: 0; }
-
-    body[data-theme="bearish"] .aurora-bullish { opacity: 0; }
-    body[data-theme="bearish"] .aurora-bearish { opacity: 0.85; }
-    body[data-theme="bearish"] .aurora-results { opacity: 0; }
-
-    body[data-theme="results"] .aurora-bullish { opacity: 0; }
-    body[data-theme="results"] .aurora-bearish { opacity: 0; }
-    body[data-theme="results"] .aurora-results { opacity: 0.88; }
-
-    @keyframes auroraDrift {
-      0%   { transform: translateX(-52%) translateY(0px) scale(1); }
-      50%  { transform: translateX(-48%) translateY(12px) scale(1.04); }
-      100% { transform: translateX(-51%) translateY(-6px) scale(0.98); }
-    }
-
-    /* ==========================================================================
-       STICKY HEADER
-       ========================================================================== */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.80);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .header-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(244, 63, 94, 0.16));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 0 22px rgba(16, 185, 129, 0.14);
-    }
-
-    .brand-title-wrap {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .brand-name {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      line-height: 1.1;
-    }
-
-    .brand-name .accent {
-      color: var(--emerald);
-    }
-
-    .live-meta {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px var(--emerald);
-      flex-shrink: 0;
-      animation: pulseDot 2.2s ease-in-out infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-
-    .demo-badge {
-      display: none;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--amber-bright);
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      padding: 2px 7px;
-      border-radius: var(--radius-pill);
-      flex-shrink: 0;
-    }
-
-    .demo-badge.visible {
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .version-badge {
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--emerald-bright);
-      background: var(--emerald-bg);
-      border: 1px solid var(--emerald-border);
-      padding: 2px 6px;
-      border-radius: var(--radius-pill);
-      flex-shrink: 0;
-    }
-
-    /* ==========================================================================
-       SPRING-SLIDING SEGMENTED CONTROLS
-       ========================================================================== */
-    .segmented {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-pill);
-      padding: 3px;
-      user-select: none;
-      flex-shrink: 0;
-      max-width: 100%;
-    }
-
-    .segmented-indicator {
-      position: absolute;
-      top: 3px;
-      left: 0;
-      height: calc(100% - 6px);
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
-      transition: transform 0.38s var(--spring), width 0.38s var(--spring), background-color 0.25s ease, border-color 0.25s ease;
-      pointer-events: none;
-      will-change: transform, width;
-    }
-
-    .segmented-indicator.tone-emerald {
-      background: var(--emerald-bg);
-      border-color: var(--emerald-border);
-    }
-
-    .segmented-indicator.tone-crimson {
-      background: var(--crimson-bg);
-      border-color: var(--crimson-border);
-    }
-
-    .seg-btn {
-      position: relative;
-      z-index: 1;
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: color 0.2s ease;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .seg-btn:hover {
-      color: var(--text-primary);
-    }
-
-    .seg-btn.active {
-      color: var(--text-primary);
-    }
-
-    .seg-btn.active[data-bias="bullish"],
-    .seg-btn.active[data-filter="bullish"],
-    .seg-btn.active[data-filter="favor"] {
-      color: var(--emerald-bright);
-    }
-
-    .seg-btn.active[data-bias="bearish"],
-    .seg-btn.active[data-filter="bearish"],
-    .seg-btn.active[data-filter="against"] {
-      color: var(--crimson-bright);
-    }
-
-    .seg-count {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.08);
-      color: inherit;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .header-nav-desktop {
-      display: inline-flex;
-    }
-
-    /* ==========================================================================
-       MAIN CONTAINER & PAGE TRANSITIONS
-       ========================================================================== */
-    .app-main {
-      position: relative;
-      z-index: 1;
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 16px 16px calc(36px + var(--safe-bottom));
-    }
-
-    .page-view {
-      display: none;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.26s var(--spring), transform 0.32s var(--spring);
-    }
-
-    .page-view.active {
-      display: block;
-    }
-
-    .page-view.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ==========================================================================
-       ZERO-OVERLAP SEARCH AUTOCOMPLETE (ISOLATED HIGH Z-INDEX STACKING)
-       ========================================================================== */
-    .search-row {
-      margin-bottom: 14px;
-    }
-
-    .search-wrap {
-      position: relative;
-      z-index: 200;
-      width: 100%;
-    }
-
-    .search-input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-      width: 100%;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      width: 16px;
-      height: 16px;
-      color: var(--text-muted);
-      pointer-events: none;
-      transition: color 0.2s ease;
-    }
-
-    .search-input {
-      width: 100%;
-      height: 44px;
-      padding: 0 46px 0 42px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 13px;
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 500;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-
-    .search-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .search-input:focus {
-      border-color: rgba(255, 255, 255, 0.26);
-      background: #0d0d12;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
-    }
-
-    .search-input:focus ~ .search-icon {
-      color: var(--text-primary);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 6px;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 20px;
-      line-height: 1;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .search-clear.visible {
-      display: flex;
-    }
-
-    .search-clear:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-primary);
-    }
-
-    /* Isolated Zero-Overlap Dropdown */
-    .search-dropdown {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 0;
-      right: 0;
-      z-index: 9999;
-      background: var(--bg-dropdown);
-      border: 1px solid var(--border-strong);
-      border-radius: 14px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.96), 0 0 0 1px rgba(255, 255, 255, 0.04);
-      max-height: 270px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: 6px;
-      display: none;
-      opacity: 0;
-      transform: translateY(-6px);
-      transition: opacity 0.16s ease, transform 0.22s var(--spring);
-    }
-
-    .search-dropdown.open {
-      display: block;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .suggestion-item {
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 14px;
-      cursor: pointer;
-      text-align: left;
-      transition: background-color 0.15s ease;
-    }
-
-    .suggestion-item:hover,
-    .suggestion-item:focus-visible {
-      background: rgba(255, 255, 255, 0.07);
-      outline: none;
-    }
-
-    .suggestion-left {
-      min-width: 0;
-      flex: 1;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .suggestion-symbol {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .suggestion-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .suggestion-right {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .suggestion-cmp {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    /* ==========================================================================
-       CONTROLS BAR (VIEW 1: BULLISH / BEARISH SWITCHER)
-       ========================================================================== */
-    .signals-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .bias-hint {
-      font-size: 12px;
-      color: var(--text-muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .bias-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
-      transition: background-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .bias-dot.bearish {
-      background: var(--crimson);
-      box-shadow: 0 0 10px var(--crimson);
-    }
-
-    /* ==========================================================================
-       TABLE SHELL & STICKY FIRST COLUMN
-       ========================================================================== */
-    .table-shell {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.72);
-    }
-
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
-    }
-
-    .table-scroll::-webkit-scrollbar {
-      height: 6px;
-    }
-
-    .table-scroll::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    .table-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-    }
-
-    table.data-table {
-      width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      min-width: 620px;
-      text-align: left;
-    }
-
-    table.data-table thead th {
-      position: sticky;
-      top: 0;
-      z-index: 15;
-      background: #0b0b0f;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      white-space: nowrap;
-      user-select: none;
-    }
-
-    table.data-table thead th.sortable {
-      cursor: pointer;
-      transition: color 0.15s ease;
-    }
-
-    table.data-table thead th.sortable:hover,
-    table.data-table thead th.sorted {
-      color: var(--text-primary);
-    }
-
-    .sort-arrow {
-      display: inline-block;
-      margin-left: 4px;
-      font-size: 10px;
-      opacity: 0.4;
-    }
-
-    th.sorted .sort-arrow {
-      opacity: 1;
-      color: var(--emerald-bright);
-    }
-
-    body[data-theme="bearish"] th.sorted .sort-arrow {
-      color: var(--crimson-bright);
-    }
-
-    /* Sticky Left Stock Column with Solid Opaque Background & Right Shadow */
-    table.data-table th.col-sticky,
-    table.data-table td.col-sticky {
-      position: sticky;
-      left: 0;
-      background: var(--bg-sticky);
-      box-shadow: 8px 0 16px -8px rgba(0, 0, 0, 0.96);
-      border-right: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    table.data-table thead th.col-sticky {
-      z-index: 25;
-      background: #0b0b0f;
-    }
-
-    table.data-table tbody td.col-sticky {
-      z-index: 10;
-    }
-
-    /* Staggered Row Entrance Animation */
-    table.data-table tbody tr {
-      animation: fadeSlideUp 0.42s var(--spring) both;
-      animation-delay: calc(var(--row-idx, 0) * 28ms);
-      transition: background-color 0.2s ease;
-    }
-
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    table.data-table tbody td {
-      padding: 13px 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      vertical-align: middle;
-      white-space: nowrap;
-      transition: background-color 0.2s ease;
-    }
-
-    table.data-table tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    table.data-table tbody tr:hover td {
-      background-color: rgba(255, 255, 255, 0.032);
-    }
-
-    table.data-table tbody tr:hover td.col-sticky {
-      background-color: #101015;
-    }
-
-    /* Bright Pulse Highlight when selected from Search */
-    @keyframes rowPulse {
-      0%   { background-color: rgba(52, 211, 153, 0.26); }
-      60%  { background-color: rgba(52, 211, 153, 0.10); }
-      100% { background-color: transparent; }
-    }
-
-    tr.row-highlight td {
-      animation: rowPulse 1.5s ease-out;
-    }
-
-    tr.row-highlight td.col-sticky {
-      background-color: #0e1d18;
-      transition: background-color 1.4s ease;
-    }
-
-    /* Stock Cell (Tappable to Copy Symbol) */
-    .stock-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      padding: 0;
-      margin: 0;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 112px;
-      max-width: 150px;
-    }
-
-    .stock-symbol {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .stock-btn:active .stock-symbol {
-      opacity: 0.72;
-    }
-
-    .stock-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .stock-meta-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 1px;
-    }
-
-    .micro-pill {
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 1px 5px;
-      border-radius: 4px;
-      line-height: 1.3;
-    }
-
-    .micro-pill.bull {
-      color: var(--emerald-bright);
-      background: var(--emerald-bg);
-      border: 1px solid var(--emerald-border);
-    }
-
-    .micro-pill.bear {
-      color: var(--crimson-bright);
-      background: var(--crimson-bg);
-      border: 1px solid var(--crimson-border);
-    }
-
-    /* CMP + 1D % Change */
-    .cmp-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .cmp-price {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .chg-pill {
-      display: inline-flex;
-      align-items: center;
-      width: fit-content;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 1px 6px;
-      border-radius: 6px;
-    }
-
-    .chg-up {
-      color: var(--emerald-bright);
-      background: rgba(16, 185, 129, 0.11);
-    }
-
-    .chg-down {
-      color: var(--crimson-bright);
-      background: rgba(244, 63, 94, 0.11);
-    }
-
-    .chg-flat {
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.06);
-    }
-
-    /* Key Level Cell (Support / Resistance + Distance %) */
-    .level-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .level-price {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .level-tag {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 5px;
-      letter-spacing: 0.03em;
-    }
-
-    .level-tag.sup {
-      color: var(--emerald-bright);
-      background: var(--emerald-bg);
-    }
-
-    .level-tag.res {
-      color: var(--crimson-bright);
-      background: var(--crimson-bg);
-    }
-
-    .level-dist {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* POP (Probability of Profit) Radial Progress Ring */
-    .pop-cell {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 104px;
-    }
-
-    .pop-ring-wrap {
-      position: relative;
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-    }
-
-    .pop-ring {
-      width: 34px;
-      height: 34px;
-      transform: rotate(-90deg);
-    }
-
-    .pop-ring-bg {
-      fill: none;
-      stroke: rgba(255, 255, 255, 0.08);
-      stroke-width: 3.2;
-    }
-
-    .pop-ring-fg {
-      fill: none;
-      stroke-width: 3.2;
-      stroke-linecap: round;
-      stroke-dasharray: 88;
-      stroke-dashoffset: 88;
-      animation: popRingDraw 0.85s var(--ease-out) forwards;
-    }
-
-    .pop-ring-fg.high   { stroke: var(--emerald-bright); filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.55)); }
-    .pop-ring-fg.mid    { stroke: var(--cyan);           filter: drop-shadow(0 0 4px rgba(6, 182, 212, 0.5)); }
-    .pop-ring-fg.low    { stroke: var(--amber-bright);   filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.45)); }
-
-    @keyframes popRingDraw {
-      to { stroke-dashoffset: var(--pop-offset, 20); }
-    }
-
-    .pop-info {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .pop-val {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .pop-val.high { color: var(--emerald-bright); }
-    .pop-val.mid  { color: #22d3ee; }
-    .pop-val.low  { color: var(--amber-bright); }
-
-    .pop-sub {
-      font-size: 10px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    /* Conviction Cell (Tier Pill + Score + Shimmer Progress Bar) */
-    .conv-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 132px;
-    }
-
-    .conv-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .conv-tier {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-
-    .conv-tier.high {
-      color: var(--emerald-bright);
-      background: var(--emerald-bg);
-      border: 1px solid var(--emerald-border);
-    }
-
-    .conv-tier.strong {
-      color: #22d3ee;
-      background: rgba(6, 182, 212, 0.13);
-      border: 1px solid rgba(6, 182, 212, 0.34);
-    }
-
-    .conv-tier.moderate {
-      color: var(--amber-bright);
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-    }
-
-    .conv-score {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .conv-score strong {
-      color: var(--text-primary);
-    }
-
-    .conv-track {
-      position: relative;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .conv-fill {
-      position: relative;
-      height: 100%;
-      border-radius: 999px;
-      transform-origin: left center;
-      animation: barGrow 0.72s var(--ease-out) both;
-      overflow: hidden;
-    }
-
-    .conv-fill::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
-      transform: translateX(-100%);
-      animation: convShimmer 2.8s ease-in-out infinite;
-    }
-
-    @keyframes convShimmer {
-      0%, 60% { transform: translateX(-100%); }
-      100%    { transform: translateX(120%); }
-    }
-
-    .conv-fill.bullish {
-      background: linear-gradient(90deg, #059669, #34d399);
-      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
-    }
-
-    .conv-fill.bearish {
-      background: linear-gradient(90deg, #e11d48, #fb7185);
-      box-shadow: 0 0 10px rgba(244, 63, 94, 0.45);
-    }
-
-    @keyframes barGrow {
-      from { transform: scaleX(0); }
-      to   { transform: scaleX(1); }
-    }
-
-    .days-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 3px 8px;
-      border-radius: 7px;
-    }
-
-    /* Pills & Verdict Badges */
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      white-space: nowrap;
-    }
-
-    .pill-bullish {
-      color: var(--emerald-bright);
-      background: var(--emerald-bg);
-      border: 1px solid var(--emerald-border);
-    }
-
-    .pill-bearish {
-      color: var(--crimson-bright);
-      background: var(--crimson-bg);
-      border: 1px solid var(--crimson-border);
-    }
-
-    .pill-favor {
-      color: var(--emerald-bright);
-      background: var(--emerald-bg);
-      border: 1px solid var(--emerald-border);
-      box-shadow: 0 0 12px rgba(16, 185, 129, 0.14);
-    }
-
-    .pill-sideways {
-      color: var(--amber-bright);
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-    }
-
-    .pill-against {
-      color: var(--crimson-bright);
-      background: var(--crimson-bg);
-      border: 1px solid var(--crimson-border);
-      box-shadow: 0 0 12px rgba(244, 63, 94, 0.14);
-    }
-
-    /* ==========================================================================
-       VIEW 2: 30D RESULTS — KPI STRIP, FILTER BAR & BIDIRECTIONAL MOVE METER
-       ========================================================================== */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .kpi-card {
-      background: rgba(12, 12, 16, 0.86);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    .kpi-label {
-      font-size: 10.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-    }
-
-    .kpi-value {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-      line-height: 1.15;
-    }
-
-    .kpi-value.emerald { color: var(--emerald-bright); }
-    .kpi-value.crimson { color: var(--crimson-bright); }
-
-    .filter-scroll-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      margin-bottom: 14px;
-      padding-bottom: 2px;
-    }
-
-    .filter-scroll-wrap::-webkit-scrollbar {
-      display: none;
-    }
-
-    /* Call -> Now Price Flow (Stacks cleanly on mobile) */
-    .price-flow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-    }
-
-    .price-flow .entry {
-      color: var(--text-muted);
-    }
-
-    .price-flow .arrow {
-      color: var(--text-muted);
-      font-size: 11px;
-    }
-
-    .price-flow .now {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* Hero Bidirectional Stock Move Meter */
-    .move-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      min-width: 124px;
-    }
-
-    .move-text {
-      font-size: 13px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .move-text.favor { color: var(--emerald-bright); }
-    .move-text.sideways { color: var(--amber-bright); }
-    .move-text.against { color: var(--crimson-bright); }
-
-    .move-meter {
-      position: relative;
-      width: 108px;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .move-meter-center {
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: 1px;
-      background: rgba(255, 255, 255, 0.25);
-      z-index: 2;
-    }
-
-    .move-bar {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      border-radius: 999px;
-      animation: barGrow 0.65s var(--spring) both;
-    }
-
-    .move-bar.pos {
-      left: 50%;
-      transform-origin: left center;
-    }
-
-    .move-bar.neg {
-      right: 50%;
-      transform-origin: right center;
-    }
-
-    .move-bar.favor {
-      background: linear-gradient(90deg, #059669, #34d399);
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
-    }
-
-    .move-bar.sideways {
-      background: var(--amber-bright);
-    }
-
-    .move-bar.against {
-      background: linear-gradient(90deg, #e11d48, #fb7185);
-      box-shadow: 0 0 8px rgba(244, 63, 94, 0.5);
-    }
-
-    /* ==========================================================================
-       EMPTY STATE & FLOATING COPY TOAST
-       ========================================================================== */
-    .empty-state {
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(24px + var(--safe-bottom));
-      transform: translateX(-50%) translateY(24px) scale(0.95);
-      z-index: 300;
-      background: rgba(16, 16, 22, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(16, 185, 129, 0.42);
-      color: var(--text-primary);
-      padding: 10px 16px;
-      border-radius: var(--radius-pill);
-      font-size: 12.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85), 0 0 24px rgba(16, 185, 129, 0.16);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.32s var(--spring);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0) scale(1);
-    }
-
-    /* ==========================================================================
-       MOBILE BOTTOM NAVIGATION BAR (< 640px)
-       ========================================================================== */
-    .mobile-bottom-nav {
-      display: none;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 70;
-      background: rgba(6, 6, 9, 0.88);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid var(--border-subtle);
-      padding: 8px 16px calc(8px + var(--safe-bottom));
-    }
-
-    .mobile-nav-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      max-width: 420px;
-      margin: 0 auto;
-    }
-
-    .mobile-nav-btn {
-      appearance: none;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 10px 12px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .mobile-nav-btn.active {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.14);
-      color: var(--text-primary);
-    }
-
-    .mobile-nav-btn svg {
-      width: 16px;
-      height: 16px;
-    }
-
-    /* ==========================================================================
-       RESPONSIVE BREAKPOINTS (MOBILE-FIRST 360px - 430px)
-       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: var(--bg-pure); color: var(--text-primary); font-family: var(--font-sans); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; overflow-x: hidden; min-height: 100dvh; }
+    .tabular { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .aurora-layer { position: fixed; top: -140px; left: 50%; transform: translateX(-50%); width: min(1160px, 145vw); height: 360px; pointer-events: none; z-index: 0; filter: blur(78px); transition: opacity 0.75s ease; animation: auroraDrift 15s ease-in-out infinite alternate; }
+    .aurora-bullish { background: radial-gradient(ellipse 46% 58% at 32% 42%, rgba(16,185,129,0.24), transparent 72%), radial-gradient(ellipse 40% 50% at 72% 38%, rgba(52,211,153,0.13), transparent 70%); opacity: 0.85; }
+    .aurora-bearish { background: radial-gradient(ellipse 46% 58% at 68% 42%, rgba(244,63,94,0.24), transparent 72%), radial-gradient(ellipse 40% 50% at 28% 38%, rgba(251,113,133,0.13), transparent 70%); opacity: 0; }
+    .aurora-results { background: radial-gradient(ellipse 45% 55% at 35% 42%, rgba(6,182,212,0.20), transparent 72%), radial-gradient(ellipse 45% 55% at 70% 44%, rgba(99,102,241,0.20), transparent 72%); opacity: 0; }
+    body[data-theme="bullish"] .aurora-bullish { opacity: 0.85; } body[data-theme="bullish"] .aurora-bearish, body[data-theme="bullish"] .aurora-results { opacity: 0; }
+    body[data-theme="bearish"] .aurora-bearish { opacity: 0.85; } body[data-theme="bearish"] .aurora-bullish, body[data-theme="bearish"] .aurora-results { opacity: 0; }
+    body[data-theme="results"] .aurora-results { opacity: 0.88; } body[data-theme="results"] .aurora-bullish, body[data-theme="results"] .aurora-bearish { opacity: 0; }
+    @keyframes auroraDrift { 0% { transform: translateX(-52%) translateY(0) scale(1); } 50% { transform: translateX(-48%) translateY(12px) scale(1.04); } 100% { transform: translateX(-51%) translateY(-6px) scale(0.98); } }
+    .app-header { position: sticky; top: 0; z-index: 60; background: rgba(0,0,0,0.82); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--border-subtle); }
+    .header-inner { max-width: 1140px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(244,63,94,0.16)); border: 1px solid rgba(255,255,255,0.14); display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 0 22px rgba(16,185,129,0.14); }
+    .brand-title-wrap { display: flex; flex-direction: column; min-width: 0; }
+    .brand-name { font-size: 16px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-primary); display: flex; align-items: center; gap: 7px; line-height: 1.1; }
+    .brand-name .accent { color: var(--emerald); }
+    .version-badge { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; padding: 2px 6px; border-radius: var(--radius-pill); color: var(--emerald-bright); background: var(--emerald-bg); border: 1px solid var(--emerald-border); }
+    .demo-badge { display: none; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: var(--radius-pill); color: var(--amber-bright); background: var(--amber-bg); border: 1px solid var(--amber-border); white-space: nowrap; }
+    .demo-badge.visible { display: inline-flex; align-items: center; }
+    .live-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .live-meta-btn { appearance: none; border: none; background: transparent; padding: 0; cursor: pointer; font-family: inherit; text-align: left; }
+    .live-meta-btn:hover #lastUpdated { color: var(--text-primary); }
+    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); flex-shrink: 0; animation: pulseDot 2.2s ease-in-out infinite; }
+    .live-dot.refreshing { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.84); } }
+    .segmented { position: relative; display: inline-flex; align-items: center; padding: 3px; border-radius: 12px; background: rgba(255,255,255,0.045); border: 1px solid var(--border-subtle); gap: 2px; }
+    .segmented-indicator { position: absolute; top: 3px; bottom: 3px; left: 0; width: 0; border-radius: 9px; background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.14); pointer-events: none; transition: transform 0.36s var(--spring), width 0.32s var(--spring), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+    .segmented-indicator.tone-emerald { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.42); box-shadow: 0 0 16px rgba(16,185,129,0.20); }
+    .segmented-indicator.tone-crimson { background: rgba(244,63,94,0.16); border-color: rgba(244,63,94,0.42); box-shadow: 0 0 16px rgba(244,63,94,0.20); }
+    .seg-btn { position: relative; z-index: 1; appearance: none; border: none; background: transparent; color: var(--text-muted); font-family: var(--font-sans); font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 9px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; white-space: nowrap; transition: color 0.2s ease; }
+    .seg-btn:hover { color: var(--text-secondary); }
+    .seg-btn.active { color: var(--text-primary); }
+    .seg-btn.active[data-bias="bullish"], .seg-btn.active[data-filter="bullish"], .seg-btn.active[data-filter="favor"] { color: var(--emerald-bright); }
+    .seg-btn.active[data-bias="bearish"], .seg-btn.active[data-filter="bearish"], .seg-btn.active[data-filter="against"] { color: var(--crimson-bright); }
+    .seg-count { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.08); color: inherit; }
+    .app-main { position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; padding: 16px 16px calc(36px + var(--safe-bottom)); }
+    .page-view { display: none; opacity: 0; transform: translateY(8px); transition: opacity 0.26s var(--spring), transform 0.32s var(--spring); }
+    .page-view.active { display: block; } .page-view.visible { opacity: 1; transform: translateY(0); }
+    .search-row { margin-bottom: 14px; } .search-wrap { position: relative; z-index: 200; width: 100%; }
+    .search-input-box { position: relative; display: flex; align-items: center; width: 100%; }
+    .search-icon { position: absolute; left: 14px; width: 16px; height: 16px; color: var(--text-muted); pointer-events: none; }
+    .search-input { width: 100%; height: 44px; padding: 0 46px 0 42px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 13px; color: var(--text-primary); font-family: var(--font-sans); font-size: 14px; font-weight: 500; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus { border-color: rgba(255,255,255,0.26); background: #0d0d12; box-shadow: 0 0 0 3px rgba(255,255,255,0.05); }
+    .search-clear { position: absolute; right: 6px; width: 34px; height: 34px; border-radius: 9px; border: none; background: transparent; color: var(--text-muted); display: none; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; }
+    .search-clear.visible { display: flex; }
+    .search-dropdown { position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 9999; background: var(--bg-dropdown); border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,0.96); max-height: 270px; overflow-y: auto; padding: 6px; display: none; opacity: 0; transform: translateY(-6px); transition: opacity 0.16s ease, transform 0.22s var(--spring); }
+    .search-dropdown.open { display: block; opacity: 1; transform: translateY(0); }
+    .suggestion-item { width: 100%; border: none; border-radius: 10px; background: transparent; color: var(--text-primary); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; cursor: pointer; text-align: left; }
+    .suggestion-item:hover { background: rgba(255,255,255,0.07); }
+    .suggestion-left { min-width: 0; flex: 1; overflow: hidden; display: flex; flex-direction: column; gap: 1px; }
+    .suggestion-symbol { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .suggestion-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .suggestion-right { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+    .suggestion-cmp { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+    .signals-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .bias-hint { font-size: 12px; color: var(--text-muted); display: inline-flex; align-items: center; gap: 7px; }
+    .bias-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); flex-shrink: 0; }
+    .bias-dot.bearish { background: var(--crimson); box-shadow: 0 0 10px var(--crimson); }
+    .table-shell { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,0.72); }
+    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table.data-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 620px; text-align: left; }
+    table.data-table thead th { position: sticky; top: 0; z-index: 15; background: #0b0b0f; color: var(--text-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; padding: 12px 14px; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; user-select: none; }
+    table.data-table thead th.sortable { cursor: pointer; }
+    table.data-table thead th.sorted { color: var(--text-primary); }
+    .sort-arrow { display: inline-block; margin-left: 4px; font-size: 10px; opacity: 0.4; }
+    th.sorted .sort-arrow { opacity: 1; color: var(--emerald-bright); }
+    body[data-theme="bearish"] th.sorted .sort-arrow { color: var(--crimson-bright); }
+    table.data-table th.col-sticky, table.data-table td.col-sticky { position: sticky; left: 0; background: var(--bg-sticky); box-shadow: 8px 0 16px -8px rgba(0,0,0,0.96); border-right: 1px solid rgba(255,255,255,0.05); }
+    table.data-table thead th.col-sticky { z-index: 25; background: #0b0b0f; } table.data-table tbody td.col-sticky { z-index: 10; }
+    table.data-table tbody tr { animation: fadeSlideUp 0.42s var(--spring) both; animation-delay: calc(var(--row-idx, 0) * 28ms); }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    table.data-table tbody td { padding: 13px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); vertical-align: middle; white-space: nowrap; }
+    table.data-table tbody tr:last-child td { border-bottom: none; }
+    table.data-table tbody tr:hover td { background-color: rgba(255,255,255,0.032); }
+    table.data-table tbody tr:hover td.col-sticky { background-color: #101015; }
+    @keyframes rowPulse { 0% { background-color: rgba(52,211,153,0.26); } 60% { background-color: rgba(52,211,153,0.10); } 100% { background-color: transparent; } }
+    tr.row-highlight td { animation: rowPulse 1.5s ease-out; } tr.row-highlight td.col-sticky { background-color: #0e1d18; }
+    .stock-btn { appearance: none; border: none; background: transparent; padding: 0; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; min-width: 112px; max-width: 162px; }
+    .stock-symbol { font-size: 13.5px; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stock-sub { font-size: 11px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stock-meta-row { display: inline-flex; align-items: center; gap: 5px; margin-top: 1px; max-width: 100%; }
+    .micro-pill { font-size: 9px; font-weight: 800; letter-spacing: 0.04em; padding: 1px 5px; border-radius: 4px; flex-shrink: 0; }
+    .micro-pill.bull { color: var(--emerald-bright); background: var(--emerald-bg); border: 1px solid var(--emerald-border); }
+    .micro-pill.bear { color: var(--crimson-bright); background: var(--crimson-bg); border: 1px solid var(--crimson-border); }
+    .micro-pill.new { color: #22d3ee; background: rgba(6,182,212,0.14); border: 1px solid rgba(6,182,212,0.36); }
+    .cmp-cell { display: flex; flex-direction: column; gap: 3px; }
+    .cmp-price { font-size: 13.5px; font-weight: 600; }
+    .chg-pill { display: inline-flex; width: fit-content; font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 6px; }
+    .chg-up { color: var(--emerald-bright); background: rgba(16,185,129,0.11); } .chg-down { color: var(--crimson-bright); background: rgba(244,63,94,0.11); } .chg-flat { color: var(--text-secondary); background: rgba(255,255,255,0.06); }
+    .level-cell { display: flex; flex-direction: column; gap: 2px; }
+    .level-price { font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+    .level-tag { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 5px; }
+    .level-tag.sup { color: var(--emerald-bright); background: var(--emerald-bg); } .level-tag.res { color: var(--crimson-bright); background: var(--crimson-bg); }
+    .level-dist { font-size: 11px; color: var(--text-muted); }
+    .pop-cell { display: inline-flex; align-items: center; gap: 9px; min-width: 104px; }
+    .pop-ring-wrap { position: relative; width: 34px; height: 34px; flex-shrink: 0; }
+    .pop-ring { width: 34px; height: 34px; transform: rotate(-90deg); }
+    .pop-ring-bg { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 3.2; }
+    .pop-ring-fg { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 88; stroke-dashoffset: 88; animation: popRingDraw 0.85s var(--ease-out) forwards; }
+    .pop-ring-fg.high { stroke: var(--emerald-bright); } .pop-ring-fg.mid { stroke: var(--cyan); } .pop-ring-fg.low { stroke: var(--amber-bright); }
+    @keyframes popRingDraw { to { stroke-dashoffset: var(--pop-offset, 20); } }
+    .pop-info { display: flex; flex-direction: column; gap: 1px; }
+    .pop-val { font-size: 13.5px; font-weight: 700; line-height: 1.15; }
+    .pop-val.high { color: var(--emerald-bright); } .pop-val.mid { color: #22d3ee; } .pop-val.low { color: var(--amber-bright); }
+    .pop-sub { font-size: 10px; color: var(--text-muted); }
+    .conv-cell { display: flex; flex-direction: column; gap: 6px; min-width: 132px; }
+    .conv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .conv-tier { font-size: 10px; font-weight: 800; letter-spacing: 0.05em; padding: 2px 7px; border-radius: 6px; }
+    .conv-tier.high { color: var(--emerald-bright); background: var(--emerald-bg); border: 1px solid var(--emerald-border); }
+    .conv-tier.strong { color: #22d3ee; background: rgba(6,182,212,0.13); border: 1px solid rgba(6,182,212,0.34); }
+    .conv-tier.moderate { color: var(--amber-bright); background: var(--amber-bg); border: 1px solid var(--amber-border); }
+    .conv-score { font-size: 12px; font-weight: 700; color: var(--text-secondary); } .conv-score strong { color: var(--text-primary); }
+    .conv-track { position: relative; height: 5px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .conv-fill { position: relative; height: 100%; border-radius: 999px; transform-origin: left center; animation: barGrow 0.72s var(--ease-out) both; overflow: hidden; }
+    .conv-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent); transform: translateX(-100%); animation: convShimmer 2.8s ease-in-out infinite; }
+    @keyframes convShimmer { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(120%); } }
+    .conv-fill.bullish { background: linear-gradient(90deg, #059669, #34d399); }
+    .conv-fill.bearish { background: linear-gradient(90deg, #e11d48, #fb7185); }
+    @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .days-pill { display: inline-flex; font-size: 12px; font-weight: 600; color: var(--text-secondary); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 3px 8px; border-radius: 7px; }
+    .pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.03em; padding: 4px 9px; border-radius: var(--radius-pill); white-space: nowrap; }
+    .pill-bullish, .pill-favor { color: var(--emerald-bright); background: var(--emerald-bg); border: 1px solid var(--emerald-border); }
+    .pill-bearish, .pill-against { color: var(--crimson-bright); background: var(--crimson-bg); border: 1px solid var(--crimson-border); }
+    .pill-sideways { color: var(--amber-bright); background: var(--amber-bg); border: 1px solid var(--amber-border); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-card { background: rgba(12,12,16,0.86); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 13px 15px; display: flex; flex-direction: column; gap: 4px; }
+    .kpi-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .kpi-value { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+    .kpi-value.emerald { color: var(--emerald-bright); } .kpi-value.crimson { color: var(--crimson-bright); }
+    .filter-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-bottom: 14px; padding-bottom: 2px; }
+    .filter-scroll-wrap::-webkit-scrollbar { display: none; }
+    .price-flow { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; }
+    .price-flow .entry, .price-flow .arrow { color: var(--text-muted); } .price-flow .now { color: var(--text-primary); font-weight: 600; }
+    .move-cell { display: flex; flex-direction: column; gap: 5px; min-width: 124px; }
+    .move-text { font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+    .move-text.favor { color: var(--emerald-bright); } .move-text.sideways { color: var(--amber-bright); } .move-text.against { color: var(--crimson-bright); }
+    .move-meter { position: relative; width: 108px; height: 5px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; }
+    .move-meter-center { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,0.25); z-index: 2; }
+    .move-bar { position: absolute; top: 0; bottom: 0; border-radius: 999px; animation: barGrow 0.65s var(--spring) both; }
+    .move-bar.pos { left: 50%; transform-origin: left center; } .move-bar.neg { right: 50%; transform-origin: right center; }
+    .move-bar.favor { background: linear-gradient(90deg, #059669, #34d399); } .move-bar.sideways { background: var(--amber-bright); } .move-bar.against { background: linear-gradient(90deg, #e11d48, #fb7185); }
+    .empty-state { padding: 40px 20px; text-align: center; color: var(--text-muted); font-size: 13px; }
+    .toast { position: fixed; left: 50%; bottom: calc(24px + var(--safe-bottom)); transform: translateX(-50%) translateY(24px) scale(0.95); z-index: 300; background: rgba(16,16,22,0.94); border: 1px solid rgba(16,185,129,0.42); color: var(--text-primary); padding: 10px 16px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.32s var(--spring); }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    .mobile-bottom-nav { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: rgba(6,6,9,0.88); backdrop-filter: blur(20px); border-top: 1px solid var(--border-subtle); padding: 8px 16px calc(8px + var(--safe-bottom)); }
+    .mobile-nav-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 420px; margin: 0 auto; }
+    .mobile-nav-btn { appearance: none; border: 1px solid transparent; background: transparent; color: var(--text-muted); font-family: inherit; font-size: 12.5px; font-weight: 600; padding: 10px 12px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 7px; cursor: pointer; }
+    .mobile-nav-btn.active { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.14); color: var(--text-primary); }
+    .mobile-nav-btn svg { width: 16px; height: 16px; }
     @media (max-width: 639px) {
-      .header-nav-desktop {
-        display: none;
-      }
-
-      .mobile-bottom-nav {
-        display: block;
-      }
-
-      .app-main {
-        padding: 14px 12px calc(88px + var(--safe-bottom));
-      }
-
-      .toast {
-        bottom: calc(82px + var(--safe-bottom));
-      }
-
-      .kpi-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-
-      .kpi-card {
-        padding: 11px 12px;
-      }
-
-      .kpi-value {
-        font-size: 19px;
-      }
-
-      .signals-bar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-      }
-
-      .signals-bar .segmented {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .signals-bar .seg-btn {
-        justify-content: center;
-      }
-
-      .price-flow {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1px;
-      }
-
-      .price-flow .arrow {
-        display: none;
-      }
-
-      table.data-table th,
-      table.data-table td {
-        padding: 11px 11px;
-      }
+      .header-nav-desktop { display: none; } .mobile-bottom-nav { display: block; }
+      .app-main { padding: 14px 12px calc(88px + var(--safe-bottom)); } .toast { bottom: calc(82px + var(--safe-bottom)); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; } .kpi-card { padding: 11px 12px; } .kpi-value { font-size: 19px; }
+      .signals-bar { flex-direction: column; align-items: stretch; gap: 8px; }
+      .signals-bar .segmented { width: 100%; display: grid; grid-template-columns: 1fr 1fr; } .signals-bar .seg-btn { justify-content: center; }
+      .price-flow { flex-direction: column; align-items: flex-start; gap: 1px; } .price-flow .arrow, .suggestion-cmp { display: none; }
+      table.data-table th, table.data-table td { padding: 11px 11px; }
     }
   </style>
 </head>
 <body data-theme="bullish">
-  <!-- Dynamic Ambient Aurora Layers -->
   <div class="aurora-layer aurora-bullish" aria-hidden="true"></div>
   <div class="aurora-layer aurora-bearish" aria-hidden="true"></div>
   <div class="aurora-layer aurora-results" aria-hidden="true"></div>
-
-  <!-- Sticky Compact Header -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-          </svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
         </div>
         <div class="brand-title-wrap">
-          <div class="brand-name">
-            Pulse<span class="accent">F&amp;O</span>
-            <span class="version-badge">v8</span>
-            <span id="demoBadge" class="demo-badge">Demo Data</span>
-          </div>
-          <div class="live-meta">
-            <span class="live-dot" aria-hidden="true"></span>
+          <div class="brand-name">Pulse<span class="accent">F&amp;O</span><span class="version-badge">v8</span><span id="demoBadge" class="demo-badge">Demo Data</span></div>
+          <button type="button" id="refreshBtn" class="live-meta live-meta-btn" title="Tap to refresh latest 30m scan">
+            <span class="live-dot" id="liveDot" aria-hidden="true"></span>
             <span id="lastUpdated">Loading scan…</span>
-          </div>
+          </button>
         </div>
       </div>
-
-      <!-- Desktop Top Navigation -->
       <nav class="segmented header-nav-desktop" id="pageSwitcher" aria-label="Primary Navigation">
         <div class="segmented-indicator" aria-hidden="true"></div>
         <button type="button" class="seg-btn active" data-page="signals">Signals</button>
@@ -1462,104 +214,48 @@
       </nav>
     </div>
   </header>
-
-  <!-- Main Content -->
   <main class="app-main">
-    <!-- Zero-Overlap Global Search Bar -->
     <div class="search-row">
       <div class="search-wrap" id="searchWrap">
         <div class="search-input-box">
-          <input
-            type="text"
-            id="stockSearch"
-            class="search-input"
-            placeholder="Search F&amp;O stock…"
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="off"
-            spellcheck="false"
-            aria-label="Search F&O stock"
-            aria-autocomplete="list"
-            aria-controls="searchDropdown"
-          />
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
+          <input type="text" id="stockSearch" class="search-input" placeholder="Search F&amp;O stock…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
           <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">&times;</button>
         </div>
         <div id="searchDropdown" class="search-dropdown" role="listbox"></div>
       </div>
     </div>
-
-    <!-- =====================================================================
-         VIEW 1: SIGNALS (TODAY'S BULLISH & BEARISH STOCKS — TABLE VIEW ONLY)
-         ===================================================================== -->
-    <section id="page-signals" class="page-view active visible" aria-label="Today's Signals">
+    <section id="page-signals" class="page-view active visible">
       <div class="signals-bar">
-        <div class="segmented" id="biasSwitcher" role="tablist" aria-label="Signal Bias">
+        <div class="segmented" id="biasSwitcher" role="tablist">
           <div class="segmented-indicator tone-emerald" aria-hidden="true"></div>
-          <button type="button" class="seg-btn active" data-bias="bullish" role="tab" aria-selected="true">
-            <span>Bullish</span>
-            <span class="seg-count" id="cntBull">0</span>
-          </button>
-          <button type="button" class="seg-btn" data-bias="bearish" role="tab" aria-selected="false">
-            <span>Bearish</span>
-            <span class="seg-count" id="cntBear">0</span>
-          </button>
+          <button type="button" class="seg-btn active" data-bias="bullish" role="tab" aria-selected="true"><span>Bullish</span><span class="seg-count" id="cntBull">0</span></button>
+          <button type="button" class="seg-btn" data-bias="bearish" role="tab" aria-selected="false"><span>Bearish</span><span class="seg-count" id="cntBear">0</span></button>
         </div>
-
-        <div class="bias-hint">
-          <span class="bias-dot" id="biasDot" aria-hidden="true"></span>
-          <span id="biasHintText">Put Selling (PE) Bias · Tap stock to copy</span>
-        </div>
+        <div class="bias-hint"><span class="bias-dot" id="biasDot" aria-hidden="true"></span><span id="biasHintText">Strong uptrend setups · Pick your own OTM Put strike below Support</span></div>
       </div>
-
-      <div class="table-shell">
-        <div class="table-scroll">
-          <table class="data-table" id="signalsTable">
-            <thead>
-              <tr>
-                <th class="col-sticky sortable" data-s-sort="symbol">Stock <span class="sort-arrow">⇅</span></th>
-                <th class="sortable" data-s-sort="cmp">CMP <span class="sort-arrow">⇅</span></th>
-                <th id="keyLevelHeader">Key Support</th>
-                <th class="sortable" data-s-sort="pop">POP <span class="sort-arrow">⇅</span></th>
-                <th class="sortable sorted" data-s-sort="conviction">Conviction <span class="sort-arrow">▼</span></th>
-              </tr>
-            </thead>
-            <tbody id="signalsTbody"></tbody>
-          </table>
-        </div>
-      </div>
+      <div class="table-shell"><div class="table-scroll">
+        <table class="data-table" id="signalsTable">
+          <thead><tr>
+            <th class="col-sticky sortable" data-s-sort="symbol">Stock <span class="sort-arrow">⇅</span></th>
+            <th class="sortable" data-s-sort="cmp">CMP <span class="sort-arrow">⇅</span></th>
+            <th id="keyLevelHeader">Key Support</th>
+            <th class="sortable" data-s-sort="pop">POP <span class="sort-arrow">⇅</span></th>
+            <th class="sortable sorted" data-s-sort="conviction">Conviction <span class="sort-arrow">▼</span></th>
+          </tr></thead>
+          <tbody id="signalsTbody"></tbody>
+        </table>
+      </div></div>
     </section>
-
-    <!-- =====================================================================
-         VIEW 2: 30D RESULTS (PAST 30 DAYS STOCK MOVE TRACKER)
-         ===================================================================== -->
-    <section id="page-results" class="page-view" aria-label="30-Day Results">
-      <!-- 4 Compact Animated KPI Cards -->
+    <section id="page-results" class="page-view">
       <div class="kpi-grid">
-        <div class="kpi-card">
-          <span class="kpi-label">Calls Tracked</span>
-          <span class="kpi-value tabular" id="kpiCalls">0</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">In Favor %</span>
-          <span class="kpi-value emerald tabular" id="kpiAccuracy">0%</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Avg Bullish Move</span>
-          <span class="kpi-value emerald tabular" id="kpiAvgBull">+0.0%</span>
-        </div>
-        <div class="kpi-card">
-          <span class="kpi-label">Avg Bearish Move</span>
-          <span class="kpi-value crimson tabular" id="kpiAvgBear">-0.0%</span>
-        </div>
+        <div class="kpi-card"><span class="kpi-label">Calls Tracked</span><span class="kpi-value tabular" id="kpiCalls">0</span></div>
+        <div class="kpi-card"><span class="kpi-label">In Favor %</span><span class="kpi-value emerald tabular" id="kpiAccuracy">0%</span></div>
+        <div class="kpi-card"><span class="kpi-label">Avg Bullish Move</span><span class="kpi-value emerald tabular" id="kpiAvgBull">+0.0%</span></div>
+        <div class="kpi-card"><span class="kpi-label">Avg Bearish Move</span><span class="kpi-value crimson tabular" id="kpiAvgBear">-0.0%</span></div>
       </div>
-
-      <!-- Spring-Sliding Filter Bar -->
       <div class="filter-scroll-wrap">
-        <div class="segmented" id="resultsFilterBar" role="tablist" aria-label="Results Filter">
+        <div class="segmented" id="resultsFilterBar" role="tablist">
           <div class="segmented-indicator" aria-hidden="true"></div>
           <button type="button" class="seg-btn active" data-filter="all">All</button>
           <button type="button" class="seg-btn" data-filter="bullish">Bullish</button>
@@ -1568,928 +264,278 @@
           <button type="button" class="seg-btn" data-filter="against">Against</button>
         </div>
       </div>
-
-      <!-- 30D Results Table -->
-      <div class="table-shell">
-        <div class="table-scroll">
-          <table class="data-table" id="resultsTable">
-            <thead>
-              <tr>
-                <th class="col-sticky">Stock</th>
-                <th>Call &rarr; Now</th>
-                <th>Stock Move</th>
-                <th>Days</th>
-                <th>Outcome</th>
-              </tr>
-            </thead>
-            <tbody id="resultsTbody"></tbody>
-          </table>
-        </div>
-      </div>
+      <div class="table-shell"><div class="table-scroll">
+        <table class="data-table" id="resultsTable">
+          <thead><tr><th class="col-sticky">Stock</th><th>Call &rarr; Now</th><th>Stock Move</th><th>Days</th><th>Outcome</th></tr></thead>
+          <tbody id="resultsTbody"></tbody>
+        </table>
+      </div></div>
     </section>
   </main>
-
-  <!-- Mobile Bottom Navigation Bar (< 640px) -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
     <div class="mobile-nav-inner">
-      <button type="button" class="mobile-nav-btn active" data-page="signals">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
-        </svg>
-        <span>Signals</span>
-      </button>
-      <button type="button" class="mobile-nav-btn" data-page="results">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 3v18h18"></path>
-          <path d="M18 9l-5 5-4-4-3 3"></path>
-        </svg>
-        <span>30D Results</span>
-      </button>
+      <button type="button" class="mobile-nav-btn active" data-page="signals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg><span>Signals</span></button>
+      <button type="button" class="mobile-nav-btn" data-page="results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M18 9l-5 5-4-4-3 3"></path></svg><span>30D Results</span></button>
     </div>
   </nav>
-
-  <!-- Floating Copy Toast -->
-  <div id="toast" class="toast" role="status" aria-live="polite">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="20 6 9 17 4 12"></polyline>
-    </svg>
-    <span id="toastText">Copied</span>
-  </div>
-
+  <div id="toast" class="toast" role="status" aria-live="polite"><span id="toastText">Copied</span></div>
   <script>
     (() => {
       'use strict';
-
-      /* ========================================================================
-         APPLICATION STATE
-         ======================================================================== */
-      const state = {
-        page: 'signals',          // 'signals' | 'results'
-        bias: 'bullish',          // 'bullish' | 'bearish'
-        resultsFilter: 'all',     // 'all' | 'bullish' | 'bearish' | 'favor' | 'against'
-        searchQuery: '',
-        highlightSymbol: null,
-        isDemo: false,
-        updatedAt: '',
-
-        bullish: [],
-        bearish: [],
-        allStocksMap: {},
-        history30d: [],
-
-        signalsSort: { key: 'conviction', dir: 'desc' }
-      };
-
-      /* ========================================================================
-         REALISTIC LATE-DECEMBER 2026 NSE F&O DEMO DATA
-         ======================================================================== */
+      const AUTO_REFRESH_MS = 5 * 60 * 1000, STALE_TAB_MS = 2 * 60 * 1000, DAY_MS = 86400000;
+      let lastFetchAt = 0, isFetching = false, highlightTimer = null, toastTimer = null;
+      const state = { page: 'signals', bias: 'bullish', resultsFilter: 'all', searchQuery: '', highlightSymbol: null, isDemo: false, updatedAt: '', bullish: [], bearish: [], allStocksMap: {}, history30d: [], signalsSort: { key: 'conviction', dir: 'desc' } };
+      const esc = (v) => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      const deriveConvictionLabel = (s) => s >= 85 ? 'HIGH' : s >= 72 ? 'STRONG' : 'MODERATE';
       function buildDemoPicks() {
         const bullish = [
-          { symbol: 'SUNPHARMA',  name: 'Sun Pharmaceutical',  sector: 'Pharma',       cmp: 2130.50, chg_pct:  1.84, key_level: 2040, pop: 86, conviction: 93 },
-          { symbol: 'BSE',        name: 'BSE Ltd',             sector: 'Capital Mkts', cmp: 4300.80, chg_pct:  2.45, key_level: 4080, pop: 82, conviction: 91 },
-          { symbol: 'ICICIBANK',  name: 'ICICI Bank',          sector: 'Banking',      cmp: 1630.00, chg_pct:  1.12, key_level: 1580, pop: 88, conviction: 89 },
-          { symbol: 'BEL',        name: 'Bharat Electronics',  sector: 'Defence',      cmp:  421.75, chg_pct:  1.95, key_level:  405, pop: 81, conviction: 88 },
-          { symbol: 'HDFCBANK',   name: 'HDFC Bank',           sector: 'Banking',      cmp:  859.80, chg_pct:  0.76, key_level:  835, pop: 85, conviction: 86 },
-          { symbol: 'M&M',        name: 'Mahindra & Mahindra', sector: 'Auto',         cmp: 3185.00, chg_pct:  1.48, key_level: 3040, pop: 79, conviction: 85 },
-          { symbol: 'TRENT',      name: 'Trent Ltd',           sector: 'Retail',       cmp: 7420.00, chg_pct:  1.62, key_level: 7090, pop: 75, conviction: 83 },
-          { symbol: 'BAJFINANCE', name: 'Bajaj Finance',       sector: 'NBFC',         cmp: 7180.50, chg_pct:  0.94, key_level: 6910, pop: 77, conviction: 80 },
-          { symbol: 'LT',         name: 'Larsen & Toubro',     sector: 'Infra',        cmp: 4220.00, chg_pct:  0.92, key_level: 4090, pop: 73, conviction: 76 },
-          { symbol: 'TITAN',      name: 'Titan Company',       sector: 'Consumer',     cmp: 4776.00, chg_pct:  1.15, key_level: 4620, pop: 67, conviction: 71 }
+          { symbol: 'SUNPHARMA', name: 'Sun Pharmaceutical', sector: 'Pharma', cmp: 2130.5, chg_pct: 1.84, key_level: 2040, pop: 86, conviction: 93, is_new: false, added_at: '' },
+          { symbol: 'BSE', name: 'BSE Ltd', sector: 'Capital Mkts', cmp: 4300.8, chg_pct: 2.45, key_level: 4080, pop: 82, conviction: 91, is_new: true, added_at: '10:30' },
+          { symbol: 'ICICIBANK', name: 'ICICI Bank', sector: 'Banking', cmp: 1630, chg_pct: 1.12, key_level: 1580, pop: 88, conviction: 89, is_new: false, added_at: '' },
+          { symbol: 'BEL', name: 'Bharat Electronics', sector: 'Defence', cmp: 421.75, chg_pct: 1.95, key_level: 405, pop: 81, conviction: 88, is_new: false, added_at: '' },
+          { symbol: 'HDFCBANK', name: 'HDFC Bank', sector: 'Banking', cmp: 859.8, chg_pct: 0.76, key_level: 835, pop: 85, conviction: 86, is_new: false, added_at: '' },
+          { symbol: 'M&M', name: 'Mahindra & Mahindra', sector: 'Auto', cmp: 3185, chg_pct: 1.48, key_level: 3040, pop: 79, conviction: 85, is_new: false, added_at: '' },
+          { symbol: 'TRENT', name: 'Trent Ltd', sector: 'Retail', cmp: 7420, chg_pct: 1.62, key_level: 7090, pop: 75, conviction: 83, is_new: false, added_at: '' },
+          { symbol: 'BAJFINANCE', name: 'Bajaj Finance', sector: 'NBFC', cmp: 7180.5, chg_pct: 0.94, key_level: 6910, pop: 77, conviction: 80, is_new: false, added_at: '' },
+          { symbol: 'LT', name: 'Larsen & Toubro', sector: 'Infra', cmp: 4220, chg_pct: 0.92, key_level: 4090, pop: 73, conviction: 76, is_new: false, added_at: '' },
+          { symbol: 'TITAN', name: 'Titan Company', sector: 'Consumer', cmp: 4776, chg_pct: 1.15, key_level: 4620, pop: 67, conviction: 71, is_new: false, added_at: '' }
         ].map((s) => ({ ...s, bias: 'bullish', conviction_label: deriveConvictionLabel(s.conviction) }));
-
         const bearish = [
-          { symbol: 'BHARTIARTL', name: 'Bharti Airtel',       sector: 'Telecom',      cmp: 1940.00, chg_pct: -1.42, key_level: 2010, pop: 84, conviction: 91 },
-          { symbol: 'RELIANCE',   name: 'Reliance Industries', sector: 'Oil & Gas',    cmp: 1228.80, chg_pct: -1.18, key_level: 1275, pop: 86, conviction: 89 },
-          { symbol: 'INDUSINDBK', name: 'IndusInd Bank',       sector: 'Banking',      cmp:  964.50, chg_pct: -2.18, key_level: 1015, pop: 83, conviction: 88 },
-          { symbol: 'ASIANPAINT', name: 'Asian Paints',        sector: 'Paints',       cmp: 2342.00, chg_pct: -1.35, key_level: 2445, pop: 80, conviction: 86 },
-          { symbol: 'TATAMOTORS', name: 'Tata Motors',         sector: 'Auto',         cmp:  748.20, chg_pct: -1.64, key_level:  785, pop: 76, conviction: 84 },
-          { symbol: 'INFY',       name: 'Infosys Ltd',         sector: 'IT Services',  cmp: 1083.50, chg_pct: -1.55, key_level: 1130, pop: 78, conviction: 81 },
-          { symbol: 'BANDHANBNK', name: 'Bandhan Bank',        sector: 'Banking',      cmp:  162.40, chg_pct: -1.90, key_level:  172, pop: 72, conviction: 77 },
-          { symbol: 'HINDUNILVR', name: 'Hindustan Unilever',  sector: 'FMCG',         cmp: 2125.00, chg_pct: -0.82, key_level: 2200, pop: 66, conviction: 70 }
+          { symbol: 'BHARTIARTL', name: 'Bharti Airtel', sector: 'Telecom', cmp: 1940, chg_pct: -1.42, key_level: 2010, pop: 84, conviction: 91, is_new: false, added_at: '' },
+          { symbol: 'RELIANCE', name: 'Reliance Industries', sector: 'Oil & Gas', cmp: 1228.8, chg_pct: -1.18, key_level: 1275, pop: 86, conviction: 89, is_new: false, added_at: '' },
+          { symbol: 'INDUSINDBK', name: 'IndusInd Bank', sector: 'Banking', cmp: 964.5, chg_pct: -2.18, key_level: 1015, pop: 83, conviction: 88, is_new: true, added_at: '11:00' },
+          { symbol: 'ASIANPAINT', name: 'Asian Paints', sector: 'Paints', cmp: 2342, chg_pct: -1.35, key_level: 2445, pop: 80, conviction: 86, is_new: false, added_at: '' },
+          { symbol: 'TMPV', name: 'Tata Motors PV', sector: 'Auto', cmp: 748.2, chg_pct: -1.64, key_level: 785, pop: 76, conviction: 84, is_new: false, added_at: '' },
+          { symbol: 'INFY', name: 'Infosys Ltd', sector: 'IT Services', cmp: 1083.5, chg_pct: -1.55, key_level: 1130, pop: 78, conviction: 81, is_new: false, added_at: '' },
+          { symbol: 'BANDHANBNK', name: 'Bandhan Bank', sector: 'Banking', cmp: 162.4, chg_pct: -1.9, key_level: 172, pop: 72, conviction: 77, is_new: false, added_at: '' },
+          { symbol: 'HINDUNILVR', name: 'Hindustan Unilever', sector: 'FMCG', cmp: 2125, chg_pct: -0.82, key_level: 2200, pop: 66, conviction: 70, is_new: false, added_at: '' }
         ].map((s) => ({ ...s, bias: 'bearish', conviction_label: deriveConvictionLabel(s.conviction) }));
-
-        return {
-          version: 'v8',
-          updated_at: '27 Dec 2026 · 09:15 IST',
-          bullish,
-          bearish
-        };
+        return { version: 'v8', updated_at: '29 Dec 2026 · 12:30 IST', bullish, bearish };
       }
-
       function buildDemoHistory() {
         return [
-          { date: '2026-12-23', symbol: 'SUNPHARMA',  bias: 'bullish', call_price: 1995.00, now_price: 2130.50 },
-          { date: '2026-12-22', symbol: 'INDUSINDBK', bias: 'bearish', call_price: 1038.00, now_price:  964.50 },
-          { date: '2026-12-20', symbol: 'BSE',        bias: 'bullish', call_price: 3920.00, now_price: 4300.80 },
-          { date: '2026-12-19', symbol: 'RELIANCE',   bias: 'bearish', call_price: 1318.00, now_price: 1228.80 },
-          { date: '2026-12-17', symbol: 'BHARTIARTL', bias: 'bearish', call_price: 2085.00, now_price: 1940.00 },
-          { date: '2026-12-16', symbol: 'BEL',        bias: 'bullish', call_price:  396.00, now_price:  421.75 },
-          { date: '2026-12-15', symbol: 'ADANIENT',   bias: 'bearish', call_price: 2210.00, now_price: 2310.60 },
-          { date: '2026-12-13', symbol: 'ICICIBANK',  bias: 'bullish', call_price: 1554.00, now_price: 1630.00 },
-          { date: '2026-12-11', symbol: 'HDFCBANK',   bias: 'bullish', call_price:  852.00, now_price:  859.80 },
-          { date: '2026-12-10', symbol: 'INFY',       bias: 'bearish', call_price: 1152.00, now_price: 1083.50 },
-          { date: '2026-12-08', symbol: 'SBIN',       bias: 'bullish', call_price: 1135.00, now_price: 1092.00 },
-          { date: '2026-12-06', symbol: 'M&M',        bias: 'bullish', call_price: 3010.00, now_price: 3185.00 },
-          { date: '2026-12-04', symbol: 'ASIANPAINT', bias: 'bearish', call_price: 2358.00, now_price: 2342.00 },
-          { date: '2026-12-02', symbol: 'TATAMOTORS', bias: 'bearish', call_price:  804.00, now_price:  748.20 },
-          { date: '2026-11-30', symbol: 'LT',         bias: 'bullish', call_price: 4015.00, now_price: 4220.00 }
+          { date: '2026-12-23', symbol: 'SUNPHARMA', bias: 'bullish', call_price: 1995, now_price: 2130.5 },
+          { date: '2026-12-22', symbol: 'INDUSINDBK', bias: 'bearish', call_price: 1038, now_price: 964.5 },
+          { date: '2026-12-20', symbol: 'BSE', bias: 'bullish', call_price: 3920, now_price: 4300.8 },
+          { date: '2026-12-19', symbol: 'RELIANCE', bias: 'bearish', call_price: 1318, now_price: 1228.8 },
+          { date: '2026-12-17', symbol: 'BHARTIARTL', bias: 'bearish', call_price: 2085, now_price: 1940 },
+          { date: '2026-12-16', symbol: 'BEL', bias: 'bullish', call_price: 396, now_price: 421.75 },
+          { date: '2026-12-15', symbol: 'ADANIENT', bias: 'bearish', call_price: 2210, now_price: 2310.6 },
+          { date: '2026-12-13', symbol: 'ICICIBANK', bias: 'bullish', call_price: 1554, now_price: 1630 },
+          { date: '2026-12-11', symbol: 'HDFCBANK', bias: 'bullish', call_price: 852, now_price: 859.8 },
+          { date: '2026-12-10', symbol: 'INFY', bias: 'bearish', call_price: 1152, now_price: 1083.5 },
+          { date: '2026-12-08', symbol: 'SBIN', bias: 'bullish', call_price: 1135, now_price: 1092 },
+          { date: '2026-12-06', symbol: 'M&M', bias: 'bullish', call_price: 3010, now_price: 3185 },
+          { date: '2026-12-04', symbol: 'ASIANPAINT', bias: 'bearish', call_price: 2358, now_price: 2342 },
+          { date: '2026-12-02', symbol: 'TMPV', bias: 'bearish', call_price: 804, now_price: 748.2 },
+          { date: '2026-12-01', symbol: 'LT', bias: 'bullish', call_price: 4015, now_price: 4220 }
         ];
       }
-
-      /* ========================================================================
-         SCHEMA ADAPTERS (COMPATIBLE WITH PULSEF&O V7/V8 SCANNER OUTPUT)
-         ======================================================================== */
-      function deriveConvictionLabel(score) {
-        if (score >= 85) return 'HIGH';
-        if (score >= 72) return 'STRONG';
-        return 'MODERATE';
-      }
-
-      function derivePopFromItem(item, cmp, keyLevel, conviction) {
-        const direct = item.pop_pct ?? item.pop ?? item.expiries?.current?.pop_pct ?? item.expiries?.next?.pop_pct;
-        if (direct !== undefined && direct !== null && !isNaN(Number(direct))) {
-          return Math.max(50, Math.min(96, Math.round(Number(direct))));
-        }
-        const distPct = cmp > 0 && keyLevel > 0 ? Math.abs((keyLevel - cmp) / cmp) * 100 : 4.0;
-        const hv = Number(item.hv20 ?? item.vol ?? 22);
-        const est = 62 + Math.min(18, distPct * 2.4) + (conviction - 70) * 0.28 - Math.max(0, hv - 24) * 0.25;
-        return Math.max(50, Math.min(96, Math.round(est)));
-      }
-
-      function normalizeSignalStock(item, forcedBias) {
-        const biasRaw = String(forcedBias || item.bias || item.direction || item.trend || '').toLowerCase();
-        const bias = biasRaw.includes('bear') || biasRaw === 'ce' || biasRaw === 'sell_ce' ? 'bearish' : 'bullish';
-
-        const cmp = Number(item.cmp ?? item.spot ?? item.ltp ?? item.price ?? 0);
-        const chgPct = Number(item.change_pct ?? item.chg_pct ?? item.day_change_pct ?? 0);
-
-        const rawConv = item.conviction_score ?? item.rating ?? item.seller_score ?? item.conviction ?? item.score ?? Math.abs(Number(item.signed_score ?? 0));
-        const conviction = Math.max(0, Math.min(100, Math.round(Number(rawConv) || 0)));
-        const convictionLabel = String(item.conviction_label || (typeof item.conviction === 'string' ? item.conviction : '') || deriveConvictionLabel(conviction)).toUpperCase();
-
-        const sr = item.sr || item.levels || {};
-        let keyLevel = item.key_level;
-        if (keyLevel === undefined || keyLevel === null) {
-          keyLevel = bias === 'bullish'
-            ? (sr.support ?? sr.s1 ?? item.support ?? (cmp > 0 ? Math.round(cmp * 0.96) : 0))
-            : (sr.resistance ?? sr.r1 ?? item.resistance ?? (cmp > 0 ? Math.round(cmp * 1.04) : 0));
-        }
-
-        const pop = derivePopFromItem(item, cmp, Number(keyLevel || 0), conviction);
-
-        return {
-          symbol: String(item.symbol || item.ticker || '').toUpperCase().trim(),
-          name: String(item.name || item.company || item.symbol || ''),
-          sector: String(item.sector || 'F&O'),
-          cmp,
-          chg_pct: Number(chgPct.toFixed(2)),
-          key_level: Number(keyLevel || 0),
-          pop,
-          conviction,
-          conviction_label: convictionLabel,
-          bias
-        };
-      }
-
-      function normalizePicksPayload(raw) {
-        const updatedAt = raw.updated_at || raw.timestamp || raw.generated_at || 'Live Scan';
-        const allMap = {};
-
-        if (raw.all_stocks && typeof raw.all_stocks === 'object') {
-          Object.entries(raw.all_stocks).forEach(([sym, obj]) => {
-            allMap[sym.toUpperCase()] = obj;
-          });
-        }
-
-        let bullish = Array.isArray(raw.bullish) ? raw.bullish.map((x) => normalizeSignalStock(x, 'bullish')) : [];
-        let bearish = Array.isArray(raw.bearish) ? raw.bearish.map((x) => normalizeSignalStock(x, 'bearish')) : [];
-
-        if (!bullish.length && !bearish.length && Object.keys(allMap).length) {
-          Object.values(allMap).forEach((s) => {
-            const norm = normalizeSignalStock(s);
-            if (norm.bias === 'bullish') bullish.push(norm);
-            else bearish.push(norm);
-          });
-        }
-
-        [...bullish, ...bearish].forEach((s) => {
-          if (!allMap[s.symbol]) allMap[s.symbol] = s;
-        });
-
-        return { updatedAt, bullish, bearish, allMap };
-      }
-
-      function classifyMove(bias, movePct) {
-        // Sideways within +/- 1.5% is favorable for option sellers (theta decay)
-        if (Math.abs(movePct) <= 1.5) return 'sideways';
-        if (bias === 'bullish') return movePct > 1.5 ? 'favor' : 'against';
-        return movePct < -1.5 ? 'favor' : 'against';
-      }
-
-      function normalizeHistoryPayload(raw, allMap, isDemoMode) {
-        let flat = [];
-        if (Array.isArray(raw)) {
-          flat = raw;
-        } else if (raw && Array.isArray(raw.sessions)) {
-          raw.sessions.forEach((sess) => {
-            const sDate = sess.date || sess.scan_date || '';
-            const picks = Array.isArray(sess.picks) ? sess.picks : [];
-            picks.forEach((p) => flat.push({ ...p, date: p.date || sDate }));
-          });
-        } else if (raw && Array.isArray(raw.picks)) {
-          flat = raw.picks;
-        } else if (raw && Array.isArray(raw.records)) {
-          flat = raw.records;
-        } else if (raw && Array.isArray(raw.history)) {
-          flat = raw.history;
-        }
-
-        const nowDate = new Date();
-        nowDate.setHours(0, 0, 0, 0);
-        const cutoff = new Date(nowDate);
-        cutoff.setDate(cutoff.getDate() - 31);
-
-        return flat
-          .map((p) => {
-            const dateStr = String(p.date || p.pick_date || p.scan_date || '').slice(0, 10);
-            const dt = new Date(dateStr + 'T00:00:00');
-            if (!isDemoMode && (isNaN(dt.getTime()) || dt < cutoff)) return null;
-
-            const symbol = String(p.symbol || '').toUpperCase().trim();
-            if (!symbol) return null;
-
-            const biasRaw = String(p.bias || p.direction || p.side || '').toLowerCase();
-            const bias = biasRaw.includes('bear') || biasRaw === 'ce' || biasRaw === 'sell ce' ? 'bearish' : 'bullish';
-
-            const callPrice = Number(p.call_price ?? p.entry_cmp ?? p.cmp_at_pick ?? p.cmp ?? 0);
-            const liveRef = allMap[symbol];
-            const nowPrice = Number(
-              p.now_price ?? p.current_cmp ?? p.latest_cmp ?? (liveRef ? (liveRef.cmp ?? liveRef.ltp) : callPrice)
-            );
-
-            if (!callPrice) return null;
-            const movePct = Number((((nowPrice - callPrice) / callPrice) * 100).toFixed(1));
-            const verdict = classifyMove(bias, movePct);
-            const days = isNaN(dt.getTime())
-              ? 1
-              : Math.max(1, Math.round((nowDate.getTime() - dt.getTime()) / 86400000));
-
-            return {
-              date: dateStr,
-              symbol,
-              bias,
-              call_price: callPrice,
-              now_price: nowPrice,
-              move_pct: movePct,
-              days,
-              verdict
-            };
-          })
-          .filter(Boolean)
-          .sort((a, b) => b.date.localeCompare(a.date));
-      }
-
-      /* ========================================================================
-         ASYNC DATA LOADER (LIVE GITHUB PAGES JSON + DEMO FALLBACK)
-         ======================================================================== */
       async function fetchJsonSafe(url) {
         try {
-          const res = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
-          if (!res.ok) return null;
-          return await res.json();
-        } catch {
-          return null;
-        }
+          const sep = url.includes('?') ? '&' : '?';
+          const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
+          return res.ok ? await res.json() : null;
+        } catch { return null; }
       }
-
-      async function loadData() {
-        const [picksRaw, historyRaw] = await Promise.all([
-          fetchJsonSafe('./picks.json').then((d) => d || fetchJsonSafe('./data.json')),
-          fetchJsonSafe('./history.json')
-        ]);
-
-        if (picksRaw && (Array.isArray(picksRaw.bullish) || Array.isArray(picksRaw.bearish) || picksRaw.all_stocks)) {
-          const norm = normalizePicksPayload(picksRaw);
-          state.bullish = norm.bullish;
-          state.bearish = norm.bearish;
-          state.allStocksMap = norm.allMap;
-          state.updatedAt = norm.updatedAt;
-          state.isDemo = false;
-        } else {
-          const demo = buildDemoPicks();
-          state.bullish = demo.bullish;
-          state.bearish = demo.bearish;
-          state.allStocksMap = {};
-          [...demo.bullish, ...demo.bearish].forEach((s) => { state.allStocksMap[s.symbol] = s; });
-          state.updatedAt = demo.updated_at;
-          state.isDemo = true;
-        }
-
-        if (historyRaw) {
-          state.history30d = normalizeHistoryPayload(historyRaw, state.allStocksMap, false);
-        } else {
-          state.history30d = normalizeHistoryPayload(buildDemoHistory(), state.allStocksMap, true);
-        }
-
-        document.getElementById('lastUpdated').textContent = state.isDemo
-          ? `Demo · ${state.updatedAt}`
-          : `Live · ${state.updatedAt}`;
-        document.getElementById('demoBadge').classList.toggle('visible', state.isDemo);
-        document.getElementById('cntBull').textContent = state.bullish.length;
-        document.getElementById('cntBear').textContent = state.bearish.length;
-
-        renderSignals();
-        renderResults();
-        requestAnimationFrame(syncAllIndicators);
+      function derivePopFromItem(item, cmp, keyLevel, conviction) {
+        const direct = item.pop_pct ?? item.pop ?? item.expiries?.current?.pop_pct;
+        if (direct !== undefined && direct !== null && !Number.isNaN(Number(direct))) return Math.max(50, Math.min(96, Math.round(Number(direct))));
+        const distPct = cmp > 0 && keyLevel > 0 ? Math.abs((keyLevel - cmp) / cmp) * 100 : 4.0;
+        const hv = Number(item.hv20 ?? 22);
+        return Math.max(50, Math.min(96, Math.round(62 + Math.min(18, distPct * 2.4) + (conviction - 70) * 0.28 - Math.max(0, hv - 24) * 0.25)));
       }
-
-      /* ========================================================================
-         FORMATTERS & TOAST
-         ======================================================================== */
-      const fmtPrice = (n) => Number(n || 0).toLocaleString('en-IN', {
-        minimumFractionDigits: n % 1 === 0 ? 0 : 2,
-        maximumFractionDigits: 2
-      });
-
-      const fmtLevel = (n) => Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
-
-      const fmtDateShort = (iso) => {
-        if (!iso) return '';
-        const dt = new Date(iso + 'T00:00:00');
-        if (isNaN(dt.getTime())) return iso;
-        return dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
-      };
-
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        document.getElementById('toastText').textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+      function normalizeSignalStock(item, forcedBias) {
+        const biasRaw = String(forcedBias || item.bias || item.direction || '').toLowerCase();
+        const bias = biasRaw.includes('bear') || biasRaw === 'ce' ? 'bearish' : 'bullish';
+        const cmp = Number(item.cmp ?? item.spot ?? item.ltp ?? 0);
+        const chgPct = Number(item.change_pct ?? item.chg_pct ?? 0);
+        const conviction = Math.max(0, Math.min(100, Math.round(Number(item.conviction_score ?? item.rating ?? item.conviction ?? 0))));
+        const sr = item.sr || {};
+        let keyLevel = item.key_level;
+        if (keyLevel === undefined || keyLevel === null) keyLevel = bias === 'bullish' ? (sr.support ?? Math.round(cmp * 0.96)) : (sr.resistance ?? Math.round(cmp * 1.04));
+        return { symbol: String(item.symbol || '').toUpperCase().trim(), name: String(item.name || item.symbol || ''), sector: String(item.sector || 'F&O'), cmp, chg_pct: Number(chgPct.toFixed(2)), key_level: Number(keyLevel || 0), pop: derivePopFromItem(item, cmp, Number(keyLevel || 0), conviction), conviction, conviction_label: String(item.conviction_label || deriveConvictionLabel(conviction)).toUpperCase(), bias, is_new: Boolean(item.is_new), added_at: item.added_at ? String(item.added_at) : '' };
       }
-
-      function copyText(text) {
+      function normalizePicksPayload(raw) {
+        const updatedAt = raw.updated_at || raw.timestamp || 'Live Scan';
+        const allMap = {};
+        if (raw.all_stocks && typeof raw.all_stocks === 'object') Object.entries(raw.all_stocks).forEach(([k, v]) => { if (v && typeof v === 'object') allMap[k.toUpperCase()] = v; });
+        let bullish = Array.isArray(raw.bullish) ? raw.bullish.map((x) => normalizeSignalStock(x, 'bullish')).filter((x) => x.symbol) : [];
+        let bearish = Array.isArray(raw.bearish) ? raw.bearish.map((x) => normalizeSignalStock(x, 'bearish')).filter((x) => x.symbol) : [];
+        [...bullish, ...bearish].forEach((s) => { if (!allMap[s.symbol]) allMap[s.symbol] = s; });
+        return { updatedAt, bullish, bearish, allMap };
+      }
+      const classifyMove = (bias, movePct) => Math.abs(movePct) <= 1.5 ? 'sideways' : bias === 'bullish' ? (movePct > 1.5 ? 'favor' : 'against') : (movePct < -1.5 ? 'favor' : 'against');
+      function normalizeHistoryPayload(raw, allMap, isDemoMode) {
+        let flat = [];
+        if (Array.isArray(raw)) flat = raw;
+        else if (raw && Array.isArray(raw.sessions)) raw.sessions.forEach((sess) => { (sess.picks || []).forEach((p) => flat.push({ ...p, date: p.date || sess.date })); });
+        const anchor = isDemoMode ? new Date('2026-12-29T00:00:00') : new Date(); anchor.setHours(0, 0, 0, 0);
+        return flat.map((item) => {
+          const symbol = String(item.symbol || '').toUpperCase().trim();
+          const callPrice = Number(item.call_price ?? item.entry_price ?? 0);
+          if (!symbol || callPrice <= 0) return null;
+          const bias = String(item.bias || 'bullish').toLowerCase().includes('bear') ? 'bearish' : 'bullish';
+          const date = String(item.date || '').slice(0, 10);
+          const parsed = date ? new Date(`${date}T00:00:00`) : null;
+          const days = parsed && !Number.isNaN(parsed.getTime()) ? Math.max(0, Math.round((anchor.getTime() - parsed.getTime()) / DAY_MS)) : 0;
+          if (!isDemoMode && days > 35) return null;
+          const liveRef = allMap && allMap[symbol];
+          const nowPrice = (!isDemoMode && liveRef && Number(liveRef.cmp) > 0) ? Number(liveRef.cmp) : Number(item.now_price || callPrice);
+          const movePct = ((nowPrice - callPrice) / callPrice) * 100;
+          return { date, symbol, bias, call_price: callPrice, now_price: nowPrice, move_pct: movePct, days, verdict: classifyMove(bias, movePct) };
+        }).filter(Boolean).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      }
+      async function loadData(isManual = false) {
+        if (isFetching) return; isFetching = true;
+        const dotEl = document.getElementById('liveDot'); if (dotEl) dotEl.classList.add('refreshing');
         try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast(`Copied ${text}`);
-        } catch {
-          showToast(text);
-        }
+          const [picksRaw, historyRaw] = await Promise.all([fetchJsonSafe('./picks.json').then((d) => d || fetchJsonSafe('./data.json')), fetchJsonSafe('./history.json')]);
+          if (picksRaw && (Array.isArray(picksRaw.bullish) || Array.isArray(picksRaw.bearish) || picksRaw.all_stocks)) {
+            const norm = normalizePicksPayload(picksRaw);
+            state.bullish = norm.bullish; state.bearish = norm.bearish; state.allStocksMap = norm.allMap; state.updatedAt = norm.updatedAt; state.isDemo = false;
+          } else {
+            const demo = buildDemoPicks();
+            state.bullish = demo.bullish; state.bearish = demo.bearish; state.allStocksMap = {}; [...demo.bullish, ...demo.bearish].forEach((s) => { state.allStocksMap[s.symbol] = s; }); state.updatedAt = demo.updated_at; state.isDemo = true;
+          }
+          state.history30d = historyRaw ? normalizeHistoryPayload(historyRaw, state.allStocksMap, false) : normalizeHistoryPayload(buildDemoHistory(), state.allStocksMap, true);
+          document.getElementById('lastUpdated').textContent = state.isDemo ? `Demo · ${state.updatedAt}` : `Live · ${state.updatedAt}`;
+          document.getElementById('demoBadge').classList.toggle('visible', state.isDemo);
+          document.getElementById('cntBull').textContent = state.bullish.length;
+          document.getElementById('cntBear').textContent = state.bearish.length;
+          renderSignals(); renderResults(); updateResultsKpis(false); requestAnimationFrame(syncAllIndicators); lastFetchAt = Date.now();
+          if (isManual) showToast(state.isDemo ? 'Showing demo data' : 'Refreshed latest scan');
+        } catch { if (isManual) showToast('Refresh failed'); }
+        finally { isFetching = false; if (dotEl) dotEl.classList.remove('refreshing'); }
       }
-
-      /* ========================================================================
-         SPRING-SLIDING INDICATOR ENGINE
-         ======================================================================== */
-      function updateIndicator(containerId) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-        const indicator = container.querySelector('.segmented-indicator');
-        const activeBtn = container.querySelector('.seg-btn.active');
-        if (!indicator || !activeBtn) return;
-
-        indicator.style.width = `${activeBtn.offsetWidth}px`;
-        indicator.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
-
-        indicator.classList.remove('tone-emerald', 'tone-crimson');
-        const val = activeBtn.dataset.bias || activeBtn.dataset.filter || '';
-        if (val === 'bullish' || val === 'favor') indicator.classList.add('tone-emerald');
-        if (val === 'bearish' || val === 'against') indicator.classList.add('tone-crimson');
+      const fmtPrice = (n) => Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+      const fmtLevel = (n) => Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+      const fmtDateShort = (iso) => { if (!iso) return ''; const dt = new Date(`${iso}T00:00:00`); return Number.isNaN(dt.getTime()) ? iso : dt.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }); };
+      function animateNumber(el, target, formatter, duration = 560) {
+        if (!el) return; if (el._rafId) cancelAnimationFrame(el._rafId);
+        const start = performance.now(), safe = Number.isFinite(target) ? target : 0;
+        const tick = (now) => { const t = Math.min(1, (now - start) / duration); el.textContent = formatter(safe * (1 - Math.pow(1 - t, 3))); if (t < 1) el._rafId = requestAnimationFrame(tick); else { el.textContent = formatter(safe); el._rafId = null; } };
+        el._rafId = requestAnimationFrame(tick);
       }
-
-      function syncAllIndicators() {
-        updateIndicator('pageSwitcher');
-        updateIndicator('biasSwitcher');
-        updateIndicator('resultsFilterBar');
+      function showToast(msg) { const el = document.getElementById('toast'); document.getElementById('toastText').textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2100); }
+      function copyText(text) { try { const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;left:-9999px'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast(`Copied ${text}`); } catch { showToast(text); } }
+      function updateIndicator(id) {
+        const c = document.getElementById(id); if (!c) return;
+        const ind = c.querySelector('.segmented-indicator'), btn = c.querySelector('.seg-btn.active'); if (!ind || !btn) return;
+        ind.style.width = `${btn.offsetWidth}px`; ind.style.transform = `translateX(${btn.offsetLeft}px)`;
+        ind.classList.remove('tone-emerald', 'tone-crimson');
+        const val = btn.dataset.bias || btn.dataset.filter || '';
+        if (val === 'bullish' || val === 'favor') ind.classList.add('tone-emerald');
+        if (val === 'bearish' || val === 'against') ind.classList.add('tone-crimson');
       }
-
-      function updateAmbientTheme() {
-        const theme = state.page === 'results' ? 'results' : state.bias;
-        document.body.setAttribute('data-theme', theme);
-      }
-
-      /* ========================================================================
-         VIEW 1: SIGNALS TABLE RENDERER
-         ======================================================================== */
+      const syncAllIndicators = () => { updateIndicator('pageSwitcher'); updateIndicator('biasSwitcher'); updateIndicator('resultsFilterBar'); };
+      const updateAmbientTheme = () => document.body.setAttribute('data-theme', state.page === 'results' ? 'results' : state.bias);
       function renderSignals() {
-        const isBull = state.bias === 'bullish';
-        const source = isBull ? state.bullish : state.bearish;
-        const q = state.searchQuery.trim().toLowerCase();
-
-        // Update UI hints & Key Level header
+        const isBull = state.bias === 'bullish', q = state.searchQuery.trim().toLowerCase();
         document.getElementById('keyLevelHeader').textContent = isBull ? 'Key Support' : 'Key Resistance';
         document.getElementById('biasDot').classList.toggle('bearish', !isBull);
-        document.getElementById('biasHintText').textContent = isBull
-          ? 'Strong uptrend setups · Pick your own OTM Put strike below Support'
-          : 'Weak trend setups · Pick your own OTM Call strike above Resistance';
-
-        // Filter & Sort
-        let rows = source.filter((s) =>
-          !q || s.symbol.toLowerCase().includes(q) || s.sector.toLowerCase().includes(q) || s.name.toLowerCase().includes(q)
-        );
-
-        const { key, dir } = state.signalsSort;
-        const mult = dir === 'asc' ? 1 : -1;
-        rows = [...rows].sort((a, b) => {
-          if (key === 'symbol') return a.symbol.localeCompare(b.symbol) * mult;
-          return ((a[key] || 0) - (b[key] || 0)) * mult;
-        });
-
-        // Update sort header arrows
-        document.querySelectorAll('#signalsTable thead th[data-s-sort]').forEach((th) => {
-          const k = th.dataset.sSort;
-          const arrow = th.querySelector('.sort-arrow');
-          if (k === key) {
-            th.classList.add('sorted');
-            if (arrow) arrow.textContent = dir === 'asc' ? '▲' : '▼';
-          } else {
-            th.classList.remove('sorted');
-            if (arrow) arrow.textContent = '⇅';
-          }
-        });
-
+        document.getElementById('biasHintText').textContent = isBull ? 'Strong uptrend setups · Pick your own OTM Put strike below Support' : 'Weak trend setups · Pick your own OTM Call strike above Resistance';
+        let rows = (isBull ? state.bullish : state.bearish).filter((s) => !q || s.symbol.toLowerCase().includes(q) || s.sector.toLowerCase().includes(q) || s.name.toLowerCase().includes(q));
+        const { key, dir } = state.signalsSort, mult = dir === 'asc' ? 1 : -1;
+        rows = [...rows].sort((a, b) => key === 'symbol' ? a.symbol.localeCompare(b.symbol) * mult : ((a[key] || 0) - (b[key] || 0)) * mult);
+        document.querySelectorAll('#signalsTable thead th[data-s-sort]').forEach((th) => { const k = th.dataset.sSort, arrow = th.querySelector('.sort-arrow'); th.classList.toggle('sorted', k === key); if (arrow) arrow.textContent = k === key ? (dir === 'asc' ? '▲' : '▼') : '⇅'; });
         const tbody = document.getElementById('signalsTbody');
-        if (!rows.length) {
-          tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state">No matching ${state.bias} stocks found.</div></td></tr>`;
-          return;
-        }
-
-        const circumference = 88;
+        if (!rows.length) { tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state">No matching ${esc(state.bias)} stocks found.</div></td></tr>`; return; }
         tbody.innerHTML = rows.map((s, idx) => {
-          const chgCls = s.chg_pct > 0 ? 'chg-up' : s.chg_pct < 0 ? 'chg-down' : 'chg-flat';
-          const chgSign = s.chg_pct > 0 ? '+' : '';
-          const distPct = s.cmp > 0 && s.key_level > 0
-            ? Math.abs(((s.key_level - s.cmp) / s.cmp) * 100).toFixed(1)
-            : '0.0';
-
-          const popTone = s.pop >= 78 ? 'high' : s.pop >= 68 ? 'mid' : 'low';
-          const popOffset = (circumference * (1 - s.pop / 100)).toFixed(1);
+          const chgCls = s.chg_pct > 0 ? 'chg-up' : s.chg_pct < 0 ? 'chg-down' : 'chg-flat', chgSign = s.chg_pct > 0 ? '+' : '';
+          const distPct = s.cmp > 0 && s.key_level > 0 ? Math.abs(((s.key_level - s.cmp) / s.cmp) * 100).toFixed(1) : '0.0';
+          const popTone = s.pop >= 78 ? 'high' : s.pop >= 68 ? 'mid' : 'low', popOffset = (88 * (1 - s.pop / 100)).toFixed(1);
           const convCls = s.conviction_label === 'HIGH' ? 'high' : s.conviction_label === 'STRONG' ? 'strong' : 'moderate';
-          const isHighlighted = state.highlightSymbol === s.symbol;
-
-          return `
-            <tr data-row-symbol="${s.symbol}" class="${isHighlighted ? 'row-highlight' : ''}" style="--row-idx:${Math.min(idx, 16)}">
-              <td class="col-sticky">
-                <button type="button" class="stock-btn" data-copy-symbol="${s.symbol}" title="Tap to copy symbol">
-                  <span class="stock-symbol">${s.symbol}</span>
-                  <span class="stock-sub">${s.sector}</span>
-                </button>
-              </td>
-              <td>
-                <div class="cmp-cell">
-                  <span class="cmp-price mono">₹${fmtPrice(s.cmp)}</span>
-                  <span class="chg-pill tabular ${chgCls}">${chgSign}${s.chg_pct.toFixed(2)}%</span>
-                </div>
-              </td>
-              <td>
-                <div class="level-cell">
-                  <span class="level-price mono">
-                    <span class="level-tag ${isBull ? 'sup' : 'res'}">${isBull ? 'S1' : 'R1'}</span>
-                    ₹${fmtLevel(s.key_level)}
-                  </span>
-                  <span class="level-dist tabular">${isBull ? '-' : '+'}${distPct}% ${isBull ? 'below' : 'above'}</span>
-                </div>
-              </td>
-              <td>
-                <div class="pop-cell">
-                  <div class="pop-ring-wrap" aria-hidden="true">
-                    <svg class="pop-ring" viewBox="0 0 34 34">
-                      <circle class="pop-ring-bg" cx="17" cy="17" r="14"></circle>
-                      <circle class="pop-ring-fg ${popTone}" cx="17" cy="17" r="14" style="--pop-offset:${popOffset}"></circle>
-                    </svg>
-                  </div>
-                  <div class="pop-info">
-                    <span class="pop-val tabular ${popTone}">${s.pop}%</span>
-                    <span class="pop-sub">Model POP</span>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <div class="conv-cell">
-                  <div class="conv-top">
-                    <span class="conv-tier ${convCls}">${s.conviction_label}</span>
-                    <span class="conv-score tabular"><strong>${s.conviction}</strong>/100</span>
-                  </div>
-                  <div class="conv-track">
-                    <div class="conv-fill ${s.bias}" style="width:${s.conviction}%"></div>
-                  </div>
-                </div>
-              </td>
-            </tr>
-          `;
+          return `<tr data-row-symbol="${esc(s.symbol)}" class="${state.highlightSymbol === s.symbol ? 'row-highlight' : ''}" style="--row-idx:${Math.min(idx,16)}">
+            <td class="col-sticky"><button type="button" class="stock-btn" data-copy-symbol="${esc(s.symbol)}"><span class="stock-symbol">${esc(s.symbol)}</span><span class="stock-meta-row"><span class="stock-sub">${esc(s.sector)}</span>${s.is_new ? `<span class="micro-pill new">NEW${s.added_at ? ` · ${esc(s.added_at)}` : ''}</span>` : ''}</span></button></td>
+            <td><div class="cmp-cell"><span class="cmp-price mono">&#8377;${fmtPrice(s.cmp)}</span><span class="chg-pill tabular ${chgCls}">${chgSign}${s.chg_pct.toFixed(2)}%</span></div></td>
+            <td><div class="level-cell"><span class="level-price mono"><span class="level-tag ${isBull ? 'sup' : 'res'}">${isBull ? 'S1' : 'R1'}</span>&#8377;${fmtLevel(s.key_level)}</span><span class="level-dist tabular">${distPct}% ${isBull ? 'below' : 'above'}</span></div></td>
+            <td><div class="pop-cell"><div class="pop-ring-wrap"><svg class="pop-ring" viewBox="0 0 34 34"><circle class="pop-ring-bg" cx="17" cy="17" r="14"></circle><circle class="pop-ring-fg ${popTone}" cx="17" cy="17" r="14" style="--pop-offset:${popOffset}"></circle></svg></div><div class="pop-info"><span class="pop-val tabular ${popTone}">${s.pop}%</span><span class="pop-sub">Model POP</span></div></div></td>
+            <td><div class="conv-cell"><div class="conv-top"><span class="conv-tier ${convCls}">${esc(s.conviction_label)}</span><span class="conv-score tabular"><strong>${s.conviction}</strong>/100</span></div><div class="conv-track"><div class="conv-fill ${s.bias}" style="width:${s.conviction}%"></div></div></div></td>
+          </tr>`;
         }).join('');
       }
-
-      /* ========================================================================
-         VIEW 2: 30D RESULTS KPI ROLL-UP & TABLE RENDERER
-         ======================================================================== */
-      function animateNumber(el, target, formatter) {
-        const duration = 640;
-        const start = performance.now();
-        const step = (now) => {
-          const p = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = formatter(target * eased);
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
+      function updateResultsKpis(animate = true) {
+        const all = state.history30d, total = all.length;
+        const good = all.filter((r) => r.verdict !== 'against').length, acc = total ? Math.round((good / total) * 100) : 0;
+        const bulls = all.filter((r) => r.bias === 'bullish'), bears = all.filter((r) => r.bias === 'bearish');
+        const avgB = bulls.length ? bulls.reduce((s, r) => s + r.move_pct, 0) / bulls.length : 0;
+        const avgR = bears.length ? bears.reduce((s, r) => s + r.move_pct, 0) / bears.length : 0;
+        const fInt = (v) => String(Math.round(v)), fPct = (v) => `${Math.round(v)}%`, fSgn = (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`;
+        const els = [document.getElementById('kpiCalls'), document.getElementById('kpiAccuracy'), document.getElementById('kpiAvgBull'), document.getElementById('kpiAvgBear')];
+        if (animate) { animateNumber(els[0], total, fInt); animateNumber(els[1], acc, fPct); animateNumber(els[2], avgB, fSgn); animateNumber(els[3], avgR, fSgn); }
+        else { els[0].textContent = fInt(total); els[1].textContent = fPct(acc); els[2].textContent = fSgn(avgB); els[3].textContent = fSgn(avgR); }
       }
-
-      function updateResultsKpis(animate = false) {
-        const list = state.history30d;
-        const total = list.length;
-        const inFavor = list.filter((r) => r.verdict === 'favor' || r.verdict === 'sideways').length;
-        const accuracy = total > 0 ? Math.round((inFavor / total) * 100) : 0;
-
-        const bullList = list.filter((r) => r.bias === 'bullish');
-        const bearList = list.filter((r) => r.bias === 'bearish');
-        const avgBull = bullList.length
-          ? bullList.reduce((acc, r) => acc + r.move_pct, 0) / bullList.length
-          : 0;
-        const avgBear = bearList.length
-          ? bearList.reduce((acc, r) => acc + r.move_pct, 0) / bearList.length
-          : 0;
-
-        const elCalls = document.getElementById('kpiCalls');
-        const elAcc = document.getElementById('kpiAccuracy');
-        const elBull = document.getElementById('kpiAvgBull');
-        const elBear = document.getElementById('kpiAvgBear');
-
-        const fmtPctSigned = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(1)}%`;
-
-        if (animate) {
-          animateNumber(elCalls, total, (v) => `${Math.round(v)}`);
-          animateNumber(elAcc, accuracy, (v) => `${Math.round(v)}%`);
-          animateNumber(elBull, avgBull, fmtPctSigned);
-          animateNumber(elBear, avgBear, fmtPctSigned);
-        } else {
-          elCalls.textContent = `${total}`;
-          elAcc.textContent = `${accuracy}%`;
-          elBull.textContent = fmtPctSigned(avgBull);
-          elBear.textContent = fmtPctSigned(avgBear);
-        }
-      }
-
       function renderResults() {
-        updateResultsKpis(false);
-
-        const q = state.searchQuery.trim().toLowerCase();
-        const filtered = state.history30d.filter((r) => {
-          if (q && !r.symbol.toLowerCase().includes(q)) return false;
-          if (state.resultsFilter === 'bullish') return r.bias === 'bullish';
-          if (state.resultsFilter === 'bearish') return r.bias === 'bearish';
-          if (state.resultsFilter === 'favor') return r.verdict === 'favor' || r.verdict === 'sideways';
-          if (state.resultsFilter === 'against') return r.verdict === 'against';
-          return true;
-        });
-
+        const f = state.resultsFilter, q = state.searchQuery.trim().toLowerCase();
+        const rows = state.history30d.filter((r) => (!q || r.symbol.toLowerCase().includes(q) || r.date.includes(q)) && (f === 'all' || (f === 'bullish' && r.bias === 'bullish') || (f === 'bearish' && r.bias === 'bearish') || (f === 'favor' && r.verdict !== 'against') || (f === 'against' && r.verdict === 'against')));
         const tbody = document.getElementById('resultsTbody');
-        if (!filtered.length) {
-          tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state">No 30D calls match this filter.</div></td></tr>`;
-          return;
-        }
-
-        tbody.innerHTML = filtered.map((r, idx) => {
-          const isBull = r.bias === 'bullish';
-          const moveSign = r.move_pct > 0 ? '+' : '';
-          const arrowChar = r.move_pct > 0 ? '▲' : r.move_pct < 0 ? '▼' : '•';
-          // Scale bar width up to 50% of meter (capped at 15% move)
-          const barWidth = Math.min(50, Math.max(4, (Math.abs(r.move_pct) / 15) * 50));
-          const barDir = r.move_pct >= 0 ? 'pos' : 'neg';
-          const isHighlighted = state.highlightSymbol === r.symbol;
-
-          let verdictHtml = '';
-          if (r.verdict === 'favor') {
-            verdictHtml = `<span class="pill pill-favor">In Favor ✓</span>`;
-          } else if (r.verdict === 'sideways') {
-            verdictHtml = `<span class="pill pill-sideways">Sideways · OK</span>`;
-          } else {
-            verdictHtml = `<span class="pill pill-against">Against ✗</span>`;
-          }
-
-          return `
-            <tr data-row-symbol="${r.symbol}" class="${isHighlighted ? 'row-highlight' : ''}" style="--row-idx:${Math.min(idx, 18)}">
-              <td class="col-sticky">
-                <button type="button" class="stock-btn" data-copy-symbol="${r.symbol}" title="Tap to copy symbol">
-                  <span class="stock-symbol">${r.symbol}</span>
-                  <span class="stock-meta-row">
-                    <span class="stock-sub tabular">${fmtDateShort(r.date)}</span>
-                    <span class="micro-pill ${isBull ? 'bull' : 'bear'}">${isBull ? 'BULL' : 'BEAR'}</span>
-                  </span>
-                </button>
-              </td>
-              <td>
-                <div class="price-flow mono">
-                  <span class="entry">₹${fmtPrice(r.call_price)}</span>
-                  <span class="arrow">&rarr;</span>
-                  <span class="now">₹${fmtPrice(r.now_price)}</span>
-                </div>
-              </td>
-              <td>
-                <div class="move-cell">
-                  <span class="move-text tabular ${r.verdict}">
-                    ${moveSign}${r.move_pct.toFixed(1)}% ${arrowChar}
-                  </span>
-                  <div class="move-meter" aria-hidden="true">
-                    <div class="move-meter-center"></div>
-                    <div class="move-bar ${barDir} ${r.verdict}" style="width:${barWidth}%"></div>
-                  </div>
-                </div>
-              </td>
-              <td>
-                <span class="days-pill tabular">${r.days}d</span>
-              </td>
-              <td>${verdictHtml}</td>
-            </tr>
-          `;
+        if (!rows.length) { tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state">No tracked calls match this filter yet.</div></td></tr>`; return; }
+        tbody.innerHTML = rows.map((r, idx) => {
+          const isBull = r.bias === 'bullish', sign = r.move_pct > 0 ? '+' : '', arrow = r.move_pct > 0.05 ? '&#8593;' : r.move_pct < -0.05 ? '&#8595;' : '&#8594;';
+          const w = Math.min(50, Math.max(4, Math.abs(r.move_pct) * 4.2)).toFixed(1), dir = r.move_pct >= 0 ? 'pos' : 'neg';
+          const vHtml = r.verdict === 'sideways' ? `<span class="pill pill-sideways">Sideways &middot; OK</span>` : r.verdict === 'against' ? `<span class="pill pill-against">Against &#10007;</span>` : `<span class="pill pill-favor">In Favor &#10003;</span>`;
+          return `<tr data-row-symbol="${esc(r.symbol)}" class="${state.highlightSymbol === r.symbol ? 'row-highlight' : ''}" style="--row-idx:${Math.min(idx,18)}">
+            <td class="col-sticky"><button type="button" class="stock-btn" data-copy-symbol="${esc(r.symbol)}"><span class="stock-symbol">${esc(r.symbol)}</span><span class="stock-meta-row"><span class="micro-pill ${isBull ? 'bull' : 'bear'}">${isBull ? 'BULL' : 'BEAR'}</span><span class="stock-sub">${esc(fmtDateShort(r.date))}</span></span></button></td>
+            <td><div class="price-flow mono"><span class="entry">&#8377;${fmtPrice(r.call_price)}</span><span class="arrow">&rarr;</span><span class="now">&#8377;${fmtPrice(r.now_price)}</span></div></td>
+            <td><div class="move-cell"><span class="move-text tabular ${r.verdict}">${sign}${r.move_pct.toFixed(1)}% ${arrow}</span><div class="move-meter"><div class="move-meter-center"></div><div class="move-bar ${dir} ${r.verdict}" style="width:${w}%"></div></div></div></td>
+            <td><span class="days-pill tabular">${r.days}d</span></td><td>${vHtml}</td>
+          </tr>`;
         }).join('');
       }
-
-      /* ========================================================================
-         ZERO-OVERLAP SEARCH AUTOCOMPLETE ENGINE
-         ======================================================================== */
-      const searchInput = document.getElementById('stockSearch');
-      const searchClear = document.getElementById('searchClear');
-      const searchDropdown = document.getElementById('searchDropdown');
-      const searchWrap = document.getElementById('searchWrap');
-
-      function closeDropdown() {
-        searchDropdown.classList.remove('open');
-      }
-
-      function renderSuggestions(query) {
-        const q = query.trim().toLowerCase();
-        if (!q) {
-          closeDropdown();
-          return;
-        }
-
-        const signalItems = [...state.bullish, ...state.bearish].map((s) => ({
-          symbol: s.symbol,
-          name: s.name || s.sector,
-          sector: s.sector,
-          bias: s.bias,
-          pop: s.pop,
-          conviction: s.conviction,
-          targetPage: 'signals'
-        }));
-
-        const historyItems = state.history30d.map((h) => ({
-          symbol: h.symbol,
-          name: `30D Call · ${fmtDateShort(h.date)}`,
-          sector: '',
-          bias: h.bias,
-          pop: null,
-          conviction: null,
-          move_pct: h.move_pct,
-          targetPage: 'results'
-        }));
-
-        const combined = state.page === 'signals'
-          ? [...signalItems, ...historyItems]
-          : [...historyItems, ...signalItems];
-
-        const seen = new Set();
-        const matches = combined.filter((item) => {
-          const hit = item.symbol.toLowerCase().includes(q)
-            || (item.name && item.name.toLowerCase().includes(q))
-            || (item.sector && item.sector.toLowerCase().includes(q));
-          const key = `${item.symbol}_${item.targetPage}`;
-          if (!hit || seen.has(key)) return false;
-          seen.add(key);
-          return true;
-        }).slice(0, 8);
-
-        if (!matches.length) {
-          searchDropdown.innerHTML = `<div class="empty-state" style="padding:14px">No matching F&amp;O stock</div>`;
-          searchDropdown.classList.add('open');
-          return;
-        }
-
-        searchDropdown.innerHTML = matches.map((s) => {
-          const isBull = s.bias === 'bullish';
-          const rightMetrics = s.targetPage === 'signals'
-            ? `<span class="suggestion-cmp mono">${s.pop}% POP · ${s.conviction}</span>`
-            : `<span class="suggestion-cmp mono">${s.move_pct > 0 ? '+' : ''}${s.move_pct.toFixed(1)}%</span>`;
-
-          return `
-            <button type="button" class="suggestion-item" role="option" data-symbol="${s.symbol}" data-bias="${s.bias}" data-target-page="${s.targetPage}">
-              <div class="suggestion-left">
-                <span class="suggestion-symbol">${s.symbol}</span>
-                <span class="suggestion-sub">${s.name}</span>
-              </div>
-              <div class="suggestion-right">
-                ${rightMetrics}
-                <span class="pill ${isBull ? 'pill-bullish' : 'pill-bearish'}">${isBull ? 'Bull' : 'Bear'}</span>
-              </div>
-            </button>
-          `;
-        }).join('');
-
-        searchDropdown.classList.add('open');
-      }
-
       function scrollAndHighlight(symbol) {
         state.highlightSymbol = symbol;
-        if (state.page === 'signals') renderSignals();
-        else renderResults();
-
-        requestAnimationFrame(() => {
-          const row = document.querySelector(`tr[data-row-symbol="${symbol}"]`);
-          if (row) {
-            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-          setTimeout(() => {
-            state.highlightSymbol = null;
-          }, 1600);
-        });
+        const tbody = document.getElementById(state.page === 'signals' ? 'signalsTbody' : 'resultsTbody');
+        const tr = tbody ? Array.from(tbody.querySelectorAll('tr[data-row-symbol]')).find((x) => x.dataset.rowSymbol === symbol) : null;
+        if (tr) { tr.classList.remove('row-highlight'); void tr.offsetWidth; tr.classList.add('row-highlight'); tr.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+        clearTimeout(highlightTimer); highlightTimer = setTimeout(() => { state.highlightSymbol = null; if (tr) tr.classList.remove('row-highlight'); }, 1800);
       }
-
-      searchInput.addEventListener('input', (e) => {
-        state.searchQuery = e.target.value;
-        searchClear.classList.toggle('visible', state.searchQuery.length > 0);
-        if (state.page === 'signals') renderSignals();
-        else renderResults();
-        renderSuggestions(state.searchQuery);
-      });
-
-      searchInput.addEventListener('focus', () => {
-        if (state.searchQuery.trim().length > 0) {
-          renderSuggestions(state.searchQuery);
-        }
-      });
-
-      searchInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeDropdown();
-          searchInput.blur();
-        }
-      });
-
-      searchClear.addEventListener('click', () => {
-        state.searchQuery = '';
-        searchInput.value = '';
-        searchClear.classList.remove('visible');
-        closeDropdown();
-        if (state.page === 'signals') renderSignals();
-        else renderResults();
-        searchInput.focus();
-      });
-
+      const searchInput = document.getElementById('stockSearch'), searchClear = document.getElementById('searchClear'), searchDropdown = document.getElementById('searchDropdown'), searchWrap = document.getElementById('searchWrap');
+      const closeDropdown = () => searchDropdown.classList.remove('open');
+      function renderSuggestions(query) {
+        const q = query.trim().toLowerCase(); if (!q) { closeDropdown(); return; }
+        const sigs = [...state.bullish, ...state.bearish].map((s) => ({ symbol: s.symbol, name: s.name || s.sector, sector: s.sector, bias: s.bias, pop: s.pop, conviction: s.conviction, move_pct: 0, targetPage: 'signals' }));
+        const hist = state.history30d.map((h) => ({ symbol: h.symbol, name: `30D Call · ${fmtDateShort(h.date)}`, sector: '', bias: h.bias, move_pct: h.move_pct, targetPage: 'results' }));
+        const seen = new Set(), matches = (state.page === 'signals' ? [...sigs, ...hist] : [...hist, ...sigs]).filter((it) => { const hit = it.symbol.toLowerCase().includes(q) || it.name.toLowerCase().includes(q) || it.sector.toLowerCase().includes(q); const k = `${it.symbol}_${it.targetPage}`; if (!hit || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+        if (!matches.length) { searchDropdown.innerHTML = `<div class="empty-state" style="padding:14px">No matching F&amp;O stock</div>`; searchDropdown.classList.add('open'); return; }
+        searchDropdown.innerHTML = matches.map((s) => `<button type="button" class="suggestion-item" data-symbol="${esc(s.symbol)}" data-bias="${esc(s.bias)}" data-target-page="${esc(s.targetPage)}"><div class="suggestion-left"><span class="suggestion-symbol">${esc(s.symbol)}</span><span class="suggestion-sub">${esc(s.name)}</span></div><div class="suggestion-right"><span class="suggestion-cmp mono">${s.targetPage === 'signals' ? `${s.pop}% POP · ${s.conviction}` : `${s.move_pct > 0 ? '+' : ''}${s.move_pct.toFixed(1)}%`}</span><span class="pill ${s.bias === 'bullish' ? 'pill-bullish' : 'pill-bearish'}">${s.bias === 'bullish' ? 'Bull' : 'Bear'}</span></div></button>`).join('');
+        searchDropdown.classList.add('open');
+      }
+      searchInput.addEventListener('input', (e) => { state.searchQuery = e.target.value; searchClear.classList.toggle('visible', !!state.searchQuery); if (state.page === 'signals') renderSignals(); else renderResults(); renderSuggestions(state.searchQuery); });
+      searchInput.addEventListener('focus', () => { if (state.searchQuery.trim()) renderSuggestions(state.searchQuery); });
+      searchInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeDropdown(); searchInput.blur(); } });
+      searchClear.addEventListener('click', () => { state.searchQuery = ''; searchInput.value = ''; searchClear.classList.remove('visible'); closeDropdown(); if (state.page === 'signals') renderSignals(); else renderResults(); searchInput.focus(); });
       searchDropdown.addEventListener('click', (e) => {
-        const item = e.target.closest('.suggestion-item');
-        if (!item) return;
-        const sym = item.dataset.symbol;
-        const bias = item.dataset.bias;
-        const targetPage = item.dataset.targetPage;
-
-        state.searchQuery = sym;
-        searchInput.value = sym;
-        searchClear.classList.add('visible');
-        closeDropdown();
-
-        if (targetPage && state.page !== targetPage) {
-          switchPage(targetPage);
-          if (targetPage === 'signals' && bias && state.bias !== bias) {
-            setBias(bias);
-          }
-          setTimeout(() => scrollAndHighlight(sym), 200);
-        } else {
-          if (state.page === 'signals' && bias && state.bias !== bias) {
-            setBias(bias);
-          }
-          scrollAndHighlight(sym);
-        }
+        const it = e.target.closest('.suggestion-item'); if (!it) return;
+        const { symbol, bias, targetPage } = it.dataset; state.searchQuery = symbol; searchInput.value = symbol; searchClear.classList.add('visible'); closeDropdown();
+        if (targetPage && state.page !== targetPage) { switchPage(targetPage); if (targetPage === 'signals' && bias && state.bias !== bias) setBias(bias); setTimeout(() => scrollAndHighlight(symbol), 180); }
+        else { if (state.page === 'signals' && bias && state.bias !== bias) setBias(bias); else if (state.page === 'signals') renderSignals(); else renderResults(); scrollAndHighlight(symbol); }
       });
-
-      document.addEventListener('click', (e) => {
-        if (!searchWrap.contains(e.target)) {
-          closeDropdown();
-        }
-      });
-
-      /* ========================================================================
-         NAVIGATION, BIAS, FILTER, SORT & COPY INTERACTIONS
-         ======================================================================== */
+      document.addEventListener('click', (e) => { if (!searchWrap.contains(e.target)) closeDropdown(); });
       function switchPage(page) {
-        if (page !== 'signals' && page !== 'results') return;
-        state.page = page;
-
-        document.querySelectorAll('#pageSwitcher .seg-btn').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.page === page);
-        });
-        document.querySelectorAll('.mobile-bottom-nav .mobile-nav-btn').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.page === page);
-        });
-
-        const signalsEl = document.getElementById('page-signals');
-        const resultsEl = document.getElementById('page-results');
-        const showEl = page === 'signals' ? signalsEl : resultsEl;
-        const hideEl = page === 'signals' ? resultsEl : signalsEl;
-
-        hideEl.classList.remove('visible', 'active');
-        showEl.classList.add('active');
-        requestAnimationFrame(() => {
-          showEl.classList.add('visible');
-          syncAllIndicators();
-        });
-
-        updateAmbientTheme();
-        closeDropdown();
-
-        if (page === 'results') {
-          renderResults();
-          updateResultsKpis(true);
-        } else {
-          renderSignals();
-        }
+        if (page !== 'signals' && page !== 'results') return; state.page = page;
+        document.querySelectorAll('#pageSwitcher .seg-btn, .mobile-bottom-nav .mobile-nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.page === page));
+        const showEl = document.getElementById(`page-${page}`), hideEl = document.getElementById(page === 'signals' ? 'page-results' : 'page-signals');
+        hideEl.classList.remove('visible', 'active'); showEl.classList.add('active'); requestAnimationFrame(() => { showEl.classList.add('visible'); syncAllIndicators(); });
+        updateAmbientTheme(); closeDropdown(); if (page === 'results') { renderResults(); updateResultsKpis(true); } else renderSignals();
       }
-
       function setBias(bias) {
-        if (bias !== 'bullish' && bias !== 'bearish') return;
-        state.bias = bias;
-
-        document.querySelectorAll('#biasSwitcher .seg-btn').forEach((btn) => {
-          const active = btn.dataset.bias === bias;
-          btn.classList.toggle('active', active);
-          btn.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-
-        updateIndicator('biasSwitcher');
-        updateAmbientTheme();
-        renderSignals();
+        if (bias !== 'bullish' && bias !== 'bearish') return; state.bias = bias;
+        document.querySelectorAll('#biasSwitcher .seg-btn').forEach((b) => { const a = b.dataset.bias === bias; b.classList.toggle('active', a); b.setAttribute('aria-selected', String(a)); });
+        updateIndicator('biasSwitcher'); updateAmbientTheme(); renderSignals();
       }
-
-      function setResultsFilter(filter) {
-        if (!filter) return;
-        state.resultsFilter = filter;
-
-        document.querySelectorAll('#resultsFilterBar .seg-btn').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.filter === filter);
-        });
-
-        updateIndicator('resultsFilterBar');
-        renderResults();
-      }
-
-      document.getElementById('pageSwitcher').addEventListener('click', (e) => {
-        const btn = e.target.closest('.seg-btn');
-        if (btn && btn.dataset.page) switchPage(btn.dataset.page);
-      });
-
-      document.querySelector('.mobile-bottom-nav').addEventListener('click', (e) => {
-        const btn = e.target.closest('.mobile-nav-btn');
-        if (btn && btn.dataset.page) switchPage(btn.dataset.page);
-      });
-
-      document.getElementById('biasSwitcher').addEventListener('click', (e) => {
-        const btn = e.target.closest('.seg-btn');
-        if (btn && btn.dataset.bias) setBias(btn.dataset.bias);
-      });
-
-      document.getElementById('resultsFilterBar').addEventListener('click', (e) => {
-        const btn = e.target.closest('.seg-btn');
-        if (btn && btn.dataset.filter) setResultsFilter(btn.dataset.filter);
-      });
-
-      document.querySelector('#signalsTable thead').addEventListener('click', (e) => {
-        const th = e.target.closest('th[data-s-sort]');
-        if (!th) return;
-        const key = th.dataset.sSort;
-        if (state.signalsSort.key === key) {
-          state.signalsSort.dir = state.signalsSort.dir === 'asc' ? 'desc' : 'asc';
-        } else {
-          state.signalsSort.key = key;
-          state.signalsSort.dir = key === 'symbol' ? 'asc' : 'desc';
-        }
-        renderSignals();
-      });
-
-      document.querySelector('.app-main').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-copy-symbol]');
-        if (btn && btn.dataset.copySymbol) {
-          copyText(btn.dataset.copySymbol);
-        }
-      });
-
-      window.addEventListener('resize', () => {
-        requestAnimationFrame(syncAllIndicators);
-      });
-
-      window.addEventListener('DOMContentLoaded', () => {
-        updateAmbientTheme();
-        syncAllIndicators();
-        loadData();
-      });
+      function setResultsFilter(f) { state.resultsFilter = f; document.querySelectorAll('#resultsFilterBar .seg-btn').forEach((b) => b.classList.toggle('active', b.dataset.filter === f)); updateIndicator('resultsFilterBar'); renderResults(); }
+      document.getElementById('pageSwitcher').addEventListener('click', (e) => { const b = e.target.closest('.seg-btn'); if (b) switchPage(b.dataset.page); });
+      document.querySelector('.mobile-bottom-nav').addEventListener('click', (e) => { const b = e.target.closest('.mobile-nav-btn'); if (b) switchPage(b.dataset.page); });
+      document.getElementById('biasSwitcher').addEventListener('click', (e) => { const b = e.target.closest('.seg-btn'); if (b) setBias(b.dataset.bias); });
+      document.getElementById('resultsFilterBar').addEventListener('click', (e) => { const b = e.target.closest('.seg-btn'); if (b) setResultsFilter(b.dataset.filter); });
+      document.querySelector('#signalsTable thead').addEventListener('click', (e) => { const th = e.target.closest('th[data-s-sort]'); if (!th) return; const k = th.dataset.sSort; if (state.signalsSort.key === k) state.signalsSort.dir = state.signalsSort.dir === 'asc' ? 'desc' : 'asc'; else { state.signalsSort.key = k; state.signalsSort.dir = k === 'symbol' ? 'asc' : 'desc'; } renderSignals(); });
+      document.querySelector('.app-main').addEventListener('click', (e) => { const b = e.target.closest('[data-copy-symbol]'); if (b) copyText(b.dataset.copySymbol); });
+      document.getElementById('refreshBtn').addEventListener('click', () => loadData(true));
+      setInterval(() => { if (!document.hidden && !state.isDemo) loadData(false); }, AUTO_REFRESH_MS);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && !state.isDemo && Date.now() - lastFetchAt > STALE_TAB_MS) loadData(false); });
+      window.addEventListener('resize', () => requestAnimationFrame(syncAllIndicators));
+      window.addEventListener('DOMContentLoaded', () => { updateAmbientTheme(); syncAllIndicators(); loadData(false); });
     })();
   </script>
 </body>
